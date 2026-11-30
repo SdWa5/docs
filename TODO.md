@@ -108,3 +108,9 @@
        Privacy Framework).
     4. Write the result into [docs/google-workspace.md](docs/google-workspace.md), and check that the Datenschutz
        page names Google as processor. (ca. 25 Minuten)
+14. **Purchases (Anschaffungen) for the next event** (priority high, due in the week of 2026-11-30, as soon as
+    possible). Raised by the owner on 2026-11-30; no purchase list exists yet in this repository or its sub repos.
+    1. Settle the event date and what is missing for it with the owner.
+    2. Compare prices and ratings per item as in `bestcodename/purchases` (CLAUDE.md there holds the criteria).
+    3. Order with delivery before the event, and book each invoice in Dolibarr as the Thomann purchase of
+       2026-10-16 was. (ca. 30 Minuten)

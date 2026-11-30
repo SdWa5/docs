@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 14 tracks the purchases for the next event, due this week.
 - `TODO.md`: item 13 proposes checking Google Workspace's data processing terms and data location.
 - `TODO.md`: item 12 proposes a shared CI workflow for the secret scan and the checksum-verified tool download.
 - `TODO.md`: item 4.2 proposes a backup of the Shared Drive "SdWa5".
