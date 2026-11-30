@@ -98,3 +98,13 @@
        download, in a repository such as `SdWa5/.github`, which every repository calls at a pinned ref. A gitleaks
        or action upgrade is then one change instead of five. The PHP and JS jobs stay in each repository, because
        their commands differ. (ca. 25 Minuten)
+13. Check Google Workspace's data processing terms and data location for `sdwa5.org` (proposal)
+    1. Requested on 2026-11-30. [docs/google-workspace.md](docs/google-workspace.md) records only the Nonprofits
+       approval, nothing about the processing contract or where the data lives.
+    2. In the Admin console under Account, Legal and compliance, check that the Cloud Data Processing Addendum is
+       accepted and the data protection contact is filled in, which the Verein needs as controller under the GDPR.
+    3. Check which data region the Nonprofits edition allows. Data regions may need a paid edition, so record what
+       is possible, and how transfers outside the EU are covered (standard contractual clauses or the EU-US Data
+       Privacy Framework).
+    4. Write the result into [docs/google-workspace.md](docs/google-workspace.md), and check that the Datenschutz
+       page names Google as processor. (ca. 25 Minuten)
