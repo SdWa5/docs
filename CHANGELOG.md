@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `TODO.md`: item 14 now tracks booking the event purchases ordered on 2026-12-01 in Dolibarr.
 - TODO: effort estimates halved, by the user's request of 2026-11-16
 
 ## [0.40.0] - 2026-11-07

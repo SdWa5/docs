@@ -108,9 +108,18 @@
        Privacy Framework).
     4. Write the result into [docs/google-workspace.md](docs/google-workspace.md), and check that the Datenschutz
        page names Google as processor. (ca. 25 Minuten)
-14. **Purchases (Anschaffungen) for the next event** (priority high, due in the week of 2026-11-30, as soon as
-    possible). Raised by the owner on 2026-11-30; no purchase list exists yet in this repository or its sub repos.
-    1. Settle the event date and what is missing for it with the owner.
-    2. Compare prices and ratings per item as in `bestcodename/purchases` (CLAUDE.md there holds the criteria).
-    3. Order with delivery before the event, and book each invoice in Dolibarr as the Thomann purchase of
-       2026-10-16 was. (ca. 30 Minuten)
+14. **Book the event purchases of 2026-12-01 in Dolibarr** (priority high, once Amazon offers the invoices on
+    delivery, the last by 2026-12-09). The Dolibarr tickets hold the purchase list. The owner ordered three Amazon
+    orders on 2026-12-01 and paid them from his own bank account. The first holds 4 Kensington K62316WW and 5 PChero
+    polarity reversal cables for TS2610-0036 and TS2610-0041, 209,28 EUR. The second holds 6 1a-TopStore Euro crates
+    (1 EB-622, 3 EB-632, 2 EB-642) for TS2610-0029, 206,68 EUR, which is 38,98 EUR above the German list price and
+    probably shipping to Austria. Both go to Egitlweg 6. The third holds 5 HOUHUI 12 V 3 A power supplies for
+    TS2610-0041, 39,95 EUR, sent to Munich because the seller does not ship to Austria, and the owner brings them
+    before the event.
+    1. Download the three invoices.
+    2. Book one supplier invoice per seller, paid from the owner's member account in Dolibarr (bank account 1) as an
+       advance, as "Transfers to the books' own accounts" in `sdwa5-banksync/docs/paypal.md` describes it.
+       (ca. 20 Minuten)
+    3. Draft the updates of TS2610-0029, -0036 and -0041 with order date, items and amounts, and of TS2610-0028 with
+       the switch to the metraTec DwarfG2-XR v2 and the in-stock BerryBase FT232 board `MUSB-UART-FT`, then post them
+       after the owner's OK. (ca. 10 Minuten)
