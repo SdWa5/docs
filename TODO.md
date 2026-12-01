@@ -125,4 +125,4 @@
     The module has a U.FL connector, so the planned Delock 88580 (MMCX) does not fit and BerryBase D88419 (SMA female
     bulkhead to MHF I, 200 mm) replaces it. It is an SMD module, so the module side needs soldered wires or a carrier
     board instead of Dupont jumpers. 5 V at max. 750 mA and the 3V3 UART match the Mean Well supply and the FT232.
-    The ticket text still names the Chafon parts and ca. 349 EUR; measured with shipping to AT it is ca. 492 EUR.
+    The ticket text still names the Chafon parts and ca. 349 EUR; measured with shipping to AT it is ca. 462 EUR.
