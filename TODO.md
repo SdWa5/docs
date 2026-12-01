@@ -120,6 +120,3 @@
     2. Book one supplier invoice per seller, paid from the owner's member account in Dolibarr (bank account 1) as an
        advance, as "Transfers to the books' own accounts" in `sdwa5-banksync/docs/paypal.md` describes it.
        (ca. 20 Minuten)
-    3. Draft the updates of TS2610-0029, -0036 and -0041 with order date, items and amounts, and of TS2610-0028 with
-       the switch to the metraTec DwarfG2-XR v2 and the in-stock BerryBase FT232 board `MUSB-UART-FT`, then post them
-       after the owner's OK. (ca. 10 Minuten)
