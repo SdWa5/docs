@@ -120,3 +120,9 @@
     2. Book one supplier invoice per seller, paid from the owner's member account in Dolibarr (bank account 1) as an
        advance, as "Transfers to the books' own accounts" in `sdwa5-banksync/docs/paypal.md` describes it.
        (ca. 20 Minuten)
+15. (proposal) **Update TS2610-0028 for the metraTec DwarfG2-XR v2** (ca. 15 Minuten). Found on 2026-12-01 while
+    pricing the build for a member's order, see `2026-12-sdwa5-driver-rfid-reader.md` in the private purchases notes.
+    The module has a U.FL connector, so the planned Delock 88580 (MMCX) does not fit and BerryBase D88419 (SMA female
+    bulkhead to MHF I, 200 mm) replaces it. It is an SMD module, so the module side needs soldered wires or a carrier
+    board instead of Dupont jumpers. 5 V at max. 750 mA and the 3V3 UART match the Mean Well supply and the FT232.
+    The ticket text still names the Chafon parts and ca. 349 EUR; measured with shipping to AT it is ca. 492 EUR.
