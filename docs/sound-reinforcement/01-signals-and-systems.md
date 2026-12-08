@@ -268,7 +268,7 @@ reading rules above.
 - A signal chain runs left to right (`flowchart LR`).
 - A loop, in which the signal returns to where it started, such as a measurement rig from the computer through
   the loudspeaker and the room back to the recorder, is a Mermaid block diagram (`block-beta`). Each device type
-  gets a column with its name on top and no frame, in the order computer, processor, converter, amplifier,
+  gets a column with its name on top and no frame, in the order computer, processor, AD/DA converter, amplifier,
   transducer and acoustics. The signal goes out along the top row and comes back along the bottom row, so the
   diagrams of different rigs put a device of the same purpose in the same place. The
   [rigs of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/docs/routing.md) are drawn this way.

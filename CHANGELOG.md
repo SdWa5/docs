@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Diagram conventions: the converter column is named "AD/DA converter".
 - Diagram conventions: device frames in loop diagrams.
 - Diagram conventions: a loop such as a measurement rig is a block diagram with one column per device type, and a
   diagram of levels runs top to bottom; signal chains stay left to right.
