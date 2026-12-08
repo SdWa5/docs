@@ -30,9 +30,9 @@ Markdown pages here are the current version when the two differ.
   directives and EN standards, then Austrian (ÖVE, ÖNORM) ones. German DIN standards are named where they serve as
   a reference. Laws and regulations are European or Austrian, so readers elsewhere check their own national rules.
 - **Numbers** in tables and worked examples are computed, not copied, and rounded as the text states.
-- **Diagrams** are Mermaid flowcharts rendered by GitHub from the page source. Signal flows from left to right, a
-  box is a device or a function, a solid arrow carries audio and a dotted arrow carries control or clock. Chapter 1
-  explains the conventions.
+- **Diagrams** are Mermaid diagrams rendered by GitHub from the page source. A signal chain flows from left to
+  right, and a loop such as a measurement rig gets one column per device type. A box is a device or a function, a
+  solid arrow carries audio and a dotted arrow carries control or clock. Chapter 1 explains the conventions.
 - **Formulas** use GitHub's math rendering, so they read as formulas in the browser and as plain LaTeX in the
   source.
 - **The SdWa5 rig** appears as a worked example where its own documentation exists. Those links point into the

@@ -262,10 +262,18 @@ and the fastest map for troubleshooting during it.
 
 ### Diagram conventions in this book
 
-The diagrams in this book are Mermaid flowcharts that GitHub renders from the text of the page. They follow the
+The diagrams in this book are Mermaid diagrams that GitHub renders from the text of the page. They follow the
 reading rules above.
 
-- Flow runs left to right (`flowchart LR`).
+- A signal chain runs left to right (`flowchart LR`).
+- A loop, in which the signal returns to where it started, such as a measurement rig from the computer through
+  the loudspeaker and the room back to the recorder, is a Mermaid block diagram (`block-beta`). Each device type
+  gets a column with its name on top and no frame, in the order computer, processor, converter, amplifier,
+  transducer and acoustics. The signal goes out along the top row and comes back along the bottom row, so the
+  diagrams of different rigs put a device of the same purpose in the same place. The
+  [rigs of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/docs/routing.md) are drawn this way.
+- A diagram of levels rather than of a signal path, such as the ranges of a channel, runs top to bottom
+  (`flowchart TB`).
 - A box is a device or a function, and its label names it in plain words, with the second line giving its role.
 - An arrow is a signal path. A dotted arrow (`-.->`) is a control or clock path that carries no audio.
 - Acoustic paths, such as loudspeaker to room, are drawn like electrical ones, because for the system they are just
