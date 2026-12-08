@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Diagram conventions: a loop such as a measurement rig is a block diagram with one column per device type, and a
+  diagram of levels runs top to bottom; signal chains stay left to right.
 - `TODO.md`: item 14 now tracks booking the event purchases ordered on 2026-12-01 in Dolibarr.
 - `TODO.md`: item 14 drops its done step for the Dolibarr ticket updates.
 - TODO: effort estimates halved, by the user's request of 2026-11-16
