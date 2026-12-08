@@ -272,6 +272,8 @@ reading rules above.
   transducer and acoustics. The signal goes out along the top row and comes back along the bottom row, so the
   diagrams of different rigs put a device of the same purpose in the same place. The
   [rigs of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/docs/routing.md) are drawn this way.
+- A frame without fill holds the boxes of one device, such as the notebook of a rig, and the device's name
+  stands in italics in a free cell inside it.
 - A diagram of levels rather than of a signal path, such as the ranges of a channel, runs top to bottom
   (`flowchart TB`).
 - A box is a device or a function, and its label names it in plain words, with the second line giving its role.
