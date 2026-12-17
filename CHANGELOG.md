@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/merch.md` covers the 290 mm screen print and the cut diameters on the button sheets.
 - `dsp`, `3d` and `docs` have a ruleset on `main` (pull request with one approval, no force push, no deletion;
   organisation and repository admins bypass it), and the first contributor has the Write role on them.
 - `TODO.md`: item 15 proposes updating TS2610-0028 for the metraTec DwarfG2-XR v2 parts.
@@ -18,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- [GitHub](docs/services.md#github) now lists the six public repositories and where each contribution belongs.
 - Diagram conventions: the converter column is named "A/D and D/A converter".
 - Diagram conventions: device frames in loop diagrams.
 - Diagram conventions: a loop such as a measurement rig is a block diagram with one column per device type, and a
