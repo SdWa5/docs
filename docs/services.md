@@ -87,6 +87,8 @@ Storefront at https://sdwa5.org used for merch distributed as voluntary
 donations (no commercial sale, no VAT). Also hosts org content pages (About,
 Events, Music/Mixes, Gallery, legal pages).
 
+See [Merch print templates](merch.md) for the screen print and button sheets.
+
 Technical/ops detail: [`sdwa5-vps/docs/shopware/README.md`](../sdwa5-vps/docs/shopware/README.md)
 
 ## Chimo Diazz (hosted for a third party)
@@ -148,17 +150,20 @@ alias `sound@` → `mail@`.
 
 ## GitHub
 
-Three repositories in the GitHub organization **[SdWa5](https://github.com/SdWa5)**, moved there from
-the personal account `bestcodename` on 2026-09-12:
-[docs](https://github.com/SdWa5/docs) (this repo, org documentation),
-[vps](https://github.com/SdWa5/vps) (VPS infrastructure) and
-[3d](https://github.com/SdWa5/3d) (speaker and stage models).
+The [SdWa5 organization](https://github.com/SdWa5) has six public repositories as of 2026-12-16.
 
-All three are still **private**. They are meant to become public, which is gated on the decisions in
-[going-public.md](going-public.md) rather than on any work.
+| What you are working on | Repository |
+|---|---|
+| Association services, [merch templates](merch.md) and handbooks | [docs](https://github.com/SdWa5/docs) |
+| Speaker dimensions, CAD sources, scale models and stage layouts | [3d](https://github.com/SdWa5/3d) |
+| Audio measurements, DSP controls and tuning | [dsp](https://github.com/SdWa5/dsp) |
+| Hosting, shop configuration and print cost estimates | [vps](https://github.com/SdWa5/vps) |
+| Bank and PayPal imports for Dolibarr | [banksync](https://github.com/SdWa5/banksync) |
+| Dolibarr ticket and project tools | [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
 
-**They were moved by pushing into fresh, empty repositories rather than by GitHub's transfer
-function**, on purpose. A transfer moves the same object store, so it would have carried the
+The original three repositories (`docs`, `vps` and `3d`) moved from the personal account
+`bestcodename` on 2026-09-12 and [went public](going-public.md) on 2026-09-30.
+They were pushed into fresh, empty repositories. A transfer would have carried the
 pre-rewrite commits of both history rewrites into the organization. The three personal repositories
 were deleted afterwards, which is what removed that cache.
 
