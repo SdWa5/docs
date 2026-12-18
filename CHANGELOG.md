@@ -8,7 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `TODO.md`: item 16 proposes contributors working in the SdWa5 repositories with a protected `main`.
+- `dsp`, `3d` and `docs` have a ruleset on `main` (pull request with one approval, no force push, no deletion;
+  organisation and repository admins bypass it), and the first contributor has the Write role on them.
 - `TODO.md`: item 15 proposes updating TS2610-0028 for the metraTec DwarfG2-XR v2 parts.
 - `TODO.md`: item 14 tracks the purchases for the next event, due this week.
 - `TODO.md`: item 13 proposes checking Google Workspace's data processing terms and data location.
