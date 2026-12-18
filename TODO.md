@@ -126,11 +126,3 @@
     bulkhead to MHF I, 200 mm) replaces it. It is an SMD module, so the module side needs soldered wires or a carrier
     board instead of Dupont jumpers. 5 V at max. 750 mA and the 3V3 UART match the Mean Well supply and the FT232.
     The ticket text still names the Chafon parts and ca. 349 EUR; measured with shipping to AT it is ca. 462 EUR.
-16. (proposal) **Contributors work in the SdWa5 repositories themselves, not in forks** (ca. 15 Minuten, after the
-    event of 2026-12-19). Owner's goal of 2026-12-18: everything lives in the SdWa5 repositories. Until then the first
-    outside contributor (`andiberni3-afk`) works through forks and pull requests. Measured on 2026-12-18: `dsp`, `3d`
-    and `docs` are public, `main` is unprotected in all three, and the owner is the only member of the organisation.
-    Then: Write role for contributors on the repositories they work on, and a ruleset on `main` that requires a pull
-    request, with the organisation admins allowed to bypass it, so the merges of the owner's agent sessions keep
-    going straight to `main`. Check that with one test push to each repository before the first contributor
-    branch lands.
