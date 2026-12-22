@@ -11,7 +11,7 @@
        drive, which is why the `SdWa5:` rclone remote cannot see it without a `--drive-team-drive ""` override.
        Deleting or renaming anything needs a write scope, since that remote is `scope = drive.readonly`. See `SIG-1`
        in [sdwa5-3d/TODO.md](sdwa5-3d/TODO.md)
-    2. (proposal) **back up the Shared Drive "SdWa5"** (ca. 1 Stunde). Its `Dokumente`, `Hardware` and `Medien`
+    2. (proposal) **back up the Shared Drive "SdWa5"**. Its `Dokumente`, `Hardware` and `Medien`
        hold 887 files with 9.42 GiB (measured 2026-11-16), and no repository documents a backup of them. restic on
        sdwa5-vps saves only the server into "SdWa5 Backup". A read-only service account as in the `offsite-backup`
        mirror of "Ripper privat" in bestcodename/ai could sync the drive either on sdwa5-vps into its restic paths
@@ -67,7 +67,7 @@
     1. Investigate synchronizing Shopware content with `sdwa5-vps` or a new sibling repository, so it can be
        versioned and maintained alongside the other website sources.
 9. **Mark AI-agent OAuth clients agentic by 11.11.2026** (GCP `sdwa5-automation`, `pro-icon-447800-e5`).
-   Else Workspace MCP rejects them; fixed per client from 12.11. (ca. 10 Minuten)
+   Else Workspace MCP rejects them; fixed per client from 12.11.
 10. Dolibarr UI, a general ERP/CRM frontend, proposed as a new sibling repository
     1. Conceptualize, define and implement a general frontend for an ERP/CRM. This project covers function only, so
        the theme design stays open for now.
@@ -97,7 +97,7 @@
     2. Proposal: one reusable workflow (`on: workflow_call`) for the secret scan and the checksum-verified tool
        download, in a repository such as `SdWa5/.github`, which every repository calls at a pinned ref. A gitleaks
        or action upgrade is then one change instead of five. The PHP and JS jobs stay in each repository, because
-       their commands differ. (ca. 25 Minuten)
+       their commands differ.
 13. Check Google Workspace's data processing terms and data location for `sdwa5.org` (proposal)
     1. Requested on 2026-11-30. [docs/google-workspace.md](docs/google-workspace.md) records only the Nonprofits
        approval, nothing about the processing contract or where the data lives.
@@ -107,7 +107,7 @@
        is possible, and how transfers outside the EU are covered (standard contractual clauses or the EU-US Data
        Privacy Framework).
     4. Write the result into [docs/google-workspace.md](docs/google-workspace.md), and check that the Datenschutz
-       page names Google as processor. (ca. 25 Minuten)
+       page names Google as processor.
 14. **Book the event purchases of 2026-12-01 in Dolibarr** (priority high, once Amazon offers the invoices on
     delivery, the last by 2026-12-09). The Dolibarr tickets hold the purchase list. The owner ordered three Amazon
     orders on 2026-12-01 and paid them from his own bank account. The first holds 4 Kensington K62316WW and 5 PChero
@@ -119,8 +119,7 @@
     1. Download the three invoices.
     2. Book one supplier invoice per seller, paid from the owner's member account in Dolibarr (bank account 1) as an
        advance, as "Transfers to the books' own accounts" in `sdwa5-banksync/docs/paypal.md` describes it.
-       (ca. 20 Minuten)
-15. (proposal) **Update TS2610-0028 for the metraTec DwarfG2-XR v2** (ca. 15 Minuten). Found on 2026-12-01 while
+15. (proposal) **Update TS2610-0028 for the metraTec DwarfG2-XR v2**. Found on 2026-12-01 while
     pricing the build for a member's order, see `2026-12-sdwa5-driver-rfid-reader.md` in the private purchases notes.
     The module has a U.FL connector, so the planned Delock 88580 (MMCX) does not fit and BerryBase D88419 (SMA female
     bulkhead to MHF I, 200 mm) replaces it. It is an SMD module, so the module side needs soldered wires or a carrier

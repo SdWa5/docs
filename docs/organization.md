@@ -109,8 +109,8 @@ PayPal alone leaves two gaps open, recorded on 2026-10-05 as proposals for the V
 
 Both gaps point to an Austrian Vereinskonto. finanzinfo.at (as of 2026-08-17) puts Austrian price
 lists between 10.76 € a quarter and 23.49 € a month, and collecting SEPA direct debits also needs a
-creditor ID and a collection agreement with the bank. Comparing three concrete offers would take
-ca. 1 Stunde.
+creditor ID and a collection agreement with the bank. Three concrete offers are
+still to be compared.
 
 ## Statutes (Vereinsstatuten)
 
