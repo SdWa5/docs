@@ -1,3 +1,5 @@
+Items marked `(internal)` are tracked outside this repository.
+
 1. improve docs [docs](docs)
     1. keep docs split by topic — one service/topic per file (like docs/shopware/); split future files if they grow too
        big
@@ -11,11 +13,7 @@
        drive, which is why the `SdWa5:` rclone remote cannot see it without a `--drive-team-drive ""` override.
        Deleting or renaming anything needs a write scope, since that remote is `scope = drive.readonly`. See `SIG-1`
        in [sdwa5-3d/TODO.md](sdwa5-3d/TODO.md)
-    2. (proposal) **back up the Shared Drive "SdWa5"**. Its `Dokumente`, `Hardware` and `Medien`
-       hold 887 files with 9.42 GiB (measured 2026-11-16), and no repository documents a backup of them. restic on
-       sdwa5-vps saves only the server into "SdWa5 Backup". A read-only service account as in the `offsite-backup`
-       mirror of "Ripper privat" in bestcodename/ai could sync the drive either on sdwa5-vps into its restic paths
-       or on both workstations into their own backups
+    2. (internal)
 5. Mapping engine inspired by Mapshroom and Resolume, possibly as a new sibling repository
     1. Resolume's UI does not suit us, and Mapshroom is only a simple vibe so far. The goal is a powerful engine of
        our own that covers most of Resolume's features. Decide first between a new UI on top of Resolume and a
@@ -45,10 +43,7 @@
        Sitz, so it cannot be a Zweigverein; the draft's § 1 Abs. 3 allows cooperation and membership instead.
     4. Check whether a liability insurance is worth it. Under § 24 Abs. 7 VerG it covers the indemnity an unpaid
        Vorstand member can claim from the Verein for damages owed to third parties.
-    5. Check whether the notification of the new Zustellanschrift under § 14 Abs. 3 VerG was filed, and whether the
-       Impressum, Datenschutz and AGB pages, Dolibarr, Google Workspace, PayPal and the domain registrant carry the
-       new address. The repository has no record of the filing, the four weeks from 2026-09-14 ended on
-       2026-10-12, and the 0.10.0 changelog listed all those places as still showing the old address.
+    5. (internal)
     6. Once the amendment is registered, replace [docs/statuten.md](docs/statuten.md) with the new text and delete
        the draft. Move the competent authority in [docs/organization.md](docs/organization.md) to the
        BH Salzburg-Umgebung and update its key points, and change the AGB place of jurisdiction to Hof bei Salzburg
@@ -66,8 +61,7 @@
    sdwa5.org Shopware instance.
     1. Investigate synchronizing Shopware content with `sdwa5-vps` or a new sibling repository, so it can be
        versioned and maintained alongside the other website sources.
-9. **Mark AI-agent OAuth clients agentic by 11.11.2026** (GCP `sdwa5-automation`, `pro-icon-447800-e5`).
-   Else Workspace MCP rejects them; fixed per client from 12.11.
+9. (internal)
 10. Dolibarr UI, a general ERP/CRM frontend, proposed as a new sibling repository
     1. Conceptualize, define and implement a general frontend for an ERP/CRM. This project covers function only, so
        the theme design stays open for now.
@@ -108,20 +102,5 @@
        Privacy Framework).
     4. Write the result into [docs/google-workspace.md](docs/google-workspace.md), and check that the Datenschutz
        page names Google as processor.
-14. **Book the event purchases of 2026-12-01 in Dolibarr** (priority high, once Amazon offers the invoices on
-    delivery, the last by 2026-12-09). The Dolibarr tickets hold the purchase list. The owner ordered three Amazon
-    orders on 2026-12-01 and paid them from his own bank account. The first holds 4 Kensington K62316WW and 5 PChero
-    polarity reversal cables for TS2610-0036 and TS2610-0041, 209,28 EUR. The second holds 6 1a-TopStore Euro crates
-    (1 EB-622, 3 EB-632, 2 EB-642) for TS2610-0029, 206,68 EUR, which is 38,98 EUR above the German list price and
-    probably shipping to Austria. Both go to Egitlweg 6. The third holds 5 HOUHUI 12 V 3 A power supplies for
-    TS2610-0041, 39,95 EUR, sent to Munich because the seller does not ship to Austria, and the owner brings them
-    before the event.
-    1. Download the three invoices.
-    2. Book one supplier invoice per seller, paid from the owner's member account in Dolibarr (bank account 1) as an
-       advance, as "Transfers to the books' own accounts" in `sdwa5-banksync/docs/paypal.md` describes it.
-15. (proposal) **Update TS2610-0028 for the metraTec DwarfG2-XR v2**. Found on 2026-12-01 while
-    pricing the build for a member's order, see `2026-12-sdwa5-driver-rfid-reader.md` in the private purchases notes.
-    The module has a U.FL connector, so the planned Delock 88580 (MMCX) does not fit and BerryBase D88419 (SMA female
-    bulkhead to MHF I, 200 mm) replaces it. It is an SMD module, so the module side needs soldered wires or a carrier
-    board instead of Dupont jumpers. 5 V at max. 750 mA and the 3V3 UART match the Mean Well supply and the FT232.
-    The ticket text still names the Chafon parts and ca. 349 EUR; measured with shipping to AT it is ca. 462 EUR.
+14. (internal)
+15. (internal)
