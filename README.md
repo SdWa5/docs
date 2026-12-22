@@ -43,6 +43,8 @@ See [`docs/`](docs/) for:
 - [`sdwa5-pmtools`](https://github.com/SdWa5/dolibarr-pmtools) — Dolibarr module that adds ticket
   dictionary writes and ticket close, cancel and reopen to the REST API, and ticket and project
   tools to the core MCP server
+- [`sdwa5-xdj-rr`](https://github.com/SdWa5/xdj-rr) — checklist for the service test mode of the
+  association's Pioneer XDJ-RR, with a panel map to mark faulty controls and a report of the results
 
 ## Checks
 
@@ -52,8 +54,8 @@ See [`docs/`](docs/) for:
   against the filesystem. External URLs are fetched weekly on Mondays instead of per push, so a
   rate limit never fails a build over an unrelated commit.
 - **Secrets.** The working tree and the full history are scanned with
-  [gitleaks](https://github.com/gitleaks/gitleaks). The same scanner also runs in the VPS, 3d and DSP repositories.
-  A public repository publishes every past commit at once.
+  [gitleaks](https://github.com/gitleaks/gitleaks). The same scanner also runs in the VPS, 3d, DSP and
+  XDJ-RR repositories. A public repository publishes every past commit at once.
 - **Acoustics.** [`scripts/acoustics/`](scripts/acoustics/) generates [Acoustics](docs/acoustics.md) and its
   graphs. Its tests check the energy balance and the estimate marks, compare curve inputs with the ten table
   frequencies and the additional source inputs, and regenerate the page and the graphs to catch a stale commit.

@@ -150,13 +150,14 @@ alias `sound@` → `mail@`.
 
 ## GitHub
 
-The [SdWa5 organization](https://github.com/SdWa5) has six public repositories as of 2026-12-16.
+The [SdWa5 organization](https://github.com/SdWa5) has seven public repositories as of 2026-12-22.
 
 | What you are working on | Repository |
 |---|---|
 | Association services, [merch templates](merch.md) and handbooks | [docs](https://github.com/SdWa5/docs) |
 | Speaker dimensions, CAD sources, scale models and stage layouts | [3d](https://github.com/SdWa5/3d) |
 | Audio measurements, DSP controls and tuning | [dsp](https://github.com/SdWa5/dsp) |
+| Service test checklist for the XDJ-RR | [xdj-rr](https://github.com/SdWa5/xdj-rr) |
 | Hosting, shop configuration and print cost estimates | [vps](https://github.com/SdWa5/vps) |
 | Bank and PayPal imports for Dolibarr | [banksync](https://github.com/SdWa5/banksync) |
 | Dolibarr ticket and project tools | [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
