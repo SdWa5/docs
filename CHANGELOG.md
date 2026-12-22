@@ -13,11 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/merch.md` covers the 290 mm screen print and the cut diameters on the button sheets.
 - `dsp`, `3d` and `docs` have a ruleset on `main` (pull request with one approval, no force push, no deletion;
   organisation and repository admins bypass it), and the first contributor has the Write role on them.
-- `TODO.md`: item 15 proposes updating TS2610-0028 for the metraTec DwarfG2-XR v2 parts.
-- `TODO.md`: item 14 tracks the purchases for the next event, due this week.
+- `composer.json`: licence field
 - `TODO.md`: item 13 proposes checking Google Workspace's data processing terms and data location.
 - `TODO.md`: item 12 proposes a shared CI workflow for the secret scan and the checksum-verified tool download.
-- `TODO.md`: item 4.2 proposes a backup of the Shared Drive "SdWa5".
 
 ### Changed
 
@@ -26,8 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Diagram conventions: device frames in loop diagrams.
 - Diagram conventions: a loop such as a measurement rig is a block diagram with one column per device type, and a
   diagram of levels runs top to bottom; signal chains stay left to right.
-- `TODO.md`: item 14 now tracks booking the event purchases ordered on 2026-12-01 in Dolibarr.
-- `TODO.md`: item 14 drops its done step for the Dolibarr ticket updates.
+- `TODO.md`, `docs/`: internal items are kept outside this repository, descriptions shortened
 - TODO: effort estimates halved, by the user's request of 2026-11-16
 
 ### Removed

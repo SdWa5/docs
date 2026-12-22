@@ -628,8 +628,8 @@ update cadence is part of the decision to publish.
 
 **Describe a mechanism, not its current weakness.** How the firewall, the backups or the admin access
 work can be public. Which administration page is reachable from the internet today, which accounts
-lack a second factor and which policy is relaxed belong in the vault or a private tracker until they
-are fixed. The same holds for anything stated per member.
+lack a second factor and which policy is relaxed belong in the vault or a private tracker (this
+organisation's is `SdWa5/internal`) until they are fixed. The same holds for anything stated per member.
 
 **Read the repositories together.** Two files that are harmless apart can map a nickname to a role, a
 mailbox to a credential or a host to its owner. Every check runs over all public repositories at
