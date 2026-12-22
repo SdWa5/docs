@@ -369,7 +369,7 @@ and Absorbed; an estimated R additionally marks Absorbed when τ ≥ 0.005, the 
   [PDF](https://www.enterpriseprecast.com/wp-content/uploads/2023/05/Acoustics.pdf)
 - T. Blinet, C. Guigou-Carter, P. Glé, A. Clément. *Acoustic performance of raw earth construction systems:
   measurement and prediction*, Forum Acusticum 2026, Fig. 4a and Fig. 5. Preliminary, not reviewed by the
-  conference. [PDF](https://dael.euracoustics.org/confs/fa2026/data/articles/000651.pdf)
+  conference. [PDF](https://dael.euracoustics.org/confs/fa2026/pdf/000651.pdf)
 - F. Alton Everest. *The Master Handbook of Acoustics*, 4th ed. McGraw-Hill, 2001, Appendix A, the cotton and
   velour drape rows.
 - pyroomacoustics. *Materials database*, after M. Vorländer, *Auralization*, Springer, 2008, Appendix A.
