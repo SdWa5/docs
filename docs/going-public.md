@@ -477,6 +477,28 @@ with secret scanning, push protection and private vulnerability reporting switch
 **The old repository stays where it is.** It is private, it holds the pre-rewrite history, and only its owner can
 archive or delete it. Nothing was transferred from it, so the new repository has no cached pre-rewrite objects.
 
+## The repository `sdwa5-xdj-rr`, published on 2026-12-22
+
+The checklist for the service test mode of the association's XDJ-RR was an untracked folder next to the siblings.
+It was cleaned before its first commit, so no history had to be rewritten.
+
+**What came out before the first commit.** Effort estimates in its TODO, a statistic of a personal music library
+in the device file and a business development domain. None of them occurs in a commit, a commit message or a CI
+log.
+
+**What was checked while it was private.** `main` was the only ref and had three commits. `repo_sweep.py` read
+every file version, commit message and identity with the private deny-list, the logs of the three CI runs were
+scanned with the same list, and a second session read every tracked file. Nothing private came up. The sweep left
+three hints on file names, for the `.env`, `.env.dev` and `.env.test` that Symfony commits by design. With the
+allowlist off, gitleaks finds the `APP_SECRET` in `.env.dev`, as in `sdwa5-dsp`.
+
+**The licence is MIT alone, like `sdwa5-dsp`.** The README says that the project is not affiliated with AlphaTheta
+or Pioneer DJ.
+
+**Private first and public after the checks.** The organization's security configuration attached itself with the
+switch, so secret scanning, push protection, private vulnerability reporting, Dependabot alerts and code scanning
+are on as in `sdwa5-dsp`. A clone without a login had the same tree as the local checkout afterwards.
+
 ## The licence, which is a separate decision
 
 No repository has a `LICENSE` file, and the root `README.md` says "No license specified — all rights

@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `SdWa5/xdj-rr` is public, listed in the README and in [GitHub](docs/services.md#github), and recorded in
+  [Going public](docs/going-public.md).
 - `docs/merch.md` covers the 290 mm screen print and the cut diameters on the button sheets.
 - `dsp`, `3d` and `docs` have a ruleset on `main` (pull request with one approval, no force push, no deletion;
   organisation and repository admins bypass it), and the first contributor has the Write role on them.
@@ -19,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- [GitHub](docs/services.md#github) now lists the six public repositories and where each contribution belongs.
+- [GitHub](docs/services.md#github) now lists the public repositories and where each contribution belongs.
 - Diagram conventions: the converter column is named "A/D and D/A converter".
 - Diagram conventions: device frames in loop diagrams.
 - Diagram conventions: a loop such as a measurement rig is a block diagram with one column per device type, and a
