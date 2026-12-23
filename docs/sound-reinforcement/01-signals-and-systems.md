@@ -262,7 +262,7 @@ and the fastest map for troubleshooting during it.
 
 ### Diagram conventions in this book
 
-The diagrams in this book are Mermaid diagrams that GitHub renders from the text of the page. They follow the
+The diagrams in this book are Mermaid diagrams, rendered from the text of the page. They follow the
 reading rules above.
 
 - A signal chain runs left to right (`flowchart LR`).

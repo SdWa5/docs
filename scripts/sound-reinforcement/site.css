@@ -1,0 +1,102 @@
+/* The handbook's pages at docs.sdwa5.org, dark only, in the colours of the SdWa5/dsp pages next to them. */
+:root {
+    color-scheme: dark;
+    --bg: #0d0f0e;
+    --ink: #eaeaea;
+    --mute: #9a9a9a;
+    --line: #2c2f2d;
+    --green: #1f4a33;
+    --accent: #7fe3aa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 Inter, system-ui, sans-serif;
+}
+
+a { color: var(--accent); }
+/* The text keeps a readable line length, and diagrams may use the room on both sides of it. */
+main {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 56rem) 1fr;
+    align-content: start;
+    padding: 1rem 1rem 3rem;
+}
+
+main > * { grid-column: 2; margin-block: .5rem; }
+main > .diagram { grid-column: 1 / -1; }
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h2 { margin-top: 2.2rem; }
+h3 { margin-top: 1.4rem; }
+
+blockquote {
+    margin: 1.5rem 0;
+    padding: .1rem 1rem;
+    border-left: 3px solid #d9a441;
+    background: #1d1a12;
+}
+
+/* Wide content scrolls in its own box, so the page never does. */
+table, pre, .diagram, .katex-display { overflow-x: auto; }
+
+table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    border-collapse: collapse;
+    font-size: .9em;
+}
+
+th, td {
+    padding: .4rem .7rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+th { color: var(--mute); }
+code { padding: .1em .3em; border-radius: 3px; background: #1b1e1c; font-size: .9em; }
+pre { padding: 1rem; background: #1b1e1c; }
+pre code { padding: 0; }
+.katex-display { overflow-y: hidden; }
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+.book { padding: .8rem 1rem; background: var(--green); font-size: .95rem; line-height: 1.4; }
+.book a { color: var(--ink); text-decoration: none; }
+.book a:hover, .book a[aria-current] { text-decoration: underline; }
+.book a[aria-current] { font-weight: 600; }
+.book summary { margin-top: .5rem; font-weight: 600; cursor: pointer; }
+.book ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.book li { margin: .45rem 0; }
+.book ul ul { padding-left: 1.2rem; font-size: .9em; }
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.pager a:last-child { text-align: right; }
+footer { margin-top: 2rem; color: var(--mute); font-size: .85rem; }
+
+/* With room for it, the list of chapters stands open beside the text. */
+@media (min-width: 75rem) {
+    body { display: grid; grid-template-columns: 20rem minmax(0, 1fr); }
+    .book { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .book summary { list-style: none; }
+    .book details::details-content { content-visibility: visible; }
+}
+
+/* Without it, a diagram keeps a readable size and scrolls. */
+@media (max-width: 75rem) {
+    .diagram svg { max-width: none; zoom: .7; }
+}

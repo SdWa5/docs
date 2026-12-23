@@ -27,7 +27,8 @@ See [`docs/`](docs/) for:
   finishes reflect, absorb and let through, sand-filled timber wall included
 - [Sound reinforcement](docs/sound-reinforcement.md) — a handbook on live sound in twenty
   chapters, from the physics of sound to the design and tuning of a system, drafted chapter by chapter, with an
-  appendix of units, abbreviations and symbols
+  appendix of units, abbreviations and symbols, also online at
+  [docs.sdwa5.org](https://docs.sdwa5.org/sound-reinforcement/)
 
 ## Sub-repositories
 
@@ -62,10 +63,15 @@ See [`docs/`](docs/) for:
   Curves use unrounded energy inputs; tests separately verify the tables' rounding and display limits.
   Direct labels merge identical curves, show pink noise averages and order endpoint ties by that average.
   Tests check the label order, fit and averages; the page's tables and source descriptions identify measurements and estimates.
-- **Sound reinforcement PDF.** [`scripts/sound-reinforcement/`](scripts/sound-reinforcement/) renders
-  [Sound reinforcement](docs/sound-reinforcement.md) into one PDF. Its tests run without a browser and check that
-  every chapter, formula and diagram is in the document and that every in-document link lands on a heading. They also
+- **Sound reinforcement.** [`scripts/sound-reinforcement/`](scripts/sound-reinforcement/) renders
+  [Sound reinforcement](docs/sound-reinforcement.md) into web pages and one PDF. Its tests run without a browser and
+  check that every chapter, formula and diagram is there and that every link between them lands on a heading. They also
   check that the appendix lists every abbreviation the chapters use and links each to a chapter that contains it.
+
+[`.github/workflows/site.yml`](.github/workflows/site.yml) runs when a chapter or the renderer changes on `main`. It
+builds the web pages and the PDF and replaces the branch `site` with them, which the VPS serves at
+[docs.sdwa5.org/sound-reinforcement](https://docs.sdwa5.org/sound-reinforcement/) within five minutes
+([docs site](sdwa5-vps/docs/docs-site.md)).
 
 The CI installer regression tests and the link and secret checks run locally against the same configuration:
 
@@ -91,14 +97,15 @@ Without the libraries the table tests still run and the graph tests are skipped,
 `ACOUSTICS_REQUIRE_GRAPHS=1` turns that skip into a failure, as in CI. The PNGs are compared byte for byte.
 That comparison has been confirmed on Python 3.12 only, the version CI uses.
 
-The sound reinforcement PDF is rebuilt by hand after chapters change, because CI does not install a browser. It
-needs Node 20 or later. `CHROME` names a Chromium binary, and without it `npx playwright-core install chromium`
-downloads one. The build fails when a diagram or a formula did not render.
+The same build runs locally with Node 20 or later. `CHROME` names a Chromium binary, and without it
+`npx playwright-core install chromium` downloads one. A build fails when a diagram did not render. `npm run build`
+rewrites the PDF in this repository, which CI leaves alone.
 
 ```sh
 cd scripts/sound-reinforcement
 npm ci
 npm test
+CHROME=/path/to/chrome npm run site -- /tmp/handbook
 CHROME=/path/to/chrome npm run build
 ```
 
@@ -108,8 +115,9 @@ sit in subdirectories here and are gitignored, so CI clones all three public rep
 A failed clone fails the check rather than excluding that repository. Locally they are already
 present and the check just works.
 
-GitHub Actions reads repository contents only and does not persist checkout credentials. Action
-references use upstream commit SHAs. The lychee and gitleaks release archives must match committed
+GitHub Actions reads repository contents only and does not persist checkout credentials. The one exception is the
+job that writes the branch `site`, and it runs none of the npm packages. Action references use upstream commit
+SHAs. The lychee and gitleaks release archives must match committed
 SHA-256 values before extraction or installation. Updating a tool means reviewing its release and
 updating its version and checksum together. The installer tests cover valid archives, corruption,
 failed downloads and preservation of an existing installation after a failed verification.

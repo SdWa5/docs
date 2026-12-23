@@ -81,8 +81,8 @@ jobs:
           ACOUSTICS_REQUIRE_GRAPHS: '1'
         run: python -B -m unittest discover -s scripts/acoustics/tests -v
 
-  # scripts/sound-reinforcement/ renders the handbook into one document for the PDF. The tests need no browser,
-  # so the runner's own Node is enough and no further action is pinned. npm ci installs exactly the
+  # scripts/sound-reinforcement/ renders the handbook into web pages and one PDF, which site.yml builds. The tests
+  # need no browser, so the runner's own Node is enough and no further action is pinned. npm ci installs exactly the
   # package-lock.json, whose integrity hashes play the part of the hash-pinned requirements.txt above.
   sound-reinforcement:
     runs-on: ubuntu-latest

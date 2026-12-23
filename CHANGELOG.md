@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-23
+
 ### Added
 
+- [Sound reinforcement](docs/sound-reinforcement.md) as web pages and one PDF at
+  [docs.sdwa5.org](https://docs.sdwa5.org/sound-reinforcement/). `site.yml` builds both when a chapter changes and
+  writes them to the branch `site`.
+- `docs/services.md`: docs site
 - `SdWa5/xdj-rr` is public, listed in the README and in [GitHub](docs/services.md#github), and recorded in
   [Going public](docs/going-public.md).
 - `docs/merch.md` covers the 290 mm screen print and the cut diameters on the button sheets.
