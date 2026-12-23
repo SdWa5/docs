@@ -112,7 +112,7 @@ body{font:10.5pt/1.45 "DejaVu Serif",Georgia,serif;color:#111;margin:0}
 h1{font:600 20pt/1.2 "DejaVu Sans",sans-serif;margin:0 0 12pt}
 h2{font:600 13.5pt/1.25 "DejaVu Sans",sans-serif;margin:18pt 0 6pt;break-after:avoid}
 h3,h4{font:600 11pt/1.3 "DejaVu Sans",sans-serif;margin:12pt 0 4pt;break-after:avoid}
-.chapter{break-before:page}.chapter:first-child{break-before:auto}
+.chapter+.chapter{break-before:page}
 table{border-collapse:collapse;margin:8pt 0;font-size:9pt;break-inside:auto}
 th,td{border:0.5pt solid #999;padding:2pt 5pt;vertical-align:top}
 th{background:#eee}tr{break-inside:avoid}
@@ -124,7 +124,7 @@ a{color:#0645ad;text-decoration:none}
 .katex-display{margin:6pt 0}
 .built{font:8pt "DejaVu Sans",sans-serif;color:#666}
 </style></head><body>
-<p class="built">Built ${built} from github.com/SdWa5/docs. The Markdown pages there are the current version.</p>
+<p class="built">Built ${built} from github.com/SdWa5/docs. The current version is at docs.sdwa5.org/sound-reinforcement.</p>
 ${body}
 <script src="${mermaid}"></script>
 <script>mermaid.initialize({startOnLoad:false,theme:'neutral',flowchart:{htmlLabels:false}});
