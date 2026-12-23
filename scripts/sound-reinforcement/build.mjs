@@ -1,17 +1,19 @@
 // Prints the sound reinforcement handbook to one PDF through headless Chromium.
 //
-// Usage: node build.mjs [out.pdf]
-// The default output is docs/assets/sound-reinforcement/sdwa5-sound-reinforcement.pdf. CHROME names the browser
-// binary; without it, playwright-core uses the Chromium that `npx playwright-core install chromium` downloaded.
-// The run fails if a diagram or a formula did not render.
+// Usage: node build.mjs OUT.pdf
+// CHROME names the browser binary; without it, playwright-core uses the Chromium that
+// `npx playwright-core install chromium` downloaded. The run fails if a diagram or a formula did not render.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
-import { renderHtml, repoRoot } from './render.mjs';
+import { renderHtml } from './render.mjs';
 
-const out = path.resolve(process.argv[2]
-  ?? path.join(repoRoot, 'docs/assets/sound-reinforcement/sdwa5-sound-reinforcement.pdf'));
+if (!process.argv[2]) {
+  console.error('Usage: node build.mjs OUT.pdf');
+  process.exit(2);
+}
+const out = path.resolve(process.argv[2]);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sdwa5-sr-'));
 const htmlPath = path.join(tmp, 'sound-reinforcement.html');
 fs.writeFileSync(htmlPath, renderHtml());

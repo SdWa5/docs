@@ -16,8 +16,7 @@ the banners. Until then, treat named standards, editions and limit values as poi
 
 The book is online as [web pages](https://docs.sdwa5.org/sound-reinforcement/) and as one
 [PDF](https://docs.sdwa5.org/sound-reinforcement/sdwa5-sound-reinforcement.pdf), both rebuilt whenever a chapter
-changes. The [PDF in the repository](assets/sound-reinforcement/sdwa5-sound-reinforcement.pdf) is rebuilt by hand
-and can be older.
+changes.
 
 ## Conventions
 

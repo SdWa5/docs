@@ -2,7 +2,9 @@
 // inside the site lands on a page and a heading that exist.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageHref, renderHtml, renderPages, sourceFiles } from '../render.mjs';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { here, pageHref, renderHtml, renderPages, sourceFiles } from '../render.mjs';
 
 const diagrams = [];
 const pages = new Map(renderPages({ diagram: source => { diagrams.push(source); return ''; } }));
@@ -49,4 +51,12 @@ test('links are rewritten for the site', () => {
   assert.equal(pageHref('../../sdwa5-3d/docs/signal-chain.md#mains', 'ch17', pageOf),
     'https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#mains');
   assert.equal(pageHref('https://example.org/a', 'ch01', pageOf), 'https://example.org/a');
+});
+
+test('the builders ask for a target, so no build lands in the repository by default', () => {
+  for (const builder of ['build.mjs', 'build-site.mjs']) {
+    const run = spawnSync(process.execPath, [path.join(here, builder)], { encoding: 'utf8' });
+    assert.equal(run.status, 2, builder);
+    assert.match(run.stderr, /^Usage: /, builder);
+  }
 });
