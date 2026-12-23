@@ -81,6 +81,16 @@ peers share the same public network.
 
 Technical/ops detail: [`sdwa5-vps/docs/jami.md`](../sdwa5-vps/docs/jami.md)
 
+## Docs site
+
+Public pages about the association's technical knowledge, live since 2026-12-23. Instance: https://docs.sdwa5.org
+
+It shows how the sound system is set, wired and measured, from [SdWa5/dsp](https://github.com/SdWa5/dsp), and the
+handbook [Sound reinforcement](sound-reinforcement.md) as web pages and one PDF. A change in either repository is
+online a few minutes later.
+
+Technical/ops detail: [`sdwa5-vps/docs/docs-site.md`](../sdwa5-vps/docs/docs-site.md)
+
 ## Shopware (shop / merch)
 
 Storefront at https://sdwa5.org used for merch distributed as voluntary

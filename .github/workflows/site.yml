@@ -1,0 +1,86 @@
+name: Site
+
+# Builds the web pages and the PDF of the sound reinforcement handbook and puts them on the branch `site`. The VPS
+# pulls that branch every five minutes and serves it at https://docs.sdwa5.org/sound-reinforcement/.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/sound-reinforcement.md
+      - docs/sound-reinforcement/**
+      - scripts/sound-reinforcement/**
+      - .github/workflows/site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time and none cancelled, so an older build never replaces a newer one.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OUT: ${{ github.workspace }}/site/sound-reinforcement
+    defaults:
+      run:
+        working-directory: scripts/sound-reinforcement
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install the fonts of the PDF and the diagrams
+        run: |
+          sudo apt-get update --quiet
+          sudo apt-get install --yes --quiet --no-install-recommends fonts-dejavu fonts-liberation
+      - name: Install the locked packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test the rendering
+        run: npm test
+      - name: Build the pages and the PDF with the runner's browser
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          npm run site -- "$OUT"
+          npm run build -- "$OUT/sdwa5-sound-reinforcement.pdf"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job in this repository that may write. It runs none of the npm packages, which is why it is a job of
+  # its own. The branch holds one commit without history, because everything on it can be built again.
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+      - name: Replace the branch `site`
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Outside the downloaded files, so nothing in them can configure Git.
+          GIT_DIR: ${{ runner.temp }}/site.git
+          GIT_WORK_TREE: ${{ github.workspace }}/site
+        run: |
+          git init --quiet --initial-branch=site
+          git add --all
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message "Built from $GITHUB_SHA"
+          # Git asks this helper for the token, which keeps it out of the command line.
+          # shellcheck disable=SC2016
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' \
+            push --quiet --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" site

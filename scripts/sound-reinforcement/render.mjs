@@ -1,5 +1,6 @@
-// Renders the sound reinforcement handbook (index plus every chapter) into one self-contained HTML document.
-// build.mjs prints it to PDF, and the tests check it without a browser.
+// Renders the sound reinforcement handbook (index plus every chapter), either into one self-contained HTML document,
+// which build.mjs prints to PDF, or into one web page per file, which build-site.mjs writes for docs.sdwa5.org.
+// The tests check both without a browser.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,8 @@ import katex from 'katex';
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const repoRoot = path.resolve(here, '../..');
 
+const { escapeHtml } = new MarkdownIt().utils;
+const repository = 'https://github.com/SdWa5/docs/blob/main/';
 const siblings = {
   'sdwa5-3d': 'https://github.com/SdWa5/3d/blob/main/',
   'sdwa5-dsp': 'https://github.com/SdWa5/dsp/blob/main/',
@@ -32,6 +35,14 @@ export function sourceFiles(repo = repoRoot) {
 export const slug = s => s.trim().toLowerCase().replace(/<[^>]+>/g, '')
   .replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-');
 
+/** Maps a link to a sibling repository or to another document of this one to its GitHub URL. */
+function githubHref(p, anchor, current) {
+  const m = p.match(/^(?:\.\.\/)+(sdwa5-3d|sdwa5-dsp|sdwa5-vps)\/(.*)$/);
+  const url = m ? siblings[m[1]] + m[2]
+    : repository + path.normalize(path.join(current === 'ch00' ? 'docs' : 'docs/sound-reinforcement', p));
+  return url + (anchor ? '#' + anchor : '');
+}
+
 /**
  * Maps a Markdown link to its target in the single document. Links between chapters become in-document anchors
  * (section id plus heading slug), links to sibling repositories and other docs become GitHub URLs.
@@ -40,12 +51,41 @@ export function rewriteHref(href, current, idOf) {
   if (/^[a-z]+:/i.test(href)) return href;
   const [p, a = ''] = href.split('#');
   if (!p) return '#' + current + '-' + a;
-  const m = p.match(/^(?:\.\.\/)+(sdwa5-3d|sdwa5-dsp|sdwa5-vps)\/(.*)$/);
-  if (m) return siblings[m[1]] + m[2] + (a ? '#' + a : '');
-  const base = path.basename(p);
-  if (idOf[base]) return '#' + idOf[base] + (a ? '-' + a : '');
-  const rel = path.normalize(path.join(current === 'ch00' ? 'docs' : 'docs/sound-reinforcement', p));
-  return 'https://github.com/SdWa5/docs/blob/main/' + rel + (a ? '#' + a : '');
+  const id = idOf[path.basename(p)];
+  return id ? '#' + id + (a ? '-' + a : '') : githubHref(p, a, current);
+}
+
+/** Maps a Markdown link to its target on the site, where every file of the handbook is a page of its own. */
+export function pageHref(href, current, pageOf) {
+  if (/^([a-z]+:|#)/i.test(href)) return href;
+  const [p, a = ''] = href.split('#');
+  const page = pageOf[path.basename(p)];
+  return page ? page + (a ? '#' + a : '') : githubHref(p, a, current);
+}
+
+/**
+ * Renders one Markdown file. `id` turns a heading's slug into its id, `href` maps a link to its target and
+ * `diagram` turns the source of a Mermaid diagram into HTML.
+ */
+function renderFile(file, { id, href, diagram }) {
+  const md = new MarkdownIt({ html: false, linkify: false, typographer: false })
+    .use(texmath, { engine: katex, delimiters: 'dollars' });
+  const fence = md.renderer.rules.fence;
+  md.renderer.rules.fence = (t, i, o, e, s) => t[i].info.trim() === 'mermaid'
+    ? diagram(t[i].content) : fence(t, i, o, e, s);
+  md.core.ruler.push('ids', st => {
+    st.tokens.forEach((t, i) => {
+      if (t.type === 'heading_open') {
+        t.attrSet('id', id(slug(st.tokens[i + 1].children.map(c => c.content).join(''))));
+      }
+      if (t.type === 'inline') {
+        (t.children || []).forEach(c => {
+          if (c.type === 'link_open') c.attrSet('href', href(c.attrGet('href')));
+        });
+      }
+    });
+  });
+  return md.render(fs.readFileSync(file, 'utf8'));
 }
 
 /** Renders all chapters into one HTML page. `built` is the date printed in the footer note. */
@@ -54,24 +94,12 @@ export function renderHtml({ repo = repoRoot, built = new Date().toISOString().s
   const idOf = Object.fromEntries(files.map(([id, p]) => [path.basename(p), id]));
   let body = '';
   for (const [id, p] of files) {
-    const md = new MarkdownIt({ html: false, linkify: false, typographer: false })
-      .use(texmath, { engine: katex, delimiters: 'dollars' });
-    const fence = md.renderer.rules.fence;
-    md.renderer.rules.fence = (t, i, o, e, s) => t[i].info.trim() === 'mermaid'
-      ? `<pre class="mermaid">${md.utils.escapeHtml(t[i].content)}</pre>` : fence(t, i, o, e, s);
-    md.core.ruler.push('ids', st => {
-      st.tokens.forEach((t, i) => {
-        if (t.type === 'heading_open') {
-          t.attrSet('id', id + '-' + slug(st.tokens[i + 1].children.map(c => c.content).join('')));
-        }
-        if (t.type === 'inline') {
-          (t.children || []).forEach(c => {
-            if (c.type === 'link_open') c.attrSet('href', rewriteHref(c.attrGet('href'), id, idOf));
-          });
-        }
-      });
+    const chapter = renderFile(p, {
+      id: heading => id + '-' + heading,
+      href: href => rewriteHref(href, id, idOf),
+      diagram: source => `<pre class="mermaid">${escapeHtml(source)}</pre>`,
     });
-    body += `<section class="chapter" id="${id}">${md.render(fs.readFileSync(p, 'utf8'))}</section>\n`;
+    body += `<section class="chapter" id="${id}">${chapter}</section>\n`;
   }
 
   const katexDir = path.join(here, 'node_modules/katex/dist');
@@ -103,4 +131,69 @@ ${body}
 mermaid.run({querySelector:'pre.mermaid'}).then(()=>{document.body.dataset.done='ok'},
   e=>{document.body.dataset.done='error: '+e});</script>
 </body></html>`;
+}
+
+/**
+ * Renders every file of the handbook into a web page of its own and returns the pages as [name, html] in reading
+ * order. `diagram` turns the source of a Mermaid diagram into HTML. The pages expect site.css, KaTeX's stylesheet in
+ * katex/ and the PDF beside them.
+ */
+export function renderPages({ repo = repoRoot, diagram }) {
+  const chapters = sourceFiles(repo).map(([id, file]) => ({
+    id,
+    file,
+    page: id === 'ch00' ? 'index.html' : path.basename(file, '.md') + '.html',
+    title: id === 'ch00' ? 'Contents' : fs.readFileSync(file, 'utf8').match(/^# (.+)$/m)[1],
+  }));
+  const pageOf = Object.fromEntries(chapters.map(c => [path.basename(c.file), c.page]));
+
+  return chapters.map((chapter, i) => {
+    const body = renderFile(chapter.file, {
+      id: heading => heading,
+      href: href => pageHref(href, chapter.id, pageOf),
+      diagram,
+    });
+    const sections = [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
+      .map(([, id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('\n');
+    const list = chapters.map(c => c === chapter
+      ? `<li><a href="${c.page}" aria-current="page">${escapeHtml(c.title)}</a>\n<ul>\n${sections}\n</ul></li>`
+      : `<li><a href="${c.page}">${escapeHtml(c.title)}</a></li>`).join('\n');
+    const [previous, next] = [chapters[i - 1], chapters[i + 1]];
+
+    return [chapter.page, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>${escapeHtml(chapter.title)} – SdWa5 Sound reinforcement</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="book">
+<a href="../">SdWa5 docs</a>
+<details>
+<summary>Sound reinforcement</summary>
+<ul>
+${list}
+</ul>
+</details>
+</nav>
+<main>
+${body}
+<nav class="pager">
+${previous ? `<a href="${previous.page}" rel="prev">← ${escapeHtml(previous.title)}</a>` : '<span></span>'}
+${next ? `<a href="${next.page}" rel="next">${escapeHtml(next.title)} →</a>` : ''}
+</nav>
+<footer>
+<a href="${repository + path.relative(repo, chapter.file)}">Source on GitHub</a> ·
+<a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a> ·
+SdWa5, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+</footer>
+</main>
+</body>
+</html>
+`];
+  });
 }
