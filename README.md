@@ -98,15 +98,14 @@ Without the libraries the table tests still run and the graph tests are skipped,
 That comparison has been confirmed on Python 3.12 only, the version CI uses.
 
 The same build runs locally with Node 20 or later. `CHROME` names a Chromium binary, and without it
-`npx playwright-core install chromium` downloads one. A build fails when a diagram did not render. `npm run build`
-rewrites the PDF in this repository, which CI leaves alone.
+`npx playwright-core install chromium` downloads one. A build fails when a diagram did not render.
 
 ```sh
 cd scripts/sound-reinforcement
 npm ci
 npm test
 CHROME=/path/to/chrome npm run site -- /tmp/handbook
-CHROME=/path/to/chrome npm run build
+CHROME=/path/to/chrome npm run build -- /tmp/handbook/sdwa5-sound-reinforcement.pdf
 ```
 
 The link check covers links into the sub-repositories, such as
