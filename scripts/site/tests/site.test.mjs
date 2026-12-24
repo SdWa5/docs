@@ -1,0 +1,155 @@
+// Checks the pages of docs.sdwa5.org without a browser. The sibling repositories have to be cloned, because the build
+// plans, the manuals and the pages of the sound system come from there (.github/scripts/clone-siblings.sh).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { leftOut, origin } from '../catalog.mjs';
+import { here, renderFile, renderHtml } from '../render.mjs';
+import { buildSite, linkResolver, outputPath } from '../site.mjs';
+
+const diagrams = [];
+const { pages, copies, searchable, robots, sitemap } = buildSite({
+  diagram: source => { diagrams.push(source); return ''; },
+});
+const all = [...pages.values()].join('');
+const count = (html, pattern) => (html.match(pattern) || []).length;
+
+/** Makes a folder with empty files that is gone after the test. */
+function folderWith(t, files) {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sdwa5-site-'));
+  t.after(() => fs.rmSync(folder, { recursive: true }));
+  for (const file of files) {
+    fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+    fs.writeFileSync(path.join(folder, file), '');
+  }
+  return folder;
+}
+
+test('every page has one heading, a title of its own, a description and its address', () => {
+  const titles = new Set();
+  for (const [address, html] of pages) {
+    const description = html.match(/<meta name="description" content="([^"]*)">/)[1].replace(/&#?\w+;/g, '-');
+    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+    assert.equal(count(html, /<h1/g), 1, address);
+    if (address === '/404.html') {
+      assert.match(html, /<meta name="robots" content="noindex">/);
+      continue;
+    }
+    assert.ok(description.length >= 50 && description.length <= 160, `${address}: ${description.length} characters`);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${address}">`), address);
+    assert.ok(!html.includes('noindex'), address);
+  }
+  assert.equal(titles.size, pages.size);
+});
+
+test('every link inside the site lands on a page, a file or a heading that exists', () => {
+  const besides = ['/favicon.ico', '/sdwa5-logo.webp', '/site.css', '/katex/katex.min.css',
+    '/pagefind/pagefind-component-ui.css', '/pagefind/pagefind-component-ui.js',
+    '/sound-reinforcement/sdwa5-sound-reinforcement.pdf'];
+  const targets = new Map([...pages, ...searchable]);
+  const files = new Set([...besides, ...copies.keys()]);
+  const broken = [];
+  for (const [address, html] of pages) {
+    for (const [, target] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
+      const [page, anchor] = target.split('#');
+      if (/^(https?|mailto):/.test(target) || files.has(decodeURI(page))) continue;
+      const text = targets.get(page || address);
+      if (!text || (anchor && !text.includes(` id="${decodeURIComponent(anchor)}"`))) {
+        broken.push(`${address}: ${target}`);
+      }
+    }
+  }
+  assert.deepEqual(broken, []);
+  assert.deepEqual([...copies.values()].filter(file => !fs.existsSync(file)), []);
+});
+
+test('the pages hold the formulas and diagrams of the single document', () => {
+  const book = renderHtml();
+  assert.equal(count(all, /class="katex"/g), count(book, /class="katex"/g));
+  assert.equal(count(all, /katex-error/g), 0);
+  assert.equal(diagrams.length, count(book, /<pre class="mermaid">/g));
+});
+
+test('the pages run no script but the search and load nothing from elsewhere', () => {
+  const scripts = all.match(/<script[^>]*>/g);
+  assert.deepEqual(new Set(scripts), new Set(['<script src="/pagefind/pagefind-component-ui.js" type="module">']));
+  assert.equal(count(all, /<iframe| src="(?!\/)|<link rel="(stylesheet|icon)" href="(?!\/)/g), 0);
+});
+
+test('the sitemap names every page once and none that search engines may not list', () => {
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url.replace(origin, ''));
+  const expected = searchable.filter(([, html]) => !html.includes('content="noindex"')).map(([address]) => address);
+  assert.deepEqual(listed.toSorted(), expected.toSorted());
+  assert.ok(listed.includes('/') && listed.includes('/dsp/overview.html') && !listed.includes('/dsp/hall-rig.html'));
+  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+});
+
+test('the index lists the texts that stay on GitHub', () => {
+  const list = pages.get('/').split('<h2>More on GitHub</h2>')[1];
+  assert.ok(list.includes('href="https://github.com/SdWa5/vps/blob/main/docs/caddy.md"'));
+  assert.ok(list.includes('href="https://github.com/SdWa5/docs/blob/main/docs/merch.md"'));
+  assert.ok(!list.includes('docs/statuten.md'));
+  assert.deepEqual(leftOut.filter(name => list.includes(name)), []);
+});
+
+test('a link becomes a page, a copy next to the page or an address on GitHub', t => {
+  const repo = folderWith(t, ['docs/a.md', 'docs/b.md', 'docs/c.md', 'docs/own.png', 'docs/cut list.csv',
+    'docs/plan.pdf', 'docs/cad/own.png', 'sdwa5-pmtools/README.md', 'sdwa5-3d/docs/print.md']);
+  const copies = new Map();
+  const addressOf = file => file === path.join(repo, 'docs/b.md') ? '/b/' : undefined;
+  const resolve = linkResolver({ repo, addressOf, copies });
+  const attributes = [];
+  const follow = href => resolve({ path: '/a/', file: path.join(repo, 'docs/a.md') }, href, {
+    attrSet: name => attributes.push(`${name} ${href}`),
+  });
+
+  assert.equal(follow('#here'), '#here');
+  assert.equal(follow('https://example.org/a#b'), 'https://example.org/a#b');
+  assert.equal(follow('b.md#there'), '/b/#there');
+  assert.equal(follow('own.png'), '/a/own.webp');
+  assert.equal(follow('cut%20list.csv'), '/a/cut%20list.csv');
+  assert.equal(follow('plan.pdf'), '/a/plan.pdf');
+  assert.equal(follow('c.md#x'), 'https://github.com/SdWa5/docs/blob/main/docs/c.md#x');
+  assert.equal(follow('../sdwa5-3d/docs/print.md'), 'https://github.com/SdWa5/3d/blob/main/docs/print.md');
+  assert.equal(follow('../sdwa5-pmtools/README.md'), 'https://github.com/SdWa5/dolibarr-pmtools/blob/main/README.md');
+  assert.equal(follow('cad/'), 'https://github.com/SdWa5/docs/tree/main/docs/cad');
+  assert.deepEqual(attributes, ['download cut%20list.csv']);
+  assert.deepEqual([...copies.keys()], ['/a/own.webp', '/a/cut list.csv', '/a/plan.pdf']);
+  assert.throws(() => follow('gone.md'), /docs\/a\.md: gone\.md leads nowhere/);
+  assert.throws(() => follow('cad/own.png'), /\/a\/own\.webp would come from two files/);
+});
+
+test('the handbook leads to the pages of the sound system, not to their Markdown', () => {
+  const chapter = name => pages.get(`/sound-reinforcement/${name}.html`);
+  assert.ok(chapter('01-signals-and-systems').includes('href="/dsp/routing.html"'));
+  assert.ok(chapter('16-measurement').includes('href="/dsp/measurements.html#c3-spl-offset"'));
+});
+
+test('a page shows what GitHub shows', t => {
+  const file = path.join(folderWith(t, ['a.md']), 'a.md');
+  fs.writeFileSync(file, '<!-- made\nby a script -->\n# A\n\n## B\n\n## B\n\n'
+    + '- [ ] open\n- [x] done\n- [link](x.md)\n\n![c](d.png)\n');
+  const html = renderFile(file, { id: slug => slug, href: href => `/${href}`, diagram: () => '' });
+
+  assert.match(html, /^<h1 id="a">A<\/h1>/);
+  assert.match(html, /<h2 id="b">B<\/h2>\n<h2 id="b-1">B<\/h2>/);
+  assert.match(html, /<li>☐ open<\/li>\n<li>☑ done<\/li>\n<li><a href="\/x\.md">link<\/a><\/li>/);
+  assert.match(html, /<img src="\/d\.png" alt="c" loading="lazy">/);
+});
+
+test('an address is served from the file a web server looks for', () => {
+  assert.equal(outputPath('/'), 'index.html');
+  assert.equal(outputPath('/software/'), 'software/index.html');
+  assert.equal(outputPath('/404.html'), '404.html');
+});
+
+test('the builders ask for a target, so no build lands in the repository by default', () => {
+  for (const builder of ['build.mjs', 'build-site.mjs']) {
+    const run = spawnSync(process.execPath, [path.join(here, builder)], { encoding: 'utf8' });
+    assert.equal(run.status, 2, builder);
+    assert.match(run.stderr, /^Usage: /, builder);
+  }
+});

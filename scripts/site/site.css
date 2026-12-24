@@ -1,0 +1,268 @@
+/* docs.sdwa5.org, dark only, in the colours and fonts of sdwa5.org. Loads after the styles of KaTeX and Pagefind. */
+@font-face {
+    font-family: "DM Sans";
+    src: url("/fonts/dm-sans.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("/fonts/space-grotesk.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #0a0a0f;
+    --surface: #12121b;
+    --text: #e8e8f0;
+    --heading: #f0f0f5;
+    --mute: #9d9db0;
+    --line: #252532;
+    --green: #1fe51f;
+    --red: #e5231f;
+    --link: #7fe3aa;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --display: "Space Grotesk", system-ui, sans-serif;
+}
+
+[data-pf-theme="dark"] {
+    --pf-background: var(--surface);
+    --pf-text: var(--text);
+    --pf-text-secondary: var(--mute);
+    --pf-text-muted: var(--mute);
+    --pf-border: var(--line);
+    --pf-border-focus: var(--green);
+    --pf-outline-focus: var(--green);
+    --pf-hover: var(--line);
+    --pf-skeleton: var(--line);
+    --pf-skeleton-shine: var(--surface);
+    --pf-mark: var(--green);
+    --pf-font: var(--sans);
+    --pf-border-radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 var(--sans);
+    overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: .15em; }
+a:hover { color: var(--green); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+    color: var(--heading);
+    font-family: var(--display);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; }
+h2 { margin-top: 2.2rem; }
+h3 { margin-top: 1.4rem; }
+
+/* Header: the menu is one row that scrolls sideways where it does not fit. */
+body > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding: .6rem 1rem;
+    border-bottom: 1px solid var(--line);
+    border-top: 3px solid;
+    border-image: linear-gradient(90deg, var(--green), var(--red)) 3 0 0;
+    background: var(--bg);
+    box-shadow: 0 1px var(--line);
+}
+
+body > header a { color: var(--text); text-decoration: none; }
+body > header a:hover { color: var(--green); }
+.logo { display: flex; }
+.skip { position: absolute; left: -100vw; }
+.skip:focus { left: 1rem; z-index: 2; padding: .5rem 1rem; background: var(--surface); }
+
+body > header nav {
+    display: flex;
+    order: 1;
+    gap: 1.25rem;
+    width: 100%;
+    overflow-x: auto;
+    font: 500 .95rem var(--display);
+    white-space: nowrap;
+}
+
+body > header nav a { padding: .35rem 0; border-bottom: 2px solid transparent; }
+body > header nav a[aria-current] { border-color: var(--green); }
+body > header pagefind-modal-trigger { margin-left: auto; }
+
+/* Pagefind resets its own elements with a rule that only !important beats. */
+.pf-trigger-btn, .pf-input-clear { font-family: var(--sans) !important; }
+
+/* The text keeps a readable line length, and diagrams may use the room on both sides of it. */
+main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr minmax(0, 56rem) 1fr;
+    align-content: start;
+    padding: 1rem 1rem 3rem;
+}
+
+main > * { grid-column: 2; margin-block: .5rem; }
+main > .diagram { grid-column: 1 / -1; }
+main > h1 + p img { max-height: 26rem; }
+
+blockquote {
+    margin: 1.5rem 0;
+    padding: .1rem 1rem;
+    border-left: 3px solid #d9a441;
+    background: #1d1a12;
+}
+
+/* Wide content scrolls in its own box, so the page never does. */
+table, pre, .diagram, .katex-display { overflow-x: auto; }
+
+table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    border-collapse: collapse;
+    font-size: .9em;
+}
+
+th, td {
+    padding: .4rem .7rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+th { color: var(--mute); }
+code { padding: .1em .3em; border-radius: 2px; background: #1b1b28; font-size: .9em; }
+pre { padding: 1rem; border: 1px solid var(--line); background: var(--surface); }
+hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
+pre code { padding: 0; background: none; }
+.katex-display { overflow-y: hidden; }
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+/* The menu beside a text. */
+.side { padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); font-size: .95rem; }
+.side summary { font: 700 1rem var(--display); cursor: pointer; }
+.side ul { margin: .5rem 0 0; padding: 0; list-style: none; line-height: 1.4; }
+.side li { margin: .45rem 0; }
+.side li div { padding-left: 1rem; }
+.side ul ul { padding-left: 1rem; border-left: 1px solid var(--mute); font-size: .92em; }
+.side a { color: var(--mute); text-decoration: none; }
+.side a:hover { color: var(--green); }
+.side a[aria-current] { color: var(--heading); font-weight: 600; }
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.pager a:last-child { text-align: right; }
+
+body > footer {
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--mute);
+    font-size: .85rem;
+    text-align: center;
+}
+
+body > footer p { margin: .3rem 0; }
+
+/* Index, group pages and the 404 page. */
+.wide { grid-template-columns: 1fr minmax(0, 75rem) 1fr; }
+.wide > h1, section > h2 { text-transform: uppercase; }
+section > h2 { font-size: 1.3rem; }
+section > h2 a { color: inherit; text-decoration: none; }
+section > h2 a::after { color: var(--green); content: " →"; }
+.lead { max-width: 45rem; color: var(--mute); font-size: 1.1rem; }
+
+main > pagefind-modal-trigger { --pf-input-height: 3rem; width: 100%; max-width: 36rem; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.cards > li {
+    position: relative;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+    transition: border-color .15s;
+}
+
+.cards > li:hover, .cards > li:focus-within { border-color: var(--green); }
+.cards:has(img) > li:not(:has(img)) { align-self: start; }
+
+/* The dark pictures fill the frame, the cutaways have a white ground. */
+.cards img {
+    display: block;
+    width: calc(100% + 2rem);
+    max-width: none;
+    aspect-ratio: 4 / 3;
+    margin: -1rem -1rem 1rem;
+    object-fit: contain;
+    background: #fff;
+}
+
+.cards :is(h2, h3) { margin: 0; font-size: 1.1rem; }
+.cards :is(h2, h3) a { color: inherit; text-decoration: none; }
+.cards :is(h2, h3) a::after { position: absolute; inset: 0; content: ""; }
+.cards p { margin: .4rem 0 0; color: var(--mute); font-size: .92rem; line-height: 1.45; }
+.cards ul { margin: .6rem 0 0; padding: 0; list-style: none; font-size: .92rem; }
+.cards ul a { position: relative; }
+
+section > details { border-top: 1px solid var(--line); }
+section > details summary { padding: .5rem 0; cursor: pointer; }
+section > details span { margin-left: .5rem; color: var(--mute); }
+section > details ul { margin: 0 0 1rem; }
+
+@media (min-width: 48rem) {
+    html { scroll-padding-top: 5rem; }
+    body > header { position: sticky; top: 0; z-index: 1; flex-wrap: nowrap; }
+    body > header nav { order: 0; width: auto; }
+}
+
+/* With room for it, the menu stands open beside the text. */
+@media (min-width: 75rem) {
+    body:has(.side) { display: grid; grid-template: auto 1fr auto / 19rem minmax(0, 1fr); }
+    body:has(.side) > :is(header, footer, pagefind-modal) { grid-column: 1 / -1; }
+    .side { position: sticky; top: 4.5rem; height: calc(100vh - 4.5rem); overflow-y: auto; border-width: 0 1px 0 0; }
+    .side summary { list-style: none; cursor: default; }
+    .side details::details-content { content-visibility: visible; }
+}
+
+@media (max-width: 48rem) {
+    body > header { column-gap: .75rem; }
+    .pf-trigger-shortcut { display: none !important; }
+}
+
+/* Without room beside the text, a diagram keeps a readable size and scrolls. */
+@media (max-width: 75rem) {
+    .diagram svg { max-width: none; zoom: .7; }
+}

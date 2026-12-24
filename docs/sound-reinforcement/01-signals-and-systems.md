@@ -271,7 +271,7 @@ reading rules above.
   gets a column with its name on top and no frame, in the order computer, processor, A/D and D/A converter, amplifier,
   transducer and acoustics. The signal goes out along the top row and comes back along the bottom row, so the
   diagrams of different rigs put a device of the same purpose in the same place. The
-  [rigs of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/docs/routing.md) are drawn this way.
+  [rigs of sdwa5-dsp](../../sdwa5-dsp/docs/routing.md) are drawn this way.
 - A frame without fill holds the boxes of one device, such as the notebook of a rig, and the device's name
   stands in italics in a free cell inside it.
 - A diagram of levels rather than of a signal path, such as the ranges of a channel, runs top to bottom

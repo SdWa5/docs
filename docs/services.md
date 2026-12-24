@@ -83,11 +83,19 @@ Technical/ops detail: [`sdwa5-vps/docs/jami.md`](../sdwa5-vps/docs/jami.md)
 
 ## Docs site
 
-Public pages about the association's technical knowledge, live since 2026-12-23. Instance: https://docs.sdwa5.org
+What the association writes down for everyone, with one search over all of it, live since 2026-12-23. Instance:
+https://docs.sdwa5.org
 
-It shows how the sound system is set, wired and measured, from [SdWa5/dsp](https://github.com/SdWa5/dsp), and the
-handbook [Sound reinforcement](sound-reinforcement.md) as web pages and one PDF. A change in either repository is
-online a few minutes later.
+| Part | Shows | Written in |
+|---|---|---|
+| Learn | [Sound reinforcement](sound-reinforcement.md) as web pages and one PDF, [Acoustics](acoustics.md) | this repository |
+| Build plans | speaker cabinets with plans, cut lists, CAD files and 3D models | [3d](https://github.com/SdWa5/3d) |
+| Our sound system | how the sound system is set, wired and measured | [dsp](https://github.com/SdWa5/dsp) |
+| Software | manuals of the DSP editor, the DJ gear service app and the two Dolibarr modules | [dsp](https://github.com/SdWa5/dsp), [xdj-rr](https://github.com/SdWa5/xdj-rr), [banksync](https://github.com/SdWa5/banksync), [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
+| Association | [Statutes](statuten.md) | this repository |
+
+The index also lists every text that is only on GitHub, such as the VPS runbooks. A change in this repository or to the
+sound system is online a few minutes later, a change to the other parts by the next day.
 
 Technical/ops detail: [`sdwa5-vps/docs/docs-site.md`](../sdwa5-vps/docs/docs-site.md)
 
