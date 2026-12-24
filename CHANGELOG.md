@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   no auditors.
 - [Organization](docs/organization.md), `TODO.md`: the Sitz in the shop's Impressum changes with the move of the Sitz
 - [Going public](docs/going-public.md): the Obmann's name stays because every commit carries it
+- [Statuten, draft amendment](docs/statuten-entwurf.md): § 2 names the purpose apart from the means, § 3
+  lists all activities and sources of money, and § 15 Abs. 3 fixes the use of the assets, as §§ 40 and 41 BAO
+  ask for
+- `TODO.md`: item 6 reports the changed clauses to the Finanzamt
 
 ## [0.44.0] - 2026-12-24
 
