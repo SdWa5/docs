@@ -1,5 +1,5 @@
 // Keeps the appendix complete: every abbreviation the book uses is listed, and every listed abbreviation is used
-// and links to a chapter that contains it. Run with `node --test` from scripts/sound-reinforcement/.
+// and links to a chapter that contains it. Run with `node --test` from scripts/site/.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

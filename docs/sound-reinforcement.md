@@ -35,8 +35,9 @@ changes.
   solid arrow carries audio and a dotted arrow carries control or clock. Chapter 1 explains the conventions.
 - **Formulas** are written in LaTeX, so they read as formulas in the browser and as plain LaTeX in the source.
 - **The SdWa5 rig** appears as a worked example where its own documentation exists. Those links point into the
-  sibling repositories `sdwa5-3d` and `sdwa5-dsp`. In the web pages and the PDF they lead to GitHub, and in the
-  Markdown source they resolve in a local checkout with the siblings next to this repository.
+  sibling repositories `sdwa5-3d` and `sdwa5-dsp`. In the web pages they lead to the page of docs.sdwa5.org that
+  shows the text, or to GitHub where there is none. In the PDF they lead to GitHub, and in the Markdown source they
+  resolve in a local checkout with the siblings next to this repository.
 
 ## Contents
 

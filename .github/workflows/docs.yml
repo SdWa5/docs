@@ -2,7 +2,7 @@ name: Docs
 
 # This repository holds documentation and its CI tooling. The workflow checks
 # links, scans for secrets, tests verification before installing CI tools and
-# tests the generator of docs/acoustics.md and the sound reinforcement rendering.
+# tests the generator of docs/acoustics.md and the builder of docs.sdwa5.org.
 on:
   push:
   workflow_dispatch:
@@ -81,22 +81,26 @@ jobs:
           ACOUSTICS_REQUIRE_GRAPHS: '1'
         run: python -B -m unittest discover -s scripts/acoustics/tests -v
 
-  # scripts/sound-reinforcement/ renders the handbook into web pages and one PDF, which site.yml builds. The tests
-  # need no browser, so the runner's own Node is enough and no further action is pinned. npm ci installs exactly the
-  # package-lock.json, whose integrity hashes play the part of the hash-pinned requirements.txt above.
-  sound-reinforcement:
+  # scripts/site/ makes docs.sdwa5.org and the handbook's PDF, which site.yml builds. Pages also come from the
+  # sibling repositories, so the tests need them. They need no browser, so the runner's own Node is enough and no
+  # further action is pinned. npm ci installs exactly the package-lock.json, whose integrity hashes play the part of
+  # the hash-pinned requirements.txt above.
+  site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: scripts/sound-reinforcement
+        working-directory: scripts/site
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      - name: Clone the public siblings without credentials
+        working-directory: .
+        run: bash .github/scripts/clone-siblings.sh
       - name: Install the locked packages
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Test the rendering
+      - name: Test the pages and the rendering
         run: npm test
 
   # Relative links and their #anchors, resolved against the filesystem.
@@ -117,15 +121,9 @@ jobs:
           persist-credentials: false
 
       - name: Clone the required public siblings without credentials
-        env:
-          GIT_CONFIG_NOSYSTEM: '1'
-          GIT_CONFIG_GLOBAL: /dev/null
-          GIT_TERMINAL_PROMPT: '0'
         run: |
-          for dir in $SIBLINGS; do
-            git -c credential.helper= -c http.extraheader= clone --depth 1 --no-tags \
-              "https://github.com/SdWa5/${dir#sdwa5-}.git" "$dir"
-          done
+          # shellcheck disable=SC2086
+          bash .github/scripts/clone-siblings.sh $SIBLINGS
 
       - name: Install checksum-verified lychee
         run: |

@@ -85,8 +85,8 @@ Note: statutes § 13 say Rechnungsprüfer must not belong to an organ whose
 activity they audit, and both hold Vorstand roles. § 5 Abs. 5 VerG requires
 the same independence. The Verein accepts the conflict for now because of its
 size, and electing at least one auditor outside the Vorstand is deferred, see
-[TODO.md](../TODO.md) item 6 and [statuten.md](statuten.md) for the other
-defects. Stated by role rather than against a person,
+[TODO.md](../TODO.md) item 6 and [statuten-entwurf.md](statuten-entwurf.md) for
+the other defects. Stated by role rather than against a person,
 decided 2026-09-15: the defect is the association's, not any individual's.
 
 ## Bank / payments
@@ -119,12 +119,11 @@ version stays the stamped scan `Statuten_Stempel.pdf` in the
 [Google Drive folder](https://drive.google.com/drive/folders/1deC0DDdF5bXz1OuGvVQTcvSgrui9EpmV),
 next to the `Vereinsstatuten.docx` the reading copy was converted from.
 
-`statuten.md` also lists seven defects in the filed version, from an unfilled
-template line in § 1 Abs. 3 to contradicting chair and dissolution rules. The
-amendment that fixes them is drafted in
-[`statuten-entwurf.md`](statuten-entwurf.md). They matter for the planned Sitz
-change, because amending the statutes reopens the whole document for the
-authority's review.
+The filed version has seven defects, from an unfilled template line in § 1 Abs. 3
+to contradicting chair and dissolution rules.
+[`statuten-entwurf.md`](statuten-entwurf.md) lists them and drafts the amendment
+that fixes them. They matter for the planned Sitz change, because amending the
+statutes reopens the whole document for the authority's review.
 
 Key points:
 

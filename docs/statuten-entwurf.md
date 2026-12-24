@@ -52,6 +52,79 @@ time (§ 2 Abs. 1), the invitation names the technical requirements (§ 2 Abs. 2
 barrier-free (§ 1 Abs. 6). According to the WU NPO-Institut (Newsletter 1/2026), a Verein whose
 statutes have no such clause has to hold its Mitgliederversammlung in person.
 
+## Reading copy of the filed version
+
+[statuten.md](statuten.md) is a reading copy of the association's statutes in
+Markdown, so they can be searched, linked to and diffed. **The authoritative version is the stamped paper
+copy** filed with and returned by the Bezirkshauptmannschaft Braunau am Inn,
+scanned as `Statuten_Stempel.pdf` in the
+[Google Drive folder](https://drive.google.com/drive/folders/1deC0DDdF5bXz1OuGvVQTcvSgrui9EpmV).
+Where [statuten.md](statuten.md) and that scan disagree, the scan wins.
+
+Statutes are public information. They were filed at the association's founding
+under § 11 VerG and any ZVR extract names them, so publishing them here discloses
+nothing the register does not.
+
+| Field | Value |
+|---|---|
+| Version | founding version, resolved 2022-10-27, not forbidden by decision of 2023-01-02 |
+| Source | `Vereinsstatuten.docx` in Drive, checked page by page against `Statuten_Stempel.pdf` |
+| Converted | 2026-09-14 |
+
+### How the numbering was reconstructed
+
+**Paragraph and clause numbers are not in the Word file.** Word carries them as
+automatic list numbering, so the text holds none of them and they had to be
+rebuilt from the outline: a level-one heading opens a paragraph sign, level two
+is a clause, level three an item.
+
+That outline alone is not enough, and two things were taken from the stamped
+scan instead. A section whose only level-two paragraph is a lead-in carries **no
+clause number** in the filed document, which is why § 2, § 7, § 9 and § 11 open
+with an unnumbered sentence. And items are lettered everywhere **except in
+§ 11**, where the filed document numbers them (1) to (7).
+
+The result was then checked two ways. § 7 states the document's own structure,
+"Generalversammlung (§§ 8 und 9), der Vorstand (§§ 10 bis 12), die
+Rechnungsprüfer (§ 13) und das Schiedsgericht (§ 14)", and all seven pages of the
+stamped scan were read. Both agree with the reading copy.
+
+### Seven defects in the filed version
+
+The reading copy has them unchanged rather than silently tidied. All seven
+belong in the same amendment whenever the statutes are next changed, because a
+Statutenänderung reopens the whole document for the authority's review. This
+draft fixes all seven.
+
+- **§ 1 Abs. 3 is an unfilled template line.** It reads "Die Errichtung von
+  Zweigvereinen ist / ist nicht beabsichtigt" and neither option was struck out,
+  so it says nothing either way.
+- **§ 8 Abs. 8 gives the Vorstand the last word over the Generalversammlung.**
+  Its closing sentence, "Die letztendliche Entscheidungsgewalt liegt jedoch bei
+  allen Wahlen und Beschlussfassungen beim Vorstand", sits awkwardly next to
+  § 5 VerG, which makes the Mitgliederversammlung an organ in its own right.
+- **Three internal cross-references point one paragraph too high.** § 8 Abs. 2
+  lit. d and lit. e cite "§ 11 Abs. 2 dieser Statuten" and § 13 Abs. 3 cites
+  "§ 11 Abs. 8 bis 10". All three mean the Vorstand, which is **§ 10** here, and
+  § 11 has no clause 2 or 8 to 10 at all. The template these statutes were
+  adapted from evidently had the Vorstand one paragraph further down, and the
+  references were never renumbered. Lit. d also cites the "dritter Satz", while
+  the auditors' sentence is the second sentence of § 10 Abs. 2, because the
+  template's opening sentence on who elects the Vorstand was dropped.
+- **No clause says who elects the Vorstand.** § 9 does not list the election
+  among the tasks of the Generalversammlung, § 10 does not name an electing
+  body, and only § 13 Abs. 1 does so, for the Rechnungsprüfer.
+- **Three chair rules contradict each other.** § 8 Abs. 9 gives the chair of
+  the Generalversammlung to the longest-serving Vorstand member present,
+  § 10 Abs. 7 gives the chair of the Vorstand to the longest-standing
+  Vereinsmitglied, and § 12 Abs. 5 gives both to the Obmann.
+- **Two dissolution rules contradict each other.** § 8 Abs. 8 requires two
+  thirds of the Generalversammlung, while § 15 Abs. 1 lets the Vorstand alone
+  dissolve the Verein with an absolute majority.
+- **§ 15 restarts its numbering.** The stamped scan numbers both of its clauses
+  "(1)", the second one on a fresh page. The reading copy has them as (1) and (2),
+  which is the only sensible reading.
+
 ## Still open
 
 The two Rechnungsprüfer also hold Vorstand roles. Both § 13 Abs. 1 and § 5 Abs. 5 VerG require

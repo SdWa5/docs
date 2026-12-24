@@ -1,0 +1,277 @@
+// What docs.sdwa5.org holds and in which order: the index, its groups with their pages, and the repositories behind
+// them. Data only, site.mjs builds the pages from it. A new page needs an entry here and nothing else.
+//
+// path         the address, which stays once search engines know it; a page below another has an address below it
+// file         the Markdown source, seen from the root of this repository, where clone-siblings.sh puts the siblings
+// name         what cards and menus show, and the heading of a page made from a README.md
+// title        what search engines and browser tabs show, followed by " – SdWa5"
+// description  what search engines and cards show, 50 to 160 characters
+
+export const origin = 'https://docs.sdwa5.org';
+
+export const home = {
+  path: '/',
+  name: 'Docs & build plans',
+  lead: 'What SdWa5 writes down about its sound system, free for everyone to read.',
+  title: 'Speaker build plans, live sound handbook and DSP software',
+  description: 'Free speaker build plans and CAD models, a handbook on live sound and the software behind SdWa5, a '
+    + 'free tekno sound system from Austria.',
+  picture: '/build-plans/flexy-folded-horn-hybrid/preview-closed.webp',
+};
+
+/** The menu at the top of every page. */
+export const menu = [
+  { name: 'Handbook', path: '/sound-reinforcement/' },
+  { name: 'Build plans', path: '/build-plans/' },
+  { name: 'Sound system', path: '/dsp/overview.html' },
+  { name: 'Software', path: '/software/' },
+  { name: 'Association', path: '/association/' },
+];
+
+/**
+ * The sections of the index. A group with a path is a page of its own too. `chapters` marks the handbook, whose
+ * chapters follow from its files. `rig` names the main pages of SdWa5/dsp, which come ready made from that repository.
+ */
+export const groups = [
+  {
+    name: 'Learn',
+    pages: [
+      {
+        path: '/sound-reinforcement/',
+        file: 'docs/sound-reinforcement.md',
+        name: 'Sound reinforcement handbook',
+        title: 'Sound reinforcement: a free handbook on live sound',
+        description: 'Twenty chapters on live sound, from microphones and mixers to amplifiers, speakers, power, '
+          + 'measurement and tuning. Free as web pages and as PDF.',
+        chapters: true,
+      },
+      {
+        path: '/acoustics/',
+        file: 'docs/acoustics.md',
+        name: 'Acoustics',
+        title: 'Sound absorption of walls, floors and curtains',
+        description: 'How much sound walls, floors, curtains and open windows absorb, reflect and let through, in ten '
+          + 'octave bands from 31.5 Hz to 16 kHz.',
+      },
+    ],
+  },
+  {
+    path: '/build-plans/',
+    name: 'Build plans',
+    title: 'Speaker build plans, cut lists and 3D models',
+    description: 'Free build plans, cut lists, CAD files and 3D models of speaker cabinets, from the Flexy folded horn '
+      + 'to the Achenbach 18 and the THA Fighter horn.',
+    pages: [
+      {
+        path: '/build-plans/flexy-folded-horn-hybrid/',
+        file: 'sdwa5-3d/published/flexy-folded-horn-hybrid/README.md',
+        name: 'Flexy folded horn',
+        title: 'Flexy folded horn subwoofer: build plan and cut list',
+        description: 'Build plan of the Flexy folded horn hybrid as 26 A3 sheets in English and German, with a cut '
+          + 'list for 18 mm multiplex, CAD files and a 3D model.',
+      },
+      {
+        path: '/build-plans/achenbach-18/',
+        file: 'sdwa5-3d/published/achenbach-18/README.md',
+        name: 'Achenbach 18″ subwoofer',
+        title: 'Achenbach 18 inch subwoofer: FreeCAD model and 3D view',
+        description: 'FreeCAD drawing, STL and 3D model of the Achenbach 18 inch subwoofer, 600 × 600 × 700 mm, with '
+          + 'driver cut-out and corner braces.',
+      },
+      {
+        path: '/build-plans/eighteensound-2way-15/',
+        file: 'sdwa5-3d/published/eighteensound-2way-15/README.md',
+        name: 'Eighteen Sound 15″ 2-way top',
+        title: 'Eighteen Sound 15 inch 2-way top: FreeCAD model',
+        description: 'FreeCAD drawing, STL and 3D model of a top built from Eighteen Sound\'s 15 inch 2-way kit, with '
+          + 'horn cut-out, driver hole and ports.',
+      },
+      {
+        path: '/build-plans/tha-fighter-horn-15/',
+        file: 'sdwa5-3d/standalone/tha-fighter-horn-15/README.md',
+        name: 'THA 15″ Fighter horn',
+        title: 'THA 15 inch Fighter horn: 3D model with cutaway view',
+        description: 'Blender and GLB model of the THA 15 inch Fighter horn, a folded horn subwoofer with 15 mm '
+          + 'panels, drawn from its plan.',
+      },
+      {
+        path: '/build-plans/community-rs660/',
+        file: 'sdwa5-3d/standalone/community-rs660/README.md',
+        name: 'Community RS660',
+        title: 'Community RS660: 3D model of the three-way top',
+        description: 'Blender and GLB model of the Community RS660 from 1995, a three-way trapezoid top, drawn from '
+          + 'its data sheet.',
+      },
+      {
+        path: '/build-plans/measuring/',
+        file: 'sdwa5-3d/docs/measuring.md',
+        name: 'Measuring a cabinet',
+        title: 'How to measure a speaker cabinet for a 3D model',
+        description: 'Which numbers of a speaker cabinet to take from the data sheet and which to measure on the box, '
+          + 'so that its 3D model is true to scale.',
+      },
+      {
+        path: '/build-plans/scale-models/',
+        file: 'sdwa5-3d/docs/print.md',
+        name: 'Scale models',
+        title: '3D-print speaker cabinets as scale models',
+        description: 'How the 3D model of a speaker cabinet becomes a printable STL at any scale, with the published '
+          + 'Flexy folded horn as example.',
+      },
+    ],
+  },
+  {
+    name: 'Our sound system',
+    rig: ['overview', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
+    links: [
+      {
+        path: 'https://sdwa5.org/Hardware/',
+        name: 'Hardware list',
+        description: 'Every speaker, amplifier and processor with its frequency range and power, on sdwa5.org.',
+      },
+    ],
+  },
+  {
+    path: '/software/',
+    name: 'Software',
+    title: 'Free software for sound systems and associations',
+    description: 'An editor for the t.racks DSP 8x8, a service app for DJ gear and two Dolibarr modules, written or '
+      + 'extended by SdWa5 and free to use.',
+    pages: [
+      {
+        path: '/software/dsp-editor/',
+        file: 'sdwa5-dsp/README.md',
+        name: 'DSP editor for the t.racks 8x8',
+        title: 't.racks DSP 8x8 Matrix editor for Linux',
+        description: 'Free browser editor, command line and PHP library for the Thomann t.racks 8x8 Matrix DSP on '
+          + 'Linux, over USB or LAN, with measurements and Auto EQ.',
+      },
+      {
+        path: '/software/dsp-editor/manual/',
+        file: 'sdwa5-dsp/docs/editor.md',
+        name: 'Browser editor',
+        title: 'Browser editor for the t.racks DSP 8x8',
+        description: 'Languages, meters, EQ curves, aux routing, undo and preset files in the browser editor for the '
+          + 't.racks 8x8 Matrix DSP.',
+      },
+      {
+        path: '/software/dsp-editor/auto-eq/',
+        file: 'sdwa5-dsp/docs/automation.md',
+        name: 'Auto EQ and measurements',
+        title: 'Auto EQ, gain rider and measurements for the t.racks DSP 8x8',
+        description: 'Gain rider, compressor, Auto EQ, real-time analyzer, measurements and system tuning for the '
+          + 't.racks 8x8 Matrix DSP.',
+      },
+      {
+        path: '/software/dsp-editor/api/',
+        file: 'sdwa5-dsp/docs/bridge.md',
+        name: 'Device bridge and JSON API',
+        title: 'JSON API for the t.racks DSP 8x8',
+        description: 'Control the t.racks 8x8 Matrix DSP from your own software through a unix socket or an HTTP JSON '
+          + 'API.',
+      },
+      {
+        path: '/software/dsp-editor/protocol/',
+        file: 'sdwa5-dsp/docs/protocol.md',
+        name: 'Control protocol',
+        title: 't.racks DSP 8x8 Matrix control protocol',
+        description: 'The control protocol of the t.racks 8x8 Matrix DSP over USB-HID and TCP, reverse-engineered, and '
+          + 'its official RS232 and RS485 commands.',
+      },
+      {
+        path: '/software/xdj-rr/',
+        file: 'sdwa5-xdj-rr/README.md',
+        name: 'DJ gear service app',
+        title: 'Pioneer XDJ-RR service test mode: panel map and checklist',
+        description: 'A small web app that leads through the service test mode of DJ gear with a panel map and a '
+          + 'checklist. The first device is the Pioneer XDJ-RR.',
+      },
+      {
+        path: '/software/xdj-rr/device-files/',
+        file: 'sdwa5-xdj-rr/docs/devices.md',
+        name: 'Device files',
+        title: 'Device files of the DJ gear service app',
+        description: 'The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the '
+          + 'complete example.',
+      },
+      {
+        path: '/software/xdj-rr/mods/',
+        file: 'sdwa5-xdj-rr/docs/mods.md',
+        name: 'XDJ-RR firmware and mods',
+        title: 'Pioneer XDJ-RR firmware 1.08 and RRMODS',
+        description: 'How to update a Pioneer XDJ-RR to firmware 1.08 and what the RAM-only mod RRMODS adds, such as '
+          + 'more Beat FX and Color FX.',
+      },
+      {
+        path: '/software/banksync/',
+        file: 'sdwa5-banksync/README.md',
+        name: 'Dolibarr BankSync',
+        title: 'Dolibarr BankSync: import and reconcile bank transactions',
+        description: 'Dolibarr module that imports, classifies, reconciles and posts bank and PayPal transactions, '
+          + 'with a daily job, a queue and a REST API.',
+      },
+      {
+        path: '/software/banksync/paypal/',
+        file: 'sdwa5-banksync/docs/paypal.md',
+        name: 'PayPal and auto-posting',
+        title: 'PayPal import and auto-posting in Dolibarr',
+        description: 'How BankSync fetches PayPal transactions every day, posts the unambiguous cases on its own and '
+          + 'queues the rest for a person.',
+      },
+      {
+        path: '/software/pmtools/',
+        file: 'sdwa5-pmtools/README.md',
+        name: 'Dolibarr PmTools',
+        title: 'Dolibarr PmTools: REST and MCP tools for tickets',
+        description: 'Dolibarr module with REST endpoints for ticket dictionaries and for closing, canceling and '
+          + 'reopening tickets, and MCP tools for its ai module.',
+      },
+    ],
+  },
+  {
+    path: '/association/',
+    name: 'Association',
+    title: 'SdWa5 association: statutes and membership',
+    description: 'Statutes of the registered music association behind SdWa5, the free tekno sound system from Austria, '
+      + 'and how to become a member.',
+    pages: [
+      {
+        path: '/association/statutes/',
+        file: 'docs/statuten.md',
+        name: 'Statutes (German)',
+        title: 'Statuten des Musikvereins Schmeiß die Wand an 5',
+        description: 'Lesefassung der Statuten des Musikvereins Schmeiß die Wand an 5. Verbindlich ist die '
+          + 'gestempelte Papierfassung.',
+        lang: 'de',
+      },
+    ],
+    links: [
+      {
+        path: 'https://sdwa5.org/About-SdWa5/Membership/',
+        name: 'Become a member',
+        description: 'What a membership means and how to ask for one, on sdwa5.org.',
+      },
+    ],
+  },
+];
+
+const creativeCommons = { licence: 'CC BY-SA 4.0', licenceFile: 'LICENSE-docs' };
+const mit = { licence: 'MIT', licenceFile: 'LICENSE' };
+const gpl = { licence: 'GPL-3.0-or-later', licenceFile: 'LICENSE' };
+
+/**
+ * The public repositories. `folder` is where a checkout of this repository holds them, `licence` covers their texts.
+ * Whatever they hold in README.md and docs/ without a page here is listed below "More on GitHub".
+ */
+export const repositories = [
+  { folder: '', name: 'docs', about: 'the association, its services and merch', ...creativeCommons },
+  { folder: 'sdwa5-vps', name: 'vps', about: 'server and shop', ...creativeCommons },
+  { folder: 'sdwa5-3d', name: '3d', about: '3D models of speakers and stages', ...creativeCommons },
+  { folder: 'sdwa5-dsp', name: 'dsp', about: 'DSP editor and measurements', ...mit },
+  { folder: 'sdwa5-xdj-rr', name: 'xdj-rr', about: 'service app for DJ gear', ...mit },
+  { folder: 'sdwa5-banksync', name: 'banksync', about: 'bank import for Dolibarr', ...gpl },
+  { folder: 'sdwa5-pmtools', name: 'dolibarr-pmtools', about: 'ticket tools for Dolibarr', ...gpl },
+];
+
+/** File names that are left out of "More on GitHub", because they help nobody but the people who work on them. */
+export const leftOut = ['TODO.md', 'CHANGELOG.md', 'going-public.md'];
