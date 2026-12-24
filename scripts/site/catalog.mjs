@@ -87,6 +87,14 @@ export const groups = [
           + 'horn cut-out, driver hole and ports.',
       },
       {
+        path: '/build-plans/self-built-top-2x12/',
+        file: 'sdwa5-3d/published/self-built-top-2x12/README.md',
+        name: 'SdWa5 2×12″ top',
+        title: 'SdWa5 2×12 inch three-way horn top: 3D model',
+        description: '3D model, drivers and passive crossover design of the three-way horn top that SdWa5 built itself, '
+          + 'with two 12 inch woofers and 3D-printed HF horns.',
+      },
+      {
         path: '/build-plans/tha-fighter-horn-15/',
         file: 'sdwa5-3d/standalone/tha-fighter-horn-15/README.md',
         name: 'THA 15″ Fighter horn',
