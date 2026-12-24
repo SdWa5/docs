@@ -48,8 +48,9 @@ Aliases of the group (all deliver to `mail@sdwa5.org`):
 
 Notes:
 
-- `shop@sdwa5.org` (Shopware sender / storefront contact) is a group alias,
-  not a separate mailbox.
+- `info@sdwa5.org` is the main contact of the association. `shop@sdwa5.org` is
+  only for the shop, as the sender of its order mails and on the page
+  Widerrufsrecht. Both are group aliases, not separate mailboxes.
 - `admin@sdwa5.org` / `github@sdwa5.org` (GitHub org plan, see
   [TODO.md](../TODO.md)) do not exist yet.
 

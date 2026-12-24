@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   lists all activities and sources of money, and § 15 Abs. 3 fixes the use of the assets, as §§ 40 and 41 BAO
   ask for
 - `TODO.md`: item 6 reports the changed clauses to the Finanzamt
+- `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
+  shop@sdwa5.org is only for the shop
 
 ## [0.44.0] - 2026-12-24
 
