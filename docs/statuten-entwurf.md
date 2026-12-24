@@ -11,8 +11,11 @@ Until then [statuten.md](statuten.md) and the stamped scan apply.
 | § | Change | Reason |
 |---|---|---|
 | § 1 Abs. 2 | Sitz Hof bei Salzburg instead of Ostermiething | The Verein is moving, see [organization.md](organization.md#address-change-in-progress-since-2026-09-14) |
-| § 1 Abs. 3 | "ist beabsichtigt", plus cooperation with and membership in independent associations abroad | Unfilled template line; a branch in Germany is planned, and § 4 Abs. 1 VerG requires an Austrian Sitz for every Verein, so it cannot be a Zweigverein |
+| § 1 Abs. 3 | "ist beabsichtigt", plus support of, cooperation with and membership in independent associations abroad, within § 3 Abs. 2 | Unfilled template line; a branch in Germany is planned, and § 4 Abs. 1 VerG requires an Austrian Sitz for every Verein, so it cannot be a Zweigverein |
 | § 1 Abs. 4 | Personal designations apply to all genders | The filed text mixed "Obmann", "Obmann/Obfrau" and "Stellvertreter/innen" |
+| § 2 | "ausschließlich und unmittelbar gemeinnützige Zwecke", namely promoting art and culture, above all music; the spaces and events of the filed text move to § 3 Abs. 2 | § 41 Abs. 1 BAO, see the basis below |
+| § 3 Abs. 2, 3 | Full lists of the activities and of the sources of money | Both have to be complete, see the basis below |
+| § 3 Abs. 4 | New: the Verein can use Erfüllungsgehilfen, whose work counts as its own | § 40 Abs. 1 BAO, see the basis below |
 | § 4 Abs. 2 | The GV decides on admission, the Vorstand can change that decision by majority, no reasons needed | Admission was the Vorstand's alone |
 | § 4 Abs. 3 | Deleted | Founding-phase rule with no remaining effect |
 | § 5 Abs. 3 | Expulsion only for an important reason told to the member; the member can demand the GV's decision within four weeks, and the expulsion takes effect only afterwards | The Vorstand could expel anyone at any time without reasons, also right before a vote |
@@ -31,7 +34,25 @@ Until then [statuten.md](statuten.md) and the stamped scan apply.
 | § 14 Abs. 2 | "ordentliche" dropped | The statutes have no membership categories |
 | § 15 Abs. 1 | GV two thirds with half the members present, plus consent of the Vorstand | Contradicted § 8 Abs. 8; a GV of any size could dissolve |
 | § 15 | Clauses numbered (1) and (2) | The filed version numbers both "(1)" |
+| § 15 Abs. 2, 3 | After a voluntary or official dissolution, and when the purpose falls away, the assets go to the purposes of § 2 instead of to a similar organisation or the Sozialhilfe; new title | § 41 Abs. 2 BAO wants their use fixed in the statutes, see the basis below |
 | § 16 | New: digital form first with post as fallback; the GV is virtual or hybrid, never presence-only; online participation counts as presence; Vorstand resolutions by circulation | Without a clause in the statutes the GV may only meet in person, see the basis below |
+
+## Basis for § 2, § 3 and § 15 Abs. 3
+
+Read on RIS and Findok on 2026-12-24. The tax benefits for gemeinnützige Vereine depend on the text of
+the statutes. It has to provide for the exclusive and direct pursuit of such a purpose and to describe it
+precisely (§ 41 Abs. 1 BAO), and it has to fix what the assets are used for once the Verein or that
+purpose ends (§ 41 Abs. 2). The wording follows the sample statutes of the Finance Ministry
+(Vereinsrichtlinien 2001 as of 2025-01-31, Rz 867), in § 15 Abs. 3 the variant for deductible donations
+(§ 4a EStG).
+
+- **Purpose and means are kept apart.** Spaces and events are means, so they stand in § 3.
+- **Both lists in § 3 have to be complete.** An activity or a source of money that the Verein uses without
+  listing it costs the benefits. Cooperation, passing on money and Erfüllungsgehilfen need a clause as well
+  (§§ 40 and 40a BAO).
+- **Art and culture come before mere entertainment** (Rz 63), and social gatherings are harmless only as a
+  wholly subordinate matter (Rz 55).
+- **A change to such a clause is reported** to the Finanzamt within one month (§ 41 Abs. 3 BAO).
 
 ## Basis for § 6 Abs. 7 to 9
 
@@ -127,6 +148,8 @@ draft fixes all seven.
 
 ## Still open
 
+The members check both lists in § 3 for completeness before the vote.
+
 The two Rechnungsprüfer also hold Vorstand roles. Both § 13 Abs. 1 and § 5 Abs. 5 VerG require
 auditors who do not belong to an organ they audit. The Verein accepts this for now because of its
 size, and electing at least one auditor outside the Vorstand is deferred, see [TODO.md](../TODO.md)
@@ -140,13 +163,15 @@ item 6.
 
 (2) Er hat seinen Sitz in Hof bei Salzburg und erstreckt seine Tätigkeit auf den europäischen Raum.
 
-(3) Die Errichtung von Zweigvereinen ist beabsichtigt. Im Ausland kann der Verein rechtlich selbständige Vereinigungen mit gleichem oder ähnlichem Zweck fördern, mit ihnen zusammenarbeiten und ihnen als Mitglied beitreten.
+(3) Die Errichtung von Zweigvereinen ist beabsichtigt. Im Ausland kann der Verein im Rahmen des § 3 Abs. 2 rechtlich selbständige Vereinigungen mit gleichem oder ähnlichem Zweck fördern, mit ihnen zusammenarbeiten und ihnen als Mitglied beitreten.
 
 (4) Personenbezogene Bezeichnungen gelten für alle Geschlechter.
 
 ## § 2: Zweck
 
-Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, bezweckt die Schaffung von Räumen für die künstlerische und musikalische Entfaltung sowie die Organisation musikalischer Veranstaltungen.
+(1) Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne der §§ 34 ff. der Bundesabgabenordnung (BAO).
+
+(2) Er bezweckt die Förderung der Kunst und Kultur, insbesondere der Musik, sowie der künstlerischen und musikalischen Entfaltung.
 
 ## § 3: Mittel zur Erreichung des Vereinszwecks
 
@@ -154,17 +179,43 @@ Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, bezweckt die Schaf
 
 (2) Als ideelle Mittel dienen
 
-   a) Erfahrungsaustausch der Mitglieder und gesellige Zusammenkünfte
+   a) Schaffung und Betrieb von Räumen für die künstlerische und musikalische Entfaltung
 
-   b) Abhaltung von musikalischen Veranstaltungen
+   b) Abhaltung von musikalischen Veranstaltungen und Mitwirkung an Veranstaltungen anderer
+
+   c) Bau, Betrieb und Weiterentwicklung von Beschallungs- und Lichtanlagen
+
+   d) Herstellung und Veröffentlichung von Musikaufnahmen
+
+   e) Herausgabe von Publikationen, Bauplänen und Software
+
+   f) Einrichtung einer Website und sonstiger elektronischer Medien
+
+   g) Erfahrungsaustausch der Mitglieder, Versammlungen, Vorträge und Workshops
+
+   h) gesellige Zusammenkünfte von völlig untergeordneter Bedeutung
+
+   i) Zusammenarbeit mit anderen Organisationen und Weitergabe von Mitteln an sie, soweit die §§ 34 ff. BAO beides zulassen
 
 (3) Die erforderlichen materiellen Mittel sollen aufgebracht werden durch
 
    a) Beitrittsgebühren und Mitgliedsbeiträge
 
-   b) Erträge aus Veranstaltungen
+   b) Erträge aus Veranstaltungen, auch aus Eintritt und Bewirtung
 
-   c) Spenden, Sammlungen und sonstige Erträge und Zuwendungen
+   c) Spenden, Sammlungen, Schenkungen, Vermächtnisse und sonstige Erträge und Zuwendungen
+
+   d) Subventionen und Förderungen
+
+   e) Entgelte für die Mitwirkung an Veranstaltungen anderer und für den Verleih von Veranstaltungstechnik
+
+   f) Erträge aus der Abgabe von Vereinsmaterialien
+
+   g) Sponsorgelder und Werbeeinnahmen
+
+   h) Erträge aus der Vermögensverwaltung
+
+(4) Der Verein kann zur Zweckverfolgung Erfüllungsgehilfen im Sinne des § 40 Abs. 1 BAO heranziehen. Deren Wirken ist wie eigenes Wirken des Vereins anzusehen.
 
 ## § 4: Erwerb der Mitgliedschaft
 
@@ -326,11 +377,13 @@ Dem Vorstand obliegt die Leitung des Vereins. Er ist das „Leitungsorgan“ im 
 
 (3) Das Schiedsgericht fällt seine Entscheidung nach Gewährung beiderseitigen Gehörs bei Anwesenheit aller seiner Mitglieder mit einfacher Stimmenmehrheit. Es entscheidet nach bestem Wissen und Gewissen. Seine Entscheidungen sind vereinsintern endgültig.
 
-## § 15: Freiwillige Auflösung des Vereins
+## § 15: Auflösung des Vereins und Verwendung des Vereinsvermögens
 
 (1) Die freiwillige Auflösung des Vereins bedarf eines Beschlusses der Generalversammlung mit einer Mehrheit von zwei Dritteln der abgegebenen gültigen Stimmen und der Zustimmung des Vorstands. Abweichend von § 8 Abs. 7 ist die Generalversammlung für diesen Beschluss nur beschlussfähig, wenn mindestens die Hälfte der Mitglieder anwesend oder nach § 8 Abs. 6 vertreten ist. Ist sie das nicht, ist binnen vier Wochen eine weitere Generalversammlung mit derselben Tagesordnung einzuberufen, die ohne Rücksicht auf die Anzahl der Erschienenen beschlussfähig ist.
 
-(2) Der Vorstand hat auch – sofern Vereinsvermögen vorhanden ist – über die Abwicklung zu beschließen. Insbesondere hat er einen Abwickler zu berufen und Beschluss darüber zu fassen, wem dieser das nach Abdeckung der Passiven verbleibende Vereinsvermögen zu übertragen hat. Dieses Vermögen soll, soweit dies möglich und erlaubt ist, einer Organisation zufallen, die gleiche oder ähnliche Zwecke wie dieser Verein verfolgt, sonst Zwecken der Sozialhilfe.
+(2) Der Vorstand hat auch – sofern Vereinsvermögen vorhanden ist – über die Abwicklung zu beschließen. Insbesondere hat er einen Abwickler zu berufen und im Rahmen des Abs. 3 Beschluss darüber zu fassen, wem dieser das nach Abdeckung der Passiven verbleibende Vereinsvermögen zu übertragen hat.
+
+(3) Bei freiwilliger oder behördlicher Auflösung des Vereins oder bei Wegfall seines bisherigen begünstigten Zwecks ist das nach Abdeckung der Passiven verbleibende Vereinsvermögen für die in diesen Statuten angeführten, gemäß § 4a Abs. 2 EStG 1988 begünstigten Zwecke zu verwenden.
 
 ## § 16: Digitale Form und Teilnahme
 

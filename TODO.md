@@ -32,11 +32,12 @@ Items marked `(internal)` are tracked outside this repository.
        the browser control can reuse the approach of the `sdwa5-dsp` browser editor.
 6. Pass the Statutenänderung drafted in [docs/statuten-entwurf.md](docs/statuten-entwurf.md)
     1. Invite to the Generalversammlung at least one week ahead, in writing and digitally, with the full draft on
-       the agenda (§ 8 Abs. 3 and 5). The filed statutes still apply to this GV and have no VirtGesG clause, so it
-       has to meet in person; the online rules of § 16 apply only from the following GV. An informal pre-check of the draft by the BH Braunau before the invitation
-       would be a proposal. After the two-thirds resolution, notify the BH Braunau, at roughly 21 € plus 6 € per
-       page. The latest sensible date is the Generalversammlung that re-elects the Vorstand before the current
-       Funktionsperiode ends on 2027-10-26.
+       the agenda (§ 8 Abs. 3 and 5). The filed statutes still apply to this GV and have no VirtGesG clause, so
+       it has to meet in person; the online rules of § 16 apply only from the following GV. An informal pre-check
+       of the draft by the BH Braunau before the invitation would be a proposal. After the two-thirds resolution,
+       notify the BH Braunau, at roughly 21 € plus 6 € per page, and report the new § 2, § 3 and § 15 to the
+       Finanzamt within one month (§ 41 Abs. 3 BAO). The latest sensible date is the Generalversammlung that
+       re-elects the Vorstand before the current Funktionsperiode ends on 2027-10-26.
     2. Deferred: elect at least one Rechnungsprüfer outside the Vorstand. Both auditors hold Vorstand roles today,
        which § 13 Abs. 1 and § 5 Abs. 5 VerG rule out, and the Verein accepts it for now because of its size.
     3. Found a German sister e.V. once there are enough members in Germany. § 4 Abs. 1 VerG requires an Austrian
