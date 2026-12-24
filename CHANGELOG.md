@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `TODO.md`: item 8 proposes the docs inside the frame of sdwa5.org
+- `TODO.md`: item 11 asks for questions per chapter and an ear training
 
 ### Changed
 
