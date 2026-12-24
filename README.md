@@ -133,7 +133,7 @@ failed downloads and preservation of an existing installation after a failed ver
 
 ## Contact
 
-shop@sdwa5.org
+info@sdwa5.org
 
 ## Licence
 
