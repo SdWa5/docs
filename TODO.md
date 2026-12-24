@@ -104,3 +104,4 @@ Items marked `(internal)` are tracked outside this repository.
        page names Google as processor.
 14. (internal)
 15. (internal)
+16. Put the PDFs that [docs/merch.md](docs/merch.md) names next to it, so they can be downloaded (proposal)

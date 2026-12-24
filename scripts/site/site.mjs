@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { groups, home, leftOut, menu, origin, repositories } from './catalog.mjs';
-import { renderFile, repoRoot, sourceFiles } from './render.mjs';
+import { renderFile, repoRoot, sourceFiles, textOf } from './render.mjs';
 
 const { escapeHtml } = new MarkdownIt().utils;
 const handbook = '/sound-reinforcement/';
@@ -87,8 +87,8 @@ function rigPages(repo) {
 
 /** The first paragraph of a text, at most 160 characters of it. Quotes, such as draft marks, are skipped. */
 function summary(body) {
-  const text = body.replace(/<blockquote>.*?<\/blockquote>/gs, '').match(/<p>(.*?)<\/p>/s)[1]
-    .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  const paragraph = body.replace(/<blockquote>.*?<\/blockquote>/gs, '').match(/<p>(.*?)<\/p>/s)[1];
+  const text = textOf(paragraph).replace(/\s+/g, ' ');
   return text.length <= 160 ? text : text.slice(0, 160).replace(/\s+\S*$/, '…');
 }
 

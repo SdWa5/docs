@@ -74,7 +74,7 @@ test('the pages hold the formulas and diagrams of the single document', () => {
 });
 
 test('the pages run no script but the search and load nothing from elsewhere', () => {
-  const scripts = all.match(/<script[^>]*>/g);
+  const scripts = all.match(/<script[^>]*>/gi);
   assert.deepEqual(new Set(scripts), new Set(['<script src="/pagefind/pagefind-component-ui.js" type="module">']));
   assert.equal(count(all, /<iframe| src="(?!\/)|<link rel="(stylesheet|icon)" href="(?!\/)/g), 0);
 });
