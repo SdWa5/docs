@@ -90,6 +90,9 @@ Items marked `(internal)` are tracked outside this repository.
     5. Write a formula collection (Formelsammlung), a version of the whole book that is as short as possible,
        with the most important formulas, rules of thumb and tables on a few pages and a link to the chapter that
        explains each.
+    6. Write questions with answers for each chapter and an ear training, like the courses of
+       [STM-D](https://stm-d.com). Requested on 2026-12-24 for some later point, see WEB-1 in the
+       [TODO of sdwa5-3d](https://github.com/SdWa5/3d/blob/main/TODO.md).
 12. Shared CI building blocks for the SdWa5 repositories (proposal)
     1. Measured on 2026-11-15, `.github/scripts/install-ci-tool.sh` is a byte-identical copy in this repository,
        sdwa5-vps, sdwa5-3d, sdwa5-dsp and sdwa5-xdj-rr, and all five run the same gitleaks job pinned to 8.30.1
