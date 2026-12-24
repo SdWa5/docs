@@ -11,6 +11,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Organization](docs/organization.md): the Bezirkshauptmannschaft Braunau confirmed the new Zustellanschrift on
   2026-10-22.
 
+## [0.43.1] - 2026-12-24
+
+### Added
+
+- `TODO.md`: item 16 proposes the PDFs that [docs/merch.md](docs/merch.md) names for download
+
+### Changed
+
+- `site.yml`: a daily run that finds nothing new leaves the branch `web` as it is
+- `scripts/site/render.mjs`: `textOf` reads the text of a piece of HTML, for heading ids and descriptions
+
 ## [0.43.0] - 2026-12-24
 
 ### Added

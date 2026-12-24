@@ -31,9 +31,11 @@ export function sourceFiles(repo = repoRoot) {
     .concat(names.filter(f => /^appendix-.*\.md$/.test(f)).map((f, i) => ['appx' + (i + 1), path.join(dir, f)]));
 }
 
+/** The text between the tags of a piece of HTML. */
+export const textOf = html => html.split(/<[^>]+>/).join('');
+
 /** GitHub's heading slug: lowercase, punctuation dropped, spaces to hyphens. */
-export const slug = s => s.trim().toLowerCase().replace(/<[^>]+>/g, '')
-  .replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-');
+export const slug = s => textOf(s.trim().toLowerCase()).replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-');
 
 /** Maps a link to a sibling repository or to another document of this one to its GitHub URL. */
 function githubHref(p, anchor, current) {

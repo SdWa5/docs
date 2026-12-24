@@ -86,7 +86,16 @@ jobs:
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --quiet --message "Built from $GITHUB_SHA"
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          # Most daily runs find nothing new. The PDF does not count, because it holds the time it was made.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] \
+            && git fetch --quiet --depth=1 "$remote" web \
+            && git diff --quiet FETCH_HEAD HEAD -- . ':!public/sound-reinforcement/sdwa5-sound-reinforcement.pdf'
+          then
+            echo 'Nothing new since the last build.'
+            exit 0
+          fi
           # Git asks this helper for the token, which keeps it out of the command line.
           # shellcheck disable=SC2016
           git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' \
-            push --quiet --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" web
+            push --quiet --force "$remote" web

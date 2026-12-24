@@ -77,7 +77,8 @@ See [`docs/`](docs/) for:
 [`.github/workflows/site.yml`](.github/workflows/site.yml) runs when `docs/` or the renderer changes on `main`, and
 once a day for changes in the sibling repositories. `gh workflow run site.yml` starts it at once. It builds the web
 pages and the PDF and replaces the branch `web` with them, which the VPS serves at
-[docs.sdwa5.org](https://docs.sdwa5.org/) within five minutes ([docs site](sdwa5-vps/docs/docs-site.md)).
+[docs.sdwa5.org](https://docs.sdwa5.org/) within five minutes ([docs site](sdwa5-vps/docs/docs-site.md)). A daily
+run that finds nothing new leaves the branch as it is.
 
 The CI installer regression tests and the link and secret checks run locally against the same configuration:
 
