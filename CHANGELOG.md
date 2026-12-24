@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- [Organization](docs/organization.md): the Bezirkshauptmannschaft Braunau confirmed the new Zustellanschrift on
+  2026-10-22.
+
 ## [0.42.0] - 2026-12-23
 
 ### Changed

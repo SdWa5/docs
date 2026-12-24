@@ -31,11 +31,11 @@ The postal address and the Sitz move separately, and only the first has
 happened. Do not read the table as one event.
 
 - **Zustellanschrift.** Changed to Egitlweg 6, 5322 Hof bei Salzburg by
-  resolution of the Vorstand on 2026-09-14. A change of the Vereinsanschrift is
-  a notification to the Vereinsbehörde under § 14 Abs 3 VerG, due within four
-  weeks and free of charge. Until the notification is processed, the ZVR extract
-  still shows the old address, so an extract that contradicts this table is
-  not necessarily out of date — it may simply be ahead of the filing.
+  resolution of the Vorstand on 2026-09-14, and confirmed by the
+  Bezirkshauptmannschaft Braunau on 2026-10-22. A change of the Vereinsanschrift
+  is a notification to the Vereinsbehörde under § 14 Abs 3 VerG, due within four
+  weeks and free of charge. A ZVR extract from before the confirmation still
+  shows the old address.
 - **Sitz.** Still Ostermiething, because § 1 Abs 2 of the statutes names it and
   changing it is a Statutenänderung under § 14 Abs 1 VerG: a two-thirds
   resolution of the Generalversammlung, then a notification the authority has
