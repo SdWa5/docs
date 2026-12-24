@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-24
+
+### Added
+
+- [docs.sdwa5.org](https://docs.sdwa5.org/) shows [Acoustics](docs/acoustics.md), the [statutes](docs/statuten.md), the
+  build plans of `SdWa5/3d` and the manuals of `SdWa5/dsp`, `xdj-rr`, `banksync` and `dolibarr-pmtools` next to the
+  handbook. `scripts/site/catalog.mjs` names the text behind each page.
+- One index, menu and search over the whole site, the sound system pages of `SdWa5/dsp` included
+- The index lists the texts that are only on GitHub.
+- Titles, descriptions and link previews of all pages, `sitemap.xml`, `robots.txt` and a page for unknown addresses
+- `site.yml` also runs once a day, for changes in the sibling repositories.
+- `.github/scripts/clone-siblings.sh` with tests
+
+### Changed
+
+- `scripts/sound-reinforcement/` is now `scripts/site/`.
+- `site.yml` writes the site to the branch `web` instead of `site`.
+- Links from the web pages of the handbook to the sibling repositories lead to the page of docs.sdwa5.org that shows
+  the text.
+- `docs/statuten.md` holds the German text only. The notes on its source, numbering and defects moved to
+  [statuten-entwurf.md](docs/statuten-entwurf.md).
+
 ## [0.42.0] - 2026-12-23
 
 ### Changed

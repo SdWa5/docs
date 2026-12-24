@@ -1,11 +1,11 @@
 {
-  "name": "sdwa5-sound-reinforcement-pdf",
+  "name": "sdwa5-site",
   "private": true,
-  "description": "Builds the web pages and one PDF of the SdWa5 sound reinforcement handbook",
+  "description": "Builds docs.sdwa5.org and the PDF of its handbook",
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "build": "node build.mjs",
@@ -13,10 +13,13 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "katex": "^0.19.1",
     "markdown-it": "^15.0.3",
     "markdown-it-texmath": "^1.0.0",
     "mermaid": "^12.3.0",
+    "pagefind": "^1.6.0",
     "playwright-core": "^1.64.1"
   }
 }

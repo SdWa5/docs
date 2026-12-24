@@ -9,6 +9,10 @@ itself contain a deployable application.
 
 ## Documentation
 
+[docs.sdwa5.org](https://docs.sdwa5.org/) shows what is written for everyone, with a search over all of it: the
+handbook on live sound, build plans, the sound system, the software manuals and the statutes. It is built from this
+repository and its siblings.
+
 Documentation is split by audience: [`docs/`](docs/) holds the org-level
 documentation (*what* services are used for and *why*), while
 [`sdwa5-vps/docs/`](sdwa5-vps/docs/) holds the technical/ops documentation
@@ -63,15 +67,17 @@ See [`docs/`](docs/) for:
   Curves use unrounded energy inputs; tests separately verify the tables' rounding and display limits.
   Direct labels merge identical curves, show pink noise averages and order endpoint ties by that average.
   Tests check the label order, fit and averages; the page's tables and source descriptions identify measurements and estimates.
-- **Sound reinforcement.** [`scripts/sound-reinforcement/`](scripts/sound-reinforcement/) renders
-  [Sound reinforcement](docs/sound-reinforcement.md) into web pages and one PDF. Its tests run without a browser and
-  check that every chapter, formula and diagram is there and that every link between them lands on a heading. They also
-  check that the appendix lists every abbreviation the chapters use and links each to a chapter that contains it.
+- **Docs site.** [`scripts/site/`](scripts/site/) builds [docs.sdwa5.org](https://docs.sdwa5.org/) and the PDF of
+  [Sound reinforcement](docs/sound-reinforcement.md). [`catalog.mjs`](scripts/site/catalog.mjs) names the text behind
+  each page, its title and its description, so a new page is one entry there. The tests run without a browser and
+  check that every page, formula and diagram is there and that every link inside the site leads to a page, a file or
+  a heading. They also check that the handbook's appendix lists every abbreviation the chapters use and links each to
+  a chapter that contains it.
 
-[`.github/workflows/site.yml`](.github/workflows/site.yml) runs when a chapter or the renderer changes on `main`. It
-builds the web pages and the PDF and replaces the branch `site` with them, which the VPS serves at
-[docs.sdwa5.org/sound-reinforcement](https://docs.sdwa5.org/sound-reinforcement/) within five minutes
-([docs site](sdwa5-vps/docs/docs-site.md)).
+[`.github/workflows/site.yml`](.github/workflows/site.yml) runs when `docs/` or the renderer changes on `main`, and
+once a day for changes in the sibling repositories. `gh workflow run site.yml` starts it at once. It builds the web
+pages and the PDF and replaces the branch `web` with them, which the VPS serves at
+[docs.sdwa5.org](https://docs.sdwa5.org/) within five minutes ([docs site](sdwa5-vps/docs/docs-site.md)).
 
 The CI installer regression tests and the link and secret checks run locally against the same configuration:
 
@@ -97,25 +103,28 @@ Without the libraries the table tests still run and the graph tests are skipped,
 `ACOUSTICS_REQUIRE_GRAPHS=1` turns that skip into a failure, as in CI. The PNGs are compared byte for byte.
 That comparison has been confirmed on Python 3.12 only, the version CI uses.
 
-The same build runs locally with Node 20 or later. `CHROME` names a Chromium binary, and without it
-`npx playwright-core install chromium` downloads one. A build fails when a diagram did not render.
+The docs site is built locally with Node 22.12 or later and ImageMagick. The first command clones the siblings that
+are missing. `CHROME` names a Chromium binary, and without it `npx playwright-core install chromium` downloads one.
+A build fails when a diagram does not render or a link leads nowhere.
 
 ```sh
-cd scripts/sound-reinforcement
-npm ci
+bash .github/scripts/clone-siblings.sh
+cd scripts/site
+npm ci --ignore-scripts
 npm test
-CHROME=/path/to/chrome npm run site -- /tmp/handbook
-CHROME=/path/to/chrome npm run build -- /tmp/handbook/sdwa5-sound-reinforcement.pdf
+CHROME=/path/to/chrome npm run site -- /tmp/docs-site
+CHROME=/path/to/chrome npm run build -- /tmp/docs-site/sound-reinforcement/sdwa5-sound-reinforcement.pdf
 ```
 
 The link check covers links into the sub-repositories, such as
 [`../sdwa5-vps/docs/caddy.md`](sdwa5-vps/docs/caddy.md). Those are separate repositories that only
-sit in subdirectories here and are gitignored, so CI clones all three public repositories anonymously.
-A failed clone fails the check rather than excluding that repository. Locally they are already
+sit in subdirectories here and are gitignored, so CI clones them anonymously with
+[`clone-siblings.sh`](.github/scripts/clone-siblings.sh), three for the links and all six for the site.
+A failed clone fails the job rather than excluding that repository. Locally they are already
 present and the check just works.
 
 GitHub Actions reads repository contents only and does not persist checkout credentials. The one exception is the
-job that writes the branch `site`, and it runs none of the npm packages. Action references use upstream commit
+job that writes the branch `web`, and it runs none of the npm packages. Action references use upstream commit
 SHAs. The lychee and gitleaks release archives must match committed
 SHA-256 values before extraction or installation. Updating a tool means reviewing its release and
 updating its version and checksum together. The installer tests cover valid archives, corruption,
@@ -134,3 +143,7 @@ Two licences, because this repository is part tooling and part writing.
 
 Attribute as "Musikverein Schmeiß die Wand an 5 (SdWa5)" with a link to the repository. Share-alike applies to the prose, so a
 derivative of the documentation stays under the same licence. The code carries no such condition.
+
+The SdWa5 logo and icon in `scripts/site/` are the association's mark and are not licensed at all. The fonts DM Sans
+and Space Grotesk, which the build copies into the site together with their licence, are under the SIL Open Font
+License 1.1.

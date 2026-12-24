@@ -1,5 +1,5 @@
 // Checks the single-document rendering without a browser: every chapter and appendix is in, every formula renders and every
-// in-document link lands on a heading. Run with `node --test` from scripts/sound-reinforcement/.
+// in-document link lands on a heading. Run with `node --test` from scripts/site/.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
