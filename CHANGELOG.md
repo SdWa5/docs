@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Organization](docs/organization.md), `TODO.md`: the Sitz in the shop's Impressum changes with the move of the Sitz
 - [Going public](docs/going-public.md): the Obmann's name stays because every commit carries it
 
+## [0.44.0] - 2026-12-24
+
+### Added
+
+- [docs.sdwa5.org](https://docs.sdwa5.org/build-plans/self-built-top-2x12/) shows the self-built top of `SdWa5/3d`
+  among the build plans.
+
 ## [0.43.1] - 2026-12-24
 
 ### Added
