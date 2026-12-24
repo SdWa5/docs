@@ -46,7 +46,8 @@ Items marked `(internal)` are tracked outside this repository.
     5. (internal)
     6. Once the amendment is registered, replace [docs/statuten.md](docs/statuten.md) with the new text and delete
        the draft. Move the competent authority in [docs/organization.md](docs/organization.md) to the
-       BH Salzburg-Umgebung and update its key points, and change the AGB place of jurisdiction to Hof bei Salzburg
+       BH Salzburg-Umgebung and update its key points, and change the AGB place of jurisdiction and the Sitz in the
+       shop's Impressum to Hof bei Salzburg
        ([sdwa5-vps/docs/shopware/shop-config.md](sdwa5-vps/docs/shopware/shop-config.md)).
 7. Automate building PDFs from the docs, starting with [docs/statuten.md](docs/statuten.md) and
    [docs/statuten-entwurf.md](docs/statuten-entwurf.md), which are made by hand so far
