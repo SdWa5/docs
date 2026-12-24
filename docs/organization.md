@@ -48,8 +48,8 @@ happened. Do not read the table as one event.
   notifications therefore go to Braunau, not to Salzburg. Once the Sitz move is
   registered, competence passes to Bezirkshauptmannschaft Salzburg-Umgebung,
   Dr.-Hans-Katschthaler-Platz 1, 5201 Seekirchen am Wallersee.
-- **Place of jurisdiction** in the storefront AGB follows the Sitz, so it stays
-  Ostermiething until the move is registered.
+- **Storefront.** The place of jurisdiction in the AGB and the Sitz in the
+  Impressum stay Ostermiething until the move is registered.
 
 Egitlweg 6 is also the private address of a board member and of one other
 member. It is in this repository in plain text on purpose: § 5 ECG obliges the

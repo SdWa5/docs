@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   2026-10-22, and the ZVR extract of 2026-12-24 shows it. That extract is now the source of the register data.
 - [Organization](docs/organization.md): the second Rechnungsprüfer is given by role, because the ZVR register lists
   no auditors.
+- [Organization](docs/organization.md), `TODO.md`: the Sitz in the shop's Impressum changes with the move of the Sitz
 
 ## [0.43.1] - 2026-12-24
 
