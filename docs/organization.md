@@ -16,12 +16,12 @@ Official / legal information for the SdWa5 organization.
 | Domain      | sdwa5.org                                     |
 | Tax status  | Kleinunternehmer §6 Abs. 1 Z 27 UStG (no VAT) |
 
-Source for everything except the Zustellanschrift: Vereinsregisterauszug zum
-Stichtag 2026-07-04. A current extract can always be fetched from the
+Source for the register data: Vereinsregisterauszug zum Stichtag 2026-12-24,
+filed under `Vereinsdokumente` in the
+[Google Drive folder](https://drive.google.com/drive/folders/1deC0DDdF5bXz1OuGvVQTcvSgrui9EpmV).
+A current extract can always be fetched from the
 [public ZVR register](https://citizen.bmi.gv.at/at.gv.bmi.fnsweb-p/zvn/public/Registerauszug)
-(ZVR 1115343752); older extracts in the
-[Google Drive folder](https://drive.google.com/drive/folders/1deC0DDdF5bXz1OuGvVQTcvSgrui9EpmV);
-Shopware Impressum config, see
+(ZVR 1115343752). Shopware Impressum config, see
 [`sdwa5-vps/docs/shopware/shop-config.md`](../sdwa5-vps/docs/shopware/shop-config.md#shop-identity)
 and [`sdwa5-vps/docs/caddy.md`](../sdwa5-vps/docs/caddy.md).
 
@@ -31,11 +31,12 @@ The postal address and the Sitz move separately, and only the first has
 happened. Do not read the table as one event.
 
 - **Zustellanschrift.** Changed to Egitlweg 6, 5322 Hof bei Salzburg by
-  resolution of the Vorstand on 2026-09-14, and confirmed by the
-  Bezirkshauptmannschaft Braunau on 2026-10-22. A change of the Vereinsanschrift
-  is a notification to the Vereinsbehörde under § 14 Abs 3 VerG, due within four
-  weeks and free of charge. A ZVR extract from before the confirmation still
-  shows the old address.
+  resolution of the Vorstand on 2026-09-14, confirmed by the
+  Bezirkshauptmannschaft Braunau on 2026-10-22 and shown in the ZVR extract of
+  2026-12-24. A change of the Vereinsanschrift is a notification to the
+  Vereinsbehörde under § 14 Abs 3 VerG, due within four weeks and free of
+  charge. A ZVR extract from before the confirmation still shows the old
+  address.
 - **Sitz.** Still Ostermiething, because § 1 Abs 2 of the statutes names it and
   changing it is a Statutenänderung under § 14 Abs 1 VerG: a two-thirds
   resolution of the Generalversammlung, then a notification the authority has
@@ -76,10 +77,10 @@ is unavailable, Stellvertreter act in his place.
 
 ## Rechnungsprüfer
 
-| # | Name             |
-|---|------------------|
-| 1 | Stefan Ripper    |
-| 2 | see ZVR register |
+| # | Name                                 |
+|---|--------------------------------------|
+| 1 | Stefan Ripper                        |
+| 2 | one of the two Obmann-Stellvertreter |
 
 Note: statutes § 13 say Rechnungsprüfer must not belong to an organ whose
 activity they audit, and both hold Vorstand roles. § 5 Abs. 5 VerG requires
