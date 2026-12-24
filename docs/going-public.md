@@ -123,9 +123,8 @@ register and one is kept**, decided on the same evidence as the address.
 The former board member who left in 2024 is gone entirely, name and dates, because she is no longer
 involved and the current ZVR extract does not list her either. The two Obmann-Stellvertreter
 are replaced by their roles, because the Impressum does **not** name them, so this repository would
-have been the only publisher. `Stefan Ripper` stays: the Impressum names him as Obmann by law and he
-authored all 304 commits, so taking the name out of three documents while every commit carries it
-would be the same theatre as the address.
+have been the only publisher. `Stefan Ripper` stays: he authored all 304 commits, so taking the name
+out of three documents while every commit carries it would be the same theatre as the address.
 
 **A private email address in `sdwa5-vps`.** Removed from all five places in the working tree in
 1.24.0 and moved into `.env` on the host, which is gitignored, with the effective alert recipients
@@ -549,7 +548,7 @@ owner decided on 2026-09-30 that the sheet may be publicly readable.
 
 **Every decision on this list is made**, on 2026-09-12. The address stays because the Impressum
 publishes it by law, and the `c/o <name>` prefix went with it. Two board members' names defer to the
-ZVR register and the Obmann's stays, because the Impressum names him. The former board member is gone.
+ZVR register and the Obmann's stays, because every commit carries it. The former board member is gone.
 The Vaultwarden posture is thinned to one sentence. The Minecraft pseudonyms stay, being low
 sensitivity and all-or-nothing. The licence is MIT plus CC BY-SA 4.0. The third-party gear figures are
 cleared by their owners.
@@ -570,10 +569,11 @@ has no firewall, and a legal self-assessment of the live shop that is better kep
 **Done on 2026-09-13.** All three repositories were rewritten over contents **and** commit messages,
 with `--replace-text` and `--replace-message` together, which is the pair the earlier passes did not
 use. Each repository kept its commit count and its `HEAD` tree, except `sdwa5-vps`, whose tree changes
-because one file is deliberately removed from it. `Mühlenstraße 24` and `Stefan Ripper` are kept,
-because the Impressum publishes both by law. **`sepp` is kept as well**, decided on 2026-09-13. It is a
-nickname rather than a name, it is an owner key throughout `sdwa5-3d`, and what created the exposure
-was the mailbox table mapping it to a board role, which is what came out instead.
+because one file is deliberately removed from it. `Mühlenstraße 24` is kept, because the Impressum
+published it by law, and `Stefan Ripper`, because every commit carries the name. **`sepp` is kept as
+well**, decided on 2026-09-13. It is a nickname rather than a name, it is an owner key throughout
+`sdwa5-3d`, and what created the exposure was the mailbox table mapping it to a board role, which is
+what came out instead.
 
 **That reasoning covered the bare nickname, and the full name is there too.** `sdwa5-3d/TODO.md` names
 the owner of the second van in full, in the working tree and in 78 of that repository's 158 commits,
