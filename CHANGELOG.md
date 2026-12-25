@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `TODO.md`: item 8 proposes the docs inside the frame of sdwa5.org
 - `TODO.md`: item 11 asks for questions per chapter and an ear training
 
 ### Changed
@@ -25,6 +24,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: item 6 reports the changed clauses to the Finanzamt
 - `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
   shop@sdwa5.org is only for the shop
+
+## [0.45.0] - 2026-12-25
+
+### Added
+
+- `scripts/site/build-site.mjs`: the search also finds the pages and products of sdwa5.org, in both languages, and the
+  title and the description of a page weigh most
+- `scripts/site/catalog.mjs`: German sentences, by which the German search finds the main pages of the docs
+- `scripts/site/catalog.mjs`: links to the USB stick and playlist tool and to agent-eta below Software
+
+### Changed
+
+- The site is part of [sdwa5.org](https://sdwa5.org/docs/), and docs.sdwa5.org redirects there
+- `scripts/site/site.mjs`: a page has no header and footer of its own, a path above the title names its place, and every
+  address in it is relative, also where a text names a page of the site in full
+- `scripts/site/site.css`: every rule stands below `.sdwa5-docs`
+- `site.yml`: the branch `web` names the pages of `SdWa5/dsp` as `dsp`
+- `README.md`, `docs/services.md`, `docs/sound-reinforcement.md`: the new address
+
+### Removed
+
+- `scripts/site/`: the logo, the icon, the fonts, the page for unknown addresses and `robots.txt`, which sdwa5.org has
 
 ## [0.44.0] - 2026-12-24
 

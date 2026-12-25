@@ -14,8 +14,8 @@ a draft banner and ends with a list *To verify in pass 2*, which names each clai
 against its primary source. Pass 2 works through those lists chapter by chapter, adds generated figures and removes
 the banners. Until then, treat named standards, editions and limit values as pointers to check, not as quotations.
 
-The book is online as [web pages](https://docs.sdwa5.org/sound-reinforcement/) and as one
-[PDF](https://docs.sdwa5.org/sound-reinforcement/sdwa5-sound-reinforcement.pdf), both rebuilt whenever a chapter
+The book is online as [web pages](https://sdwa5.org/docs/sound-reinforcement/) and as one
+[PDF](https://sdwa5.org/docs/sound-reinforcement/sdwa5-sound-reinforcement.pdf), both rebuilt whenever a chapter
 changes.
 
 ## Conventions
@@ -35,7 +35,7 @@ changes.
   solid arrow carries audio and a dotted arrow carries control or clock. Chapter 1 explains the conventions.
 - **Formulas** are written in LaTeX, so they read as formulas in the browser and as plain LaTeX in the source.
 - **The SdWa5 rig** appears as a worked example where its own documentation exists. Those links point into the
-  sibling repositories `sdwa5-3d` and `sdwa5-dsp`. In the web pages they lead to the page of docs.sdwa5.org that
+  sibling repositories `sdwa5-3d` and `sdwa5-dsp`. In the web pages they lead to the page of sdwa5.org/docs that
   shows the text, or to GitHub where there is none. In the PDF they lead to GitHub, and in the Markdown source they
   resolve in a local checkout with the siblings next to this repository.
 

@@ -63,13 +63,6 @@ Items marked `(internal)` are tracked outside this repository.
    sdwa5.org Shopware instance.
     1. Investigate synchronizing Shopware content with `sdwa5-vps` or a new sibling repository, so it can be
        versioned and maintained alongside the other website sources.
-    2. (proposal) Show docs.sdwa5.org inside the frame of the shop, at `sdwa5.org/docs/`, so that visitors see
-       one site. Texts, build, search and tests stay in this repository. Tried on the shop's mirror on 2026-12-24
-       with a route in SdWa5Theme that renders the finished pages in the shop's base template. Header, menu,
-       footer, the German frame and the choice of light or dark carry over, a page answers in 31 ms, and Caddy
-       serves the plain page of the same address when the shop does not answer. To do: the base path `/docs` in
-       `scripts/site`, the route with tests, its cache lifetime, a Caddy block, and redirects from
-       docs.sdwa5.org, whose `/dsp/` pages stay where they are.
 9. (internal)
 10. Dolibarr UI, a general ERP/CRM frontend, proposed as a new sibling repository
     1. Conceptualize, define and implement a general frontend for an ERP/CRM. This project covers function only, so

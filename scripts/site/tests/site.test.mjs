@@ -1,4 +1,4 @@
-// Checks the pages of docs.sdwa5.org without a browser. The sibling repositories have to be cloned, because the build
+// Checks the pages of sdwa5.org/docs/ without a browser. The sibling repositories have to be cloned, because the build
 // plans, the manuals and the pages of the sound system come from there (.github/scripts/clone-siblings.sh).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,12 +6,12 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { leftOut, origin } from '../catalog.mjs';
+import { german, leftOut, origin } from '../catalog.mjs';
 import { here, renderFile, renderHtml } from '../render.mjs';
-import { buildSite, linkResolver, outputPath } from '../site.mjs';
+import { buildSite, linkResolver, outputPath, relative } from '../site.mjs';
 
 const diagrams = [];
-const { pages, copies, searchable, robots, sitemap } = buildSite({
+const { pages, copies, searchable, sitemap } = buildSite({
   diagram: source => { diagrams.push(source); return ''; },
 });
 const all = [...pages.values()].join('');
@@ -34,10 +34,6 @@ test('every page has one heading, a title of its own, a description and its addr
     const description = html.match(/<meta name="description" content="([^"]*)">/)[1].replace(/&#?\w+;/g, '-');
     titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
     assert.equal(count(html, /<h1/g), 1, address);
-    if (address === '/404.html') {
-      assert.match(html, /<meta name="robots" content="noindex">/);
-      continue;
-    }
     assert.ok(description.length >= 50 && description.length <= 160, `${address}: ${description.length} characters`);
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${address}">`), address);
     assert.ok(!html.includes('noindex'), address);
@@ -46,17 +42,17 @@ test('every page has one heading, a title of its own, a description and its addr
 });
 
 test('every link inside the site lands on a page, a file or a heading that exists', () => {
-  const besides = ['/favicon.ico', '/sdwa5-logo.webp', '/site.css', '/katex/katex.min.css',
-    '/pagefind/pagefind-component-ui.css', '/pagefind/pagefind-component-ui.js',
-    '/sound-reinforcement/sdwa5-sound-reinforcement.pdf'];
+  const besides = ['/site.css', '/katex/katex.min.css', '/sound-reinforcement/sdwa5-sound-reinforcement.pdf'];
   const targets = new Map([...pages, ...searchable]);
   const files = new Set([...besides, ...copies.keys()]);
   const broken = [];
   for (const [address, html] of pages) {
     for (const [, target] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
-      const [page, anchor] = target.split('#');
-      if (/^(https?|mailto):/.test(target) || files.has(decodeURI(page))) continue;
-      const text = targets.get(page || address);
+      if (/^(https?|mailto):/.test(target)) continue;
+      const { pathname, hash } = new URL(target, origin + address);
+      const [page, anchor] = [pathname.replace('/docs/', '/'), hash.slice(1)];
+      if (files.has(decodeURI(page))) continue;
+      const text = targets.get(page);
       if (!text || (anchor && !text.includes(` id="${decodeURIComponent(anchor)}"`))) {
         broken.push(`${address}: ${target}`);
       }
@@ -73,10 +69,17 @@ test('the pages hold the formulas and diagrams of the single document', () => {
   assert.equal(diagrams.length, count(book, /<pre class="mermaid">/g));
 });
 
-test('the pages run no script but the search and load nothing from elsewhere', () => {
-  const scripts = all.match(/<script[^>]*>/gi);
-  assert.deepEqual(new Set(scripts), new Set(['<script src="/pagefind/pagefind-component-ui.js" type="module">']));
-  assert.equal(count(all, /<iframe| src="(?!\/)|<link rel="(stylesheet|icon)" href="(?!\/)/g), 0);
+test('the pages run no script and load nothing from elsewhere', () => {
+  assert.equal(count(all, /<script|<iframe| src="https?:|<link rel="stylesheet" href="https?:/gi), 0);
+});
+
+// The shop serves them below /docs/ and /de/docs/.
+test('links inside the site do not depend on where it is served', () => {
+  assert.equal(count(all, / (href|src)="\//g), 0);
+  assert.equal(relative('/', '/'), './');
+  assert.equal(relative('/', '/dsp/stack.html'), 'dsp/stack.html');
+  assert.equal(relative('/software/dsp-editor/', '/software/'), '../');
+  assert.equal(relative('/sound-reinforcement/07-sound-indoors.html', '/site.css'), '../site.css');
 });
 
 test('the sitemap names every page once and none that search engines may not list', () => {
@@ -84,7 +87,11 @@ test('the sitemap names every page once and none that search engines may not lis
   const expected = searchable.filter(([, html]) => !html.includes('content="noindex"')).map(([address]) => address);
   assert.deepEqual(listed.toSorted(), expected.toSorted());
   assert.ok(listed.includes('/') && listed.includes('/dsp/overview.html') && !listed.includes('/dsp/hall-rig.html'));
-  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+});
+
+test('every German sentence belongs to a page of the search', () => {
+  const addresses = new Set(searchable.map(([address]) => address));
+  for (const address of Object.keys(german)) assert.ok(addresses.has(address), address);
 });
 
 test('the index lists the texts that stay on GitHub', () => {
@@ -108,6 +115,7 @@ test('a link becomes a page, a copy next to the page or an address on GitHub', t
 
   assert.equal(follow('#here'), '#here');
   assert.equal(follow('https://example.org/a#b'), 'https://example.org/a#b');
+  assert.equal(follow(`${origin}/b/#there`), '/b/#there');
   assert.equal(follow('b.md#there'), '/b/#there');
   assert.equal(follow('own.png'), '/a/own.webp');
   assert.equal(follow('cut%20list.csv'), '/a/cut%20list.csv');
@@ -124,8 +132,8 @@ test('a link becomes a page, a copy next to the page or an address on GitHub', t
 
 test('the handbook leads to the pages of the sound system, not to their Markdown', () => {
   const chapter = name => pages.get(`/sound-reinforcement/${name}.html`);
-  assert.ok(chapter('01-signals-and-systems').includes('href="/dsp/routing.html"'));
-  assert.ok(chapter('16-measurement').includes('href="/dsp/measurements.html#c3-spl-offset"'));
+  assert.ok(chapter('01-signals-and-systems').includes('href="../dsp/routing.html"'));
+  assert.ok(chapter('16-measurement').includes('href="../dsp/measurements.html#c3-spl-offset"'));
 });
 
 test('a page shows what GitHub shows', t => {
@@ -143,7 +151,7 @@ test('a page shows what GitHub shows', t => {
 test('an address is served from the file a web server looks for', () => {
   assert.equal(outputPath('/'), 'index.html');
   assert.equal(outputPath('/software/'), 'software/index.html');
-  assert.equal(outputPath('/404.html'), '404.html');
+  assert.equal(outputPath('/dsp/wiring.html'), 'dsp/wiring.html');
 });
 
 test('the builders ask for a target, so no build lands in the repository by default', () => {

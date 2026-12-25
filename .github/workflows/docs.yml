@@ -2,7 +2,7 @@ name: Docs
 
 # This repository holds documentation and its CI tooling. The workflow checks
 # links, scans for secrets, tests verification before installing CI tools and
-# tests the generator of docs/acoustics.md and the builder of docs.sdwa5.org.
+# tests the generator of docs/acoustics.md and the builder of sdwa5.org/docs.
 on:
   push:
   workflow_dispatch:
@@ -81,7 +81,7 @@ jobs:
           ACOUSTICS_REQUIRE_GRAPHS: '1'
         run: python -B -m unittest discover -s scripts/acoustics/tests -v
 
-  # scripts/site/ makes docs.sdwa5.org and the handbook's PDF, which site.yml builds. Pages also come from the
+  # scripts/site/ makes sdwa5.org/docs and the handbook's PDF, which site.yml builds. Pages also come from the
   # sibling repositories, so the tests need them. They need no browser, so the runner's own Node is enough and no
   # further action is pinned. npm ci installs exactly the package-lock.json, whose integrity hashes play the part of
   # the hash-pinned requirements.txt above.

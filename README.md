@@ -9,9 +9,9 @@ itself contain a deployable application.
 
 ## Documentation
 
-[docs.sdwa5.org](https://docs.sdwa5.org/) shows what is written for everyone, with a search over all of it: the
-handbook on live sound, build plans, the sound system, the software manuals and the statutes. It is built from this
-repository and its siblings.
+[sdwa5.org/docs](https://sdwa5.org/docs/) shows what is written for everyone, as part of the association's website:
+the handbook on live sound, build plans, the sound system, the software manuals and the statutes. It is built from
+this repository and its siblings, and one search covers it and the rest of the website.
 
 Documentation is split by audience: [`docs/`](docs/) holds the org-level
 documentation (*what* services are used for and *why*), while
@@ -32,7 +32,7 @@ See [`docs/`](docs/) for:
 - [Sound reinforcement](docs/sound-reinforcement.md) — a handbook on live sound in twenty
   chapters, from the physics of sound to the design and tuning of a system, drafted chapter by chapter, with an
   appendix of units, abbreviations and symbols, also online at
-  [docs.sdwa5.org](https://docs.sdwa5.org/sound-reinforcement/)
+  [sdwa5.org/docs](https://sdwa5.org/docs/sound-reinforcement/)
 
 ## Sub-repositories
 
@@ -67,8 +67,9 @@ See [`docs/`](docs/) for:
   Curves use unrounded energy inputs; tests separately verify the tables' rounding and display limits.
   Direct labels merge identical curves, show pink noise averages and order endpoint ties by that average.
   Tests check the label order, fit and averages; the page's tables and source descriptions identify measurements and estimates.
-- **Docs site.** [`scripts/site/`](scripts/site/) builds [docs.sdwa5.org](https://docs.sdwa5.org/) and the PDF of
-  [Sound reinforcement](docs/sound-reinforcement.md). [`catalog.mjs`](scripts/site/catalog.mjs) names the text behind
+- **Docs site.** [`scripts/site/`](scripts/site/) builds [sdwa5.org/docs](https://sdwa5.org/docs/) and the PDF of
+  [Sound reinforcement](docs/sound-reinforcement.md). The pages have no header and no menu of their own, because the
+  shop puts its own around them. [`catalog.mjs`](scripts/site/catalog.mjs) names the text behind
   each page, its title and its description, so a new page is one entry there. The tests run without a browser and
   check that every page, formula and diagram is there and that every link inside the site leads to a page, a file or
   a heading. They also check that the handbook's appendix lists every abbreviation the chapters use and links each to
@@ -77,7 +78,7 @@ See [`docs/`](docs/) for:
 [`.github/workflows/site.yml`](.github/workflows/site.yml) runs when `docs/` or the renderer changes on `main`, and
 once a day for changes in the sibling repositories. `gh workflow run site.yml` starts it at once. It builds the web
 pages and the PDF and replaces the branch `web` with them, which the VPS serves at
-[docs.sdwa5.org](https://docs.sdwa5.org/) within five minutes ([docs site](sdwa5-vps/docs/docs-site.md)). A daily
+[sdwa5.org/docs](https://sdwa5.org/docs/) within five minutes ([docs site](sdwa5-vps/docs/docs-site.md)). A daily
 run that finds nothing new leaves the branch as it is.
 
 The CI installer regression tests and the link and secret checks run locally against the same configuration:
@@ -106,7 +107,8 @@ That comparison has been confirmed on Python 3.12 only, the version CI uses.
 
 The docs site is built locally with Node 22.12 or later and ImageMagick. The first command clones the siblings that
 are missing. `CHROME` names a Chromium binary, and without it `npx playwright-core install chromium` downloads one.
-A build fails when a diagram does not render or a link leads nowhere.
+A build fails when a diagram does not render, when a link leads nowhere and when sdwa5.org does not answer, because
+the search index also takes the public pages of the shop.
 
 ```sh
 bash .github/scripts/clone-siblings.sh
@@ -144,7 +146,3 @@ Two licences, because this repository is part tooling and part writing.
 
 Attribute as "Musikverein Schmeiß die Wand an 5 (SdWa5)" with a link to the repository. Share-alike applies to the prose, so a
 derivative of the documentation stays under the same licence. The code carries no such condition.
-
-The SdWa5 logo and icon in `scripts/site/` are the association's mark and are not licensed at all. The fonts DM Sans
-and Space Grotesk, which the build copies into the site together with their licence, are under the SIL Open Font
-License 1.1.

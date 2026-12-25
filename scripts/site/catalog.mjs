@@ -1,13 +1,13 @@
-// What docs.sdwa5.org holds and in which order: the index, its groups with their pages, and the repositories behind
+// What sdwa5.org/docs/ holds and in which order: the index, its groups with their pages, and the repositories behind
 // them. Data only, site.mjs builds the pages from it. A new page needs an entry here and nothing else.
 //
 // path         the address, which stays once search engines know it; a page below another has an address below it
 // file         the Markdown source, seen from the root of this repository, where clone-siblings.sh puts the siblings
-// name         what cards and menus show, and the heading of a page made from a README.md
+// name         what cards and lists show, and the heading of a page made from a README.md
 // title        what search engines and browser tabs show, followed by " – SdWa5"
 // description  what search engines and cards show, 50 to 160 characters
 
-export const origin = 'https://docs.sdwa5.org';
+export const origin = 'https://sdwa5.org/docs';
 
 export const home = {
   path: '/',
@@ -19,14 +19,26 @@ export const home = {
   picture: '/build-plans/flexy-folded-horn-hybrid/preview-closed.webp',
 };
 
-/** The menu at the top of every page. */
-export const menu = [
-  { name: 'Handbook', path: '/sound-reinforcement/' },
-  { name: 'Build plans', path: '/build-plans/' },
-  { name: 'Sound system', path: '/dsp/overview.html' },
-  { name: 'Software', path: '/software/' },
-  { name: 'Association', path: '/association/' },
-];
+/** What the German search knows of the main pages. The docs are English, and a visitor of sdwa5.org/de/ types German. */
+export const german = {
+  '/': 'Hier stehen Baupläne für Lautsprecher, ein Handbuch für Live-Sound und unsere Software. Alles ist gratis und '
+    + 'auf Englisch.',
+  '/sound-reinforcement/': 'Das Handbuch erklärt auf Englisch Live-Sound und Tontechnik, von Mikrofon und Mischpult '
+    + 'über Verstärker und Lautsprecher bis zu Strom, Messung und Einstellung.',
+  '/acoustics/': 'Die Tabellen zur Akustik zeigen, wie viel Schall Wände, Böden, Vorhänge und offene Fenster schlucken.',
+  '/build-plans/': 'Hier gibt es Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für Lautsprecher und Subwoofer '
+    + 'zum Selberbauen.',
+  '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
+  '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
+  '/dsp/event-runbook.html': 'Hier steht der Ablauf bei einem Event, vom Aufbau der Anlage bis zum Check.',
+  '/dsp/wiring.html': 'Hier steht die Verkabelung der Anlage, mit jedem Kabel vom Mischpult bis zu den Boxen.',
+  '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Filter, EQ und Limiter für jede '
+    + 'Lautsprechergruppe.',
+  '/dsp/measurements.html': 'Hier stehen die Messungen an Lautsprechern, Prozessor und Anlage.',
+  '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, dazu ein Werkzeug für bootfähige '
+    + 'USB-Sticks und Playlists.',
+  '/association/': 'Hier stehen die Statuten des Vereins und der Weg zur Mitgliedschaft.',
+};
 
 /**
  * The sections of the index. A group with a path is a page of its own too. `chapters` marks the handbook, whose
@@ -143,8 +155,8 @@ export const groups = [
     path: '/software/',
     name: 'Software',
     title: 'Free software for sound systems and associations',
-    description: 'An editor for the t.racks DSP 8x8, a service app for DJ gear and two Dolibarr modules, written or '
-      + 'extended by SdWa5 and free to use.',
+    description: 'An editor for the t.racks DSP 8x8, a service app for DJ gear, two Dolibarr modules and a tool for '
+      + 'bootable USB sticks and playlists, all free to use.',
     pages: [
       {
         path: '/software/dsp-editor/',
@@ -233,6 +245,20 @@ export const groups = [
         title: 'Dolibarr PmTools: REST and MCP tools for tickets',
         description: 'Dolibarr module with REST endpoints for ticket dictionaries and for closing, canceling and '
           + 'reopening tickets, and MCP tools for its ai module.',
+      },
+    ],
+    links: [
+      {
+        path: 'https://github.com/bestcodename/yt-dlp-wrapper',
+        name: 'USB stick and playlist tool',
+        description: 'Makes USB sticks bootable with Ventoy and Debian live, copies finished sticks and prepares '
+          + 'playlists for Rekordbox. On GitHub.',
+      },
+      {
+        path: 'https://github.com/bestcodename/agent-eta',
+        name: 'agent-eta',
+        description: 'Shows running Claude Code and Codex sessions on a Linux desktop, with state, remaining time '
+          + 'and usage. On GitHub.',
       },
     ],
   },
