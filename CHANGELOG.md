@@ -27,6 +27,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
   shop@sdwa5.org is only for the shop
 
+## [0.45.2] - 2026-12-25
+
+### Changed
+
+- `scripts/site/catalog.mjs`: the German search also finds the docs by "Doku", the build plans by "Bauanleitung", the
+  handbook by "Beschallung" and the settings by "Trennfrequenz"
+
 ## [0.45.1] - 2026-12-25
 
 ### Fixed
