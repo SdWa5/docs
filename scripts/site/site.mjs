@@ -1,10 +1,10 @@
-// Builds the pages of docs.sdwa5.org from catalog.mjs and the Markdown files it names: the handbook, the build plans,
-// the manuals, the index, the pages of the groups and the 404 page. Nothing is written here. build-site.mjs writes what
-// buildSite() returns, and the tests check it without a browser.
+// Builds the pages of sdwa5.org/docs/ from catalog.mjs and the Markdown files it names: the handbook, the build plans,
+// the manuals, the index and the pages of the groups. Nothing is written here. build-site.mjs writes what buildSite()
+// returns, and the tests check it without a browser.
 import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
-import { groups, home, leftOut, menu, origin, repositories } from './catalog.mjs';
+import { groups, home, leftOut, origin, repositories } from './catalog.mjs';
 import { renderFile, repoRoot, sourceFiles, textOf } from './render.mjs';
 
 const { escapeHtml } = new MarkdownIt().utils;
@@ -160,59 +160,56 @@ ${list([link(`https://github.com/SdWa5/${name}`, `Repository SdWa5/${name}`), ..
   }).join('\n');
 }
 
-/** Puts a page into what every page has around its text: head, menu, search and footer. */
-function layout(page, { side = '', main, notes }) {
-  const { path: address, title, site = 'SdWa5', description, lang, picture, listed = true } = page;
-  const english = lang ? ' lang="en"' : '';
+/** The way from the index to a page, over the pages whose address its own starts with. */
+function trail(address, names) {
+  const above = [...names].filter(([other]) => address !== other && address.startsWith(other))
+    .sort(([a], [b]) => a.length - b.length);
+  if (!above.length) return '';
+
+  return `<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore>${
+    above.map(([other, name]) => link(other, name)).join(' › ')}</nav>\n`;
+}
+
+/** Address of a page or file as seen from another page, which holds below /docs/ and /de/docs/ alike. */
+export function relative(from, to) {
+  const way = path.posix.relative(path.posix.dirname(`${from}index`), to);
+  return (way || '.') + (to.endsWith('/') ? '/' : '');
+}
+
+/**
+ * Puts a text into a page of its own. The shop shows the body of that page in its frame (DocsController in SdWa5/vps),
+ * so there is no menu here. Visitors get the page itself only while the shop is down.
+ */
+function layout(page, { side = '', main, notes, names }) {
+  const { path: address, title, site = 'SdWa5', description, lang = 'en', picture, listed = true } = page;
   const url = origin + address;
   const head = [
     `<title>${title} – ${site}</title>`,
     `<meta name="description" content="${description}">`,
     listed ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">',
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="SdWa5 docs">',
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${url}">`,
     picture && `<meta property="og:image" content="${origin}${picture}">`,
-    '<link rel="icon" href="/favicon.ico">',
     main.includes('class="katex"') && '<link rel="stylesheet" href="/katex/katex.min.css">',
-    '<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">',
     '<link rel="stylesheet" href="/site.css">',
-    '<script src="/pagefind/pagefind-component-ui.js" type="module"></script>',
   ].filter(Boolean);
-  const entries = menu.map(entry =>
-    link(entry.path, entry.name, address.startsWith(entry.path) ? ' aria-current="true"' : ''));
 
   return `<!doctype html>
-<html lang="${lang ?? 'en'}" data-pf-theme="dark">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
 ${head.join('\n')}
 </head>
-<body>
-<header${english} data-pagefind-ignore>
-<a class="skip" href="#main">Skip to the text</a>
-<a class="logo" href="/"><img src="/sdwa5-logo.webp" alt="SdWa5 docs" width="107" height="44"></a>
-<nav aria-label="Main menu">
-${entries.join('\n')}
-</nav>
-<pagefind-modal-trigger placeholder="Search"></pagefind-modal-trigger>
-<a href="https://sdwa5.org/">sdwa5.org</a>
-</header>
-${side}<main id="main"${side ? '' : ' class="wide"'}>
-${main}</main>
-<footer${english} data-pagefind-ignore>
-<p>${notes.join(' · ')}</p>
-<p><a href="https://sdwa5.org/">sdwa5.org</a> · <a href="https://sdwa5.org/Impressum/">Impressum</a> ·
-<a href="https://sdwa5.org/Datenschutz/">Datenschutz</a> · <a href="https://github.com/SdWa5">GitHub</a></p>
-</footer>
-<pagefind-modal></pagefind-modal>
+<body class="sdwa5-docs" lang="${lang}">
+${side}<div class="text${side ? '' : ' wide'}">
+${trail(address, names)}${main}<p class="notes" lang="en" data-pagefind-ignore>${notes.join(' · ')}</p>
+</div>
 </body>
 </html>
-`;
+`.replace(/(href|src)="(\/[^"#]*)/g, (_, attribute, target) => `${attribute}="${relative(address, target)}`);
 }
 
 /**
@@ -229,6 +226,7 @@ export function linkResolver({ repo, addressOf, copies }) {
   };
 
   return (page, href, token) => {
+    if (href.startsWith(`${origin}/`)) return href.slice(origin.length);
     if (/^([a-z][a-z\d+.-]*:|#)/i.test(href)) return href;
     const [relative, hash = ''] = href.split(/(?=#)/);
     const file = path.resolve(path.dirname(page.file), decodeURIComponent(relative));
@@ -255,6 +253,8 @@ export function buildSite({ repo = repoRoot, diagram }) {
   const pageOf = new Map(sources.map(page => [page.file, page.path]));
   const pages = new Map();
   const copies = new Map();
+  const names = new Map([[home.path, 'Docs'], ...[...groups.filter(group => group.path).map(entryOf), ...sources]
+    .map(page => [page.path, page.name])]);
 
   /** The page a file is shown on, if it is. A text of SdWa5/dsp may be the source of a page of the same name there. */
   const addressOf = file => pageOf.get(file) ?? (path.dirname(file) === path.join(repo, rigSource)
@@ -278,6 +278,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
     pages.set(page.path, layout(page, {
       side: sideMenu(page),
       main: page.body + pager(page),
+      names,
       notes: [
         link(github(repo, page.file), 'Source on GitHub'),
         link(`https://github.com/SdWa5/${repository.name}/blob/main/${repository.licenceFile}`,
@@ -302,6 +303,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
         main: `<h1>${name}</h1>\n<p class="lead">${description}</p>\n`
           + cards(entries.map(page => ({ ...page, below: page.file ? below(page) : [] })), 'h2'),
         notes,
+        names,
       }));
     }
     return `<section>
@@ -315,7 +317,7 @@ ${cards(entries, 'h3')}${others.length
   pages.set(home.path, layout(entryOf(home), {
     main: `<h1>${name}</h1>
 <p class="lead">${lead}</p>
-<pagefind-modal-trigger placeholder="Search all docs"></pagefind-modal-trigger>
+<pagefind-modal-trigger></pagefind-modal-trigger>
 ${sections.join('')}<section>
 <h2>More on GitHub</h2>
 <p>How our servers, tools and models work inside stays in the repositories.</p>
@@ -323,26 +325,16 @@ ${moreOnGitHub(repo, addressOf)}
 </section>
 `,
     notes,
+    names,
   }));
 
   const addresses = [...pages.keys(), ...[...rig.values()].filter(page => page.listed).map(page => page.path)];
   const searchable = [...pages, ...[...rig.values()].map(page => [page.path, page.html])];
 
-  pages.set('/404.html', layout({
-    path: '/404.html', title: 'Page not found', description: 'There is no page at this address.', listed: false,
-  }, {
-    main: `<h1>Page not found</h1>
-<p class="lead">There is no page at this address. The <a href="/">index</a> lists all of them.</p>
-<pagefind-modal-trigger placeholder="Search all docs"></pagefind-modal-trigger>
-`,
-    notes,
-  }));
-
   return {
     pages,
     copies,
     searchable,
-    robots: `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
     sitemap: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${addresses.map(address => `<url><loc>${origin}${address}</loc></url>`).join('\n')}

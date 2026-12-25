@@ -1,6 +1,6 @@
 // Renders Markdown files into HTML, and the whole sound reinforcement handbook (index plus every chapter) into one
 // self-contained document, which build.mjs prints to PDF. site.mjs turns single files into the pages of
-// docs.sdwa5.org. The tests check both without a browser.
+// sdwa5.org/docs. The tests check both without a browser.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -130,7 +130,7 @@ a{color:#0645ad;text-decoration:none}
 .katex-display{margin:6pt 0}
 .built{font:8pt "DejaVu Sans",sans-serif;color:#666}
 </style></head><body>
-<p class="built">Built ${built} from github.com/SdWa5/docs. The current version is at docs.sdwa5.org/sound-reinforcement.</p>
+<p class="built">Built ${built} from github.com/SdWa5/docs. The current version is at sdwa5.org/docs/sound-reinforcement.</p>
 ${body}
 <script src="${mermaid}"></script>
 <script>mermaid.initialize({startOnLoad:false,theme:'neutral',flowchart:{htmlLabels:false}});

@@ -83,8 +83,8 @@ Technical/ops detail: [`sdwa5-vps/docs/jami.md`](../sdwa5-vps/docs/jami.md)
 
 ## Docs site
 
-What the association writes down for everyone, with one search over all of it, live since 2026-12-23. Instance:
-https://docs.sdwa5.org
+What the association writes down for everyone, shown as part of the website, with one search over both. Instance:
+https://sdwa5.org/docs/
 
 | Part | Shows | Written in |
 |---|---|---|

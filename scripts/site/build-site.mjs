@@ -1,15 +1,18 @@
-// Writes docs.sdwa5.org into a folder: every page, the pictures and downloads they need, and the search index.
+// Writes sdwa5.org/docs/ into a folder: every page, the pictures and downloads they need, and the search index, which
+// also covers the pages in the sitemaps of the shop.
 //
 // Usage: node build-site.mjs OUT
 // The sibling repositories have to be cloned (.github/scripts/clone-siblings.sh). Chromium draws the Mermaid diagrams
 // here, so the pages hold finished SVGs. CHROME names the browser binary as in build.mjs. ImageMagick's `convert` makes
-// the pictures small. A diagram that does not render ends the run. The pages of SdWa5/dsp below /dsp/ are in the search
-// index but not in OUT, because the server takes them from their own repository.
+// the pictures small. A diagram that does not render and a page of the shop that does not answer end the run. The pages
+// of SdWa5/dsp below /dsp/ are in the search index but not in OUT, because the server takes them from their repository.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import * as pagefind from 'pagefind';
 import { chromium } from 'playwright-core';
+import { german, origin } from './catalog.mjs';
 import { here } from './render.mjs';
 import { buildSite, outputPath } from './site.mjs';
 
@@ -51,7 +54,6 @@ function target(name) {
 const drawn = svgs.values();
 const site = buildSite({ diagram: () => `<figure class="diagram">${drawn.next().value}</figure>\n` });
 site.pages.forEach((html, address) => fs.writeFileSync(target(outputPath(address)), html));
-fs.writeFileSync(target('robots.txt'), site.robots);
 fs.writeFileSync(target('sitemap.xml'), site.sitemap);
 site.copies.forEach((source, address) => {
   if (address.endsWith('.webp')) {
@@ -62,24 +64,63 @@ site.copies.forEach((source, address) => {
 });
 
 const packages = path.join(here, 'node_modules');
-for (const file of ['site.css', 'sdwa5-logo.webp', 'favicon.ico']) fs.copyFileSync(path.join(here, file), target(file));
+fs.copyFileSync(path.join(here, 'site.css'), target('site.css'));
 fs.copyFileSync(path.join(packages, 'katex/dist/katex.min.css'), target('katex/katex.min.css'));
 fs.cpSync(path.join(packages, 'katex/dist/fonts'), path.join(out, 'katex/fonts'), { recursive: true });
-for (const font of ['dm-sans', 'space-grotesk']) {
-  const source = path.join(packages, '@fontsource-variable', font);
-  fs.copyFileSync(path.join(source, `files/${font}-latin-wght-normal.woff2`), target(`fonts/${font}.woff2`));
-  fs.copyFileSync(path.join(source, 'LICENSE'), target(`fonts/${font}-LICENSE.txt`));
+
+/** The text at an address of the shop. Any answer but a good one ends the build. */
+async function read(address) {
+  const answer = await fetch(address);
+  if (!answer.ok) throw new Error(`${address} answers ${answer.status}`);
+  const body = Buffer.from(await answer.arrayBuffer());
+  return (address.endsWith('.gz') ? gunzipSync(body) : body).toString();
 }
 
-// One language for all, so the German statutes are found from the English pages too.
-const { index } = await pagefind.createIndex({ forceLanguage: 'en', excludeSelectors: ['nav.tabs', '.katex'] });
-for (const [url, content] of site.searchable) {
+const locations = async address => [...(await read(address)).matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map(([, location]) => location.replaceAll('&amp;', '&'));
+
+// One search over everything. A visitor finds the pages in the language of the page they are on, and the docs, which
+// are written once, from both.
+const { index } = await pagefind.createIndex({
+  excludeSelectors: ['nav', 'form', 'button', 'select', '.katex', '.modal', '.nav-tabs', '.btn-detail',
+    '.cms-element-sidebar-filter', '.product-price-info', '.product-detail-buy', '.product-detail-review',
+    '.cms-element-image-gallery'],
+});
+
+/** Title and description count as text, because they name a page in the words of a visitor. */
+async function add(url, language, html, description = html.match(/<meta name="description"\s+content="([^"]*)"/)?.[1]) {
+  const [, title] = html.match(/<title[^>]*>(.*?)<\/title>/s);
+  const content = html
+    .replace(/<html[^>]*>/, `<html lang="${language}">`)
+    .replace(/<body[^>]*>/, body => `${body}<p data-pagefind-weight="10">${title}. ${description ?? ''}</p>`);
   const { errors } = await index.addHTMLFile({ url, content });
   if (errors.length) throw new Error(`${url}: ${errors.join(', ')}`);
+}
+
+const { origin: shop, pathname: base } = new URL(origin);
+for (const [address, html] of site.searchable) {
+  await add(base + address, 'en', html);
+  await add(`/de${base}${address}`, 'de', html, german[address]);
+}
+
+const shopPages = [];
+for (const [language, start] of [['en', ''], ['de', '/de']]) {
+  for (const sitemap of await locations(`${shop}${start}/sitemap.xml`)) {
+    for (const address of await locations(sitemap)) {
+      const html = await read(address);
+      const [head] = html.match(/<head>.*?<\/head>/s);
+      const [main] = html.match(/<main\b.*<\/main>/s);
+      // A sitemap is up to a day old, so the page itself says which address it has now.
+      const [, current] = head.match(/<link rel="canonical" href="([^"]+)"/);
+      await add(new URL(current).pathname, language, `<html>${head}<body>${main}</body></html>`);
+      shopPages.push(address);
+    }
+  }
 }
 await index.writeFiles({ outputPath: path.join(out, 'pagefind') });
 await pagefind.close();
 
 console.log(JSON.stringify({
-  pages: site.pages.size, diagrams: svgs.length, copies: site.copies.size, searchable: site.searchable.length, out,
+  pages: site.pages.size, diagrams: svgs.length, copies: site.copies.size, searchable: site.searchable.length,
+  shopPages: shopPages.length, out,
 }));

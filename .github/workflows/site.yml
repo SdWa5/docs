@@ -1,6 +1,6 @@
 name: Site
 
-# Builds https://docs.sdwa5.org with the handbook's PDF and puts it on the branch `web`, which the VPS pulls every five
+# Builds https://sdwa5.org/docs/ with the handbook's PDF and puts it on the branch `web`, which the VPS pulls every five
 # minutes. Pages also come from the sibling repositories. A push there starts nothing here, so the daily run brings
 # their changes, and "Run workflow" brings them at once. GitHub starts scheduled runs up to some hours late.
 on:
@@ -81,6 +81,8 @@ jobs:
           GIT_DIR: ${{ runner.temp }}/site.git
           GIT_WORK_TREE: ${{ github.workspace }}/site
         run: |
+          # The pages of SdWa5/dsp come from their own checkout beside this one. An artifact would lose the link.
+          ln -s ../../dsp/docs site/public/dsp
           git init --quiet --initial-branch=web
           git add --all
           git -c user.name='github-actions[bot]' \
