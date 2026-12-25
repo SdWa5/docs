@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: item 17 lists the owner's wishes for the docs site and its build plan pages
 - `TODO.md`: item 17.7 asks for darker grounds and brighter lines in the dark theme
 - `TODO.md`: item 11 asks for questions per chapter and an ear training
+- `TODO.md`: item 17.3 notes that the plots on the speaker pages were requested again
 
 ### Changed
 
