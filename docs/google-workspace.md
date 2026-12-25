@@ -19,6 +19,7 @@ User management via the standard admin console (https://admin.google.com).
 | Stefan Ripper   | `ripper@sdwa5.org` | Super Admin |
 | board member    | `sepp@sdwa5.org`   |                                                              |
 | board member    | (second mailbox)   | Local-part withheld, see below                               |
+| fourth user     | (third mailbox)    | Local-part withheld                                          |
 
 **Which mailbox carries which service credential is not written down here**, decided 2026-09-15. This
 row used to say in one sentence that one account holds the Shopware SMTP App Password, is the Caddy
@@ -37,7 +38,7 @@ pairing a mailbox with "Obmann-Stv." was what made the table identifying in the 
 
 ## Groups
 
-One group **Allgemein** — `mail@sdwa5.org`, 3 members (all users), access type
+One group **Allgemein** — `mail@sdwa5.org`, 4 members (all users), access type
 custom. Also the PayPal account address (see
 [organization.md](organization.md#bank--payments)).
 
