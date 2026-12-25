@@ -110,3 +110,16 @@ Items marked `(internal)` are tracked outside this repository.
 14. (internal)
 15. (internal)
 16. Put the PDFs that [docs/merch.md](docs/merch.md) names next to it, so they can be downloaded (proposal)
+17. Docs site on sdwa5.org, requested by the owner on 2026-12-25. The layout comes from [scripts/site/](scripts/site/),
+    the text of the build plan pages from `published/` and `standalone/` in sdwa5-3d
+    1. Show the cut plans more prominently on the build plan pages. The Flexy's stand in its list of files today
+    2. Name the sources of every build plan on its page as credits that stand out, with links. The Flexy's page links
+       MrFlexySMP's video under "Licence" at its end today
+    3. Show the plots on the speaker pages: the single cabinet, the other measurements and the filter settings. The
+       pages only link the measurements today, and the numbers come from sdwa5-dsp
+    4. Let the backgrounds of the speaker pictures and the graphs follow dark and light mode, first those of the THA
+       Fighter horn and the Community RS660, whose pictures have a white ground (TOOL-28 in the
+       [TODO of sdwa5-3d](https://github.com/SdWa5/3d/blob/main/TODO.md))
+    5. Show every section of the docs index in the menu. Some are missing there
+    6. Close the gap between "Our sound system" and the rest of the docs, and put the section earlier on the index.
+       Its pages come from sdwa5-dsp with their own tabs and styles
