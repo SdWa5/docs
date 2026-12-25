@@ -116,7 +116,8 @@ Items marked `(internal)` are tracked outside this repository.
     2. Name the sources of every build plan on its page as credits that stand out, with links. The Flexy's page links
        MrFlexySMP's video under "Licence" at its end today
     3. Show the plots on the speaker pages: the single cabinet, the other measurements and the filter settings. The
-       pages only link the measurements today, and the numbers come from sdwa5-dsp
+       pages only link the measurements today, and the numbers come from sdwa5-dsp. Requested again on
+       2026-12-26
     4. Let the backgrounds of the speaker pictures and the graphs follow dark and light mode, first those of the THA
        Fighter horn and the Community RS660, whose pictures have a white ground (TOOL-28 in the
        [TODO of sdwa5-3d](https://github.com/SdWa5/3d/blob/main/TODO.md))
