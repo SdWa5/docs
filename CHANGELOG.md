@@ -27,6 +27,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
   shop@sdwa5.org is only for the shop
 
+## [0.45.1] - 2026-12-25
+
+### Fixed
+
+- `scripts/site/catalog.mjs`: a search for "2x12" finds the self-built top, whose title had the multiplication sign
+
 ## [0.45.0] - 2026-12-25
 
 ### Added

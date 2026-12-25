@@ -4,7 +4,7 @@
 // path         the address, which stays once search engines know it; a page below another has an address below it
 // file         the Markdown source, seen from the root of this repository, where clone-siblings.sh puts the siblings
 // name         what cards and lists show, and the heading of a page made from a README.md
-// title        what search engines and browser tabs show, followed by " – SdWa5"
+// title        what search engines and browser tabs show, followed by " – SdWa5", with sizes as people type them: 2x12
 // description  what search engines and cards show, 50 to 160 characters
 
 export const origin = 'https://sdwa5.org/docs';
@@ -102,7 +102,7 @@ export const groups = [
         path: '/build-plans/self-built-top-2x12/',
         file: 'sdwa5-3d/published/self-built-top-2x12/README.md',
         name: 'SdWa5 2×12″ top',
-        title: 'SdWa5 2×12 inch three-way horn top: 3D model',
+        title: 'SdWa5 2x12 inch three-way horn top: 3D model',
         description: '3D model, drivers and passive crossover design of the three-way horn top that SdWa5 built itself, '
           + 'with two 12 inch woofers and 3D-printed HF horns.',
       },
