@@ -53,6 +53,9 @@ purpose ends (§ 41 Abs. 2). The wording follows the sample statutes of the Fina
 - **Art and culture come before mere entertainment** (Rz 63), and social gatherings are harmless only as a
   wholly subordinate matter (Rz 55).
 - **A change to such a clause is reported** to the Finanzamt within one month (§ 41 Abs. 3 BAO).
+- **§ 15 pays members nothing back.** A clause could give them up to the value of what they contributed (§ 30
+  Abs. 2 VerG), but for deductible donations the remaining assets have to stay with the purposes (Rz 109a). Lent
+  equipment stays with its owner either way, and an outlay for the Verein is a debt, which Abs. 3 settles first.
 
 ## Basis for § 6 Abs. 7 to 9
 
@@ -191,7 +194,7 @@ item 6.
 
    f) Einrichtung einer Website und sonstiger elektronischer Medien
 
-   g) Erfahrungsaustausch der Mitglieder, Versammlungen, Vorträge und Workshops
+   g) Erfahrungsaustausch unter Mitgliedern und mit Interessierten, Versammlungen, Vorträge und Workshops
 
    h) gesellige Zusammenkünfte von völlig untergeordneter Bedeutung
 
@@ -201,7 +204,7 @@ item 6.
 
    a) Beitrittsgebühren und Mitgliedsbeiträge
 
-   b) Erträge aus Veranstaltungen, auch aus Eintritt und Bewirtung
+   b) Erträge aus Veranstaltungen und Workshops, auch aus Eintritt, Teilnahmebeiträgen und Bewirtung
 
    c) Spenden, Sammlungen, Schenkungen, Vermächtnisse und sonstige Erträge und Zuwendungen
 
