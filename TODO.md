@@ -123,3 +123,9 @@ Items marked `(internal)` are tracked outside this repository.
     5. Show every section of the docs index in the menu. Some are missing there
     6. Close the gap between "Our sound system" and the rest of the docs, and put the section earlier on the index.
        Its pages come from sdwa5-dsp with their own tabs and styles
+    7. Make the dark theme darker with brighter lines, as the browser extension Dark Reader shows it on top of our
+       own dark theme. Calculated with the rules of Dark Reader 4.9.138 in its default settings, the page goes from
+       `#0a0a0f` to `#08080c`, cards and side menu from `#12121b` to `#0e0e16`, and lines from `#252532` to `#7e7567`,
+       so a line stands out from the page at 4.4:1 instead of 1.3:1. Inline code needs a ground of its own, because it
+       uses the colour of the lines today. `scripts/site/site.css` takes these colours from the shop's theme, so decide
+       whether the shop gets them as well
