@@ -21,19 +21,19 @@ export const home = {
 
 /** What the German search knows of the main pages. The docs are English, and a visitor of sdwa5.org/de/ types German. */
 export const german = {
-  '/': 'Hier stehen Baupläne für Lautsprecher, ein Handbuch für Live-Sound und unsere Software. Alles ist gratis und '
-    + 'auf Englisch.',
-  '/sound-reinforcement/': 'Das Handbuch erklärt auf Englisch Live-Sound und Tontechnik, von Mikrofon und Mischpult '
-    + 'über Verstärker und Lautsprecher bis zu Strom, Messung und Einstellung.',
+  '/': 'Hier steht unsere Doku mit Bauplänen für Lautsprecher, einem Handbuch für Live-Sound und unserer Software. '
+    + 'Alles ist gratis und auf Englisch.',
+  '/sound-reinforcement/': 'Das Handbuch erklärt auf Englisch Live-Sound, Beschallung und Tontechnik, von Mikrofon und '
+    + 'Mischpult über Verstärker und Lautsprecher bis zu Strom, Messung und Einstellung.',
   '/acoustics/': 'Die Tabellen zur Akustik zeigen, wie viel Schall Wände, Böden, Vorhänge und offene Fenster schlucken.',
-  '/build-plans/': 'Hier gibt es Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für Lautsprecher und Subwoofer '
-    + 'zum Selberbauen.',
+  '/build-plans/': 'Wer eine Bauanleitung sucht, findet hier Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für '
+    + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
   '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
   '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
   '/dsp/event-runbook.html': 'Hier steht der Ablauf bei einem Event, vom Aufbau der Anlage bis zum Check.',
   '/dsp/wiring.html': 'Hier steht die Verkabelung der Anlage, mit jedem Kabel vom Mischpult bis zu den Boxen.',
-  '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Filter, EQ und Limiter für jede '
-    + 'Lautsprechergruppe.',
+  '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Trennfrequenz, Filter, EQ und Limiter '
+    + 'für jede Lautsprechergruppe.',
   '/dsp/measurements.html': 'Hier stehen die Messungen an Lautsprechern, Prozessor und Anlage.',
   '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, dazu ein Werkzeug für bootfähige '
     + 'USB-Sticks und Playlists.',
