@@ -32,7 +32,9 @@ test('every page has one heading, a title of its own, a description and its addr
   const titles = new Set();
   for (const [address, html] of pages) {
     const description = html.match(/<meta name="description" content="([^"]*)">/)[1].replace(/&#?\w+;/g, '-');
-    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+    const [, title] = html.match(/<title>(.*?)<\/title>/);
+    titles.add(title);
+    assert.ok(!title.includes('×'), `${address}: nobody types the sign of "${title}" into a search`);
     assert.equal(count(html, /<h1/g), 1, address);
     assert.ok(description.length >= 50 && description.length <= 160, `${address}: ${description.length} characters`);
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${address}">`), address);
