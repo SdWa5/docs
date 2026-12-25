@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Statuten, draft amendment](docs/statuten-entwurf.md): § 2 names the purpose apart from the means, § 3
   lists all activities and sources of money, and § 15 Abs. 3 fixes the use of the assets, as §§ 40 and 41 BAO
   ask for
+- [Statuten, draft amendment](docs/statuten-entwurf.md): § 3 also names the exchange with interested people and the
+  income from workshops, and the basis says why § 15 pays members nothing back
 - `TODO.md`: item 6 reports the changed clauses to the Finanzamt
 - `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
   shop@sdwa5.org is only for the shop
