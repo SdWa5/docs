@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- TODO: links from the speakers' pages to the list of what SdWa5 has
+
+### Removed
+
+- TODO: the docs on the homepage of sdwa5.org, where they are the first tile now
+
 ## [0.49.0] - 2026-12-26
 
 ### Added
