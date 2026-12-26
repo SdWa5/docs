@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/services.md`: info@sdwa5.org is the contact mail of the Facebook, Instagram and YouTube profiles
+
 ## [0.46.0] - 2026-12-26
 
 ### Added
