@@ -97,6 +97,9 @@
     }
 
     th { color: var(--mute); }
+
+    /* Without a header, the first column names the rows. */
+    table:not(:has(th:not(:empty))) td:first-child { color: var(--mute); white-space: nowrap; }
     code { padding: .1em .3em; border-radius: 2px; background: var(--fill); font-size: .9em; }
     pre { padding: 1rem; border: 1px solid var(--line); background: var(--surface); }
     hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
@@ -177,9 +180,11 @@
     img.dark-only { display: var(--dark-only); }
     img.light-only { display: var(--light-only); }
 
+    /* Two of them in one paragraph stand side by side where there is room. */
     img.graph {
-        display: block;
+        display: inline-block;
         max-width: min(100%, 36rem);
+        vertical-align: top;
         filter: var(--graph-filter);
         mix-blend-mode: var(--graph-blend);
     }
