@@ -128,6 +128,6 @@ Items marked `(internal)` are tracked outside this repository.
        [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
     7. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
        (2026-12-26, SPEC-19 in the TODO of sdwa5-3d)
-    8. Feature the docs as the first or one of the first items on the homepage of [sdwa5.org](https://sdwa5.org/), in
-       both languages (2026-12-26). The tile "Docs & Build Plans" is the last of six today. Its text is in
-       `tools/shopware/sync/docs-and-search.json` of sdwa5-vps
+    8. (proposal) Link every speaker's page to the [list of what SdWa5 has](https://sdwa5.org/Hardware/), which names
+       the drivers, the power and the number of cabinets. No speaker's page names the drivers, and none has that link
+       (2026-12-26)
