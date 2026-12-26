@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-print speaker cabinets as scale models – SdWa5</title>
+<meta name="description" content="How the 3D model of a speaker cabinet becomes a printable STL at any scale, with the published Flexy folded horn as example.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/scale-models/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D-print speaker cabinets as scale models">
+<meta property="og:description" content="How the 3D model of a speaker cabinet becomes a printable STL at any scale, with the published Flexy folded horn as example.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/scale-models/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../measuring/">Measuring a cabinet</a></li>
+<li><a href="./" aria-current="page">Scale models</a>
+<ul>
+<li><a href="#pick-a-scale">Pick a scale</a></li>
+<li><a href="#try-a-published-model">Try a published model</a></li>
+<li><a href="#build-from-a-spec">Build from a spec</a></li>
+<li><a href="#what-to-check">What to check</a></li>
+<li><a href="#regression-checks">Regression checks</a></li>
+</ul>
+</li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="scale-models">Scale models</h1>
+<p>The <a href="https://github.com/SdWa5/3d/blob/main/blender/export_print.py">exporter</a> reads one speaker GLB and writes a binary STL under
+<code>build/print/</code>. The GLB carries the actual fittings and bevels. The script keeps the equipment library
+at full size. It scales the export from metres to millimetres by <code>1000 / N</code> for <code>1:N</code> and puts the lowest
+point on the bed, with the speaker upright and its front facing −Y. Open the STL in millimetres at 100%.</p>
+<h2 id="pick-a-scale">Pick a scale</h2>
+<p><code>--scale</code> takes any <code>1:N</code>, so a model can join the figures, cars or stage set it stands beside. 1:12 is a good
+start. It is the standard dollhouse scale, our own miniatures use it, and an 18 mm panel is still 1.5 mm thick.</p>
+<table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Common for</th>
+<th>Flexy</th>
+<th>2×12″ top</th>
+<th>18 mm panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:6</td>
+<td>12-inch figures, fashion dolls</td>
+<td>127.2</td>
+<td>160.0</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>1:10</td>
+<td>RC cars, 7-inch action figures</td>
+<td>76.3</td>
+<td>96.0</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>1:12</td>
+<td>Dollhouses, 6-inch action figures</td>
+<td>63.6</td>
+<td>80.0</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>1:18</td>
+<td>Large die-cast cars, 3¾-inch action figures</td>
+<td>42.4</td>
+<td>53.3</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>1:24</td>
+<td>Car kits, half-scale dollhouses, Playmobil</td>
+<td>31.8</td>
+<td>40.0</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>1:25</td>
+<td>Theatre set models</td>
+<td>30.5</td>
+<td>38.4</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>1:32</td>
+<td>Slot cars, toy soldiers, gauge 1 railways</td>
+<td>23.8</td>
+<td>30.0</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>1:35</td>
+<td>Military kits</td>
+<td>21.8</td>
+<td>27.4</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>1:43</td>
+<td>Die-cast cars</td>
+<td>17.7</td>
+<td>22.3</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>1:48</td>
+<td>Lego figures, US O gauge railways</td>
+<td>15.9</td>
+<td>20.0</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>1:50</td>
+<td>Die-cast trucks, architectural models</td>
+<td>15.3</td>
+<td>19.2</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>1:64</td>
+<td>Small die-cast cars, S gauge railways</td>
+<td>11.9</td>
+<td>15.0</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>1:87</td>
+<td>H0 railways</td>
+<td>8.8</td>
+<td>11.0</td>
+<td>0.21</td>
+</tr>
+</tbody>
+</table>
+<p>The columns give the height of the two cabinets and the thickness of a panel in millimetres. A 0.4 mm nozzle prints
+lines 0.45 mm wide and <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135">no thinner wall</a>,
+so from 1:43 on a panel needs a finer nozzle or a resin printer. For a figure of unknown scale, divide 1800 mm by its
+height. One of 150 mm is 1:12.</p>
+<p>The uses come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_scale_model_sizes">list of scale model sizes</a>.
+Gauge 1, S and H0 are also fixed in <a href="https://www.morop.org/images/NEM_register/NEM_E/nem010_en_2011.pdf">NEM 010</a>,
+the European norm for model railways.</p>
+<h2 id="try-a-published-model">Try a published model</h2>
+<p>From the repository root, with Blender on the path, run</p>
+<pre><code class="language-sh">blender --background --factory-startup --python-exit-code 1 --python blender/export_print.py -- \
+  --id flexy-folded-horn-hybrid --scale 1:10 --published
+</code></pre>
+<p>This writes <code>build/print/flexy-folded-horn-hybrid-1to10.stl</code>. The
+<a href="../flexy-folded-horn-hybrid/">published Flexy</a> measures 58.8 × 76.3 × 109.2 mm
+(width × height × depth) at 1:10. Its CAD is 3 mm narrower than the plan at full size and its castors
+extend behind the box. Scaling the nominal 591 × 763 × 964 mm cabinet would miss both details.</p>
+<h2 id="build-from-a-spec">Build from a spec</h2>
+<p>For the Tecnare, build the speaker and then export a one-piece version for the slicer.</p>
+<pre><code class="language-sh">ddev exec bin/console models:build --id=tecnare-m2122 -f
+ddev exec blender --background --factory-startup --python-exit-code 1 --python blender/export_print.py -- \
+  --id tecnare-m2122 --scale 1:12 --solid
+</code></pre>
+<p>The result is <code>build/print/tecnare-m2122-1to12-solid.stl</code>. The 960 mm cabinet stands 80 mm high at
+1:12 and 96 mm at 1:10. Omit <code>--solid</code> for the direct geometry. Use <code>--published</code> only for a model in
+the <a href="https://github.com/SdWa5/3d/blob/main/published/README.md">published collection</a>. Otherwise rebuild after any spec, mesh or builder change.
+Use <code>--python-exit-code 1</code> so an exception fails the command. A failed export leaves any previous STL in place.</p>
+<p>For <code>--id skram</code>, first supply <a href="https://github.com/SdWa5/3d/blob/main/meshes/README.md">the local CAD</a>. A preview can fall back to a plain
+block. The exporter refuses that build. The <a href="https://github.com/SdWa5/3d/blob/main/docs/sources.md#skram-cabinet-and-rails">rails</a> add 1 mm to
+both width and height at 1:10 compared with the miniatures made without them. Keep third-party meshes
+and exports local. The publication and sales questions in <a href="https://github.com/SdWa5/3d/blob/main/TODO.md">SPEC-19</a> are still open.</p>
+<h2 id="what-to-check">What to check</h2>
+<ol>
+<li><strong>Direct STL.</strong> This preserves the drawing, including thin surfaces such as the Tecnare cones.
+The exporter reads back the STL, checks the bed and each extent to 0.001 mm and reports how many
+edges have other than two incident triangles. A warning means the drawing needs work before printing.</li>
+<li><strong>Solid STL.</strong> The optional pass gives open accessories a 1.2 mm wall that stays inside the model's own box,
+joins the parts, reconstructs the surface on a voxel grid and reduces the triangle count to about a tenth.
+The voxel size is 0.2 mm or the longest extent divided by 512, whichever is larger. This rounds edges and
+can close small gaps. The pass drops loose specks of less than eight voxels. It rejects larger disconnected
+shells, non-manifold vertices, non-positive volume, a size change over two voxels or a failed STL edge check.</li>
+<li><strong>Slicer and test print.</strong> Inspect the horn mouths, braces, wheels, wall thickness and support access.
+Check for lost details and intersections. Print a sample before quoting a series. A one-piece shell
+does not preserve the clearances of a separate snap-in front or the hollowing of a material-saving print.</li>
+</ol>
+<p>For comparison, the two-part 1:10 Tecnare prototype uses four 2.4 mm pins in 2.7 mm sockets. This gives
+0.15 mm clearance per face. Scaling that joint directly to 1:12 would leave 0.125 mm. Keep the fit as
+a separate design parameter and test it on the target printer.</p>
+<h2 id="regression-checks">Regression checks</h2>
+<pre><code class="language-sh">python3 -B -m unittest discover -s .github/tests -p test_export_print.py -v
+python3 tools/check-glb.py 'published/*/*.glb'
+</code></pre>
+<p>The unit tests run without Blender. For an end-to-end check, run both examples above, verify the
+printed dimensions and confirm the solid export reports zero edges with other than two faces.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../measuring/" rel="prev">← Measuring a cabinet</a>
+
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/docs/print.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

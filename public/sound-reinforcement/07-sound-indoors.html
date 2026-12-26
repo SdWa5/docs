@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Sound indoors – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers what a room adds to a sound system. It covers what boundaries do with sound, the resonances of a room at low frequencies, reverberation…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/07-sound-indoors.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7. Sound indoors">
+<meta property="og:description" content="This chapter answers what a room adds to a sound system. It covers what boundaries do with sound, the resonances of a room at low frequencies, reverberation…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/07-sound-indoors.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html" aria-current="page">7. Sound indoors</a>
+<ul>
+<li><a href="#boundaries">Boundaries</a></li>
+<li><a href="#room-modes">Room modes</a></li>
+<li><a href="#reverberation">Reverberation</a></li>
+<li><a href="#direct-and-reverberant-sound">Direct and reverberant sound</a></li>
+<li><a href="#intelligibility">Intelligibility</a></li>
+<li><a href="#loudspeakers-and-feedback-in-a-room">Loudspeakers and feedback in a room</a></li>
+<li><a href="#predicting-and-measuring-a-room">Predicting and measuring a room</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="7-sound-indoors">7. Sound indoors</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers what a room adds to a sound system. It covers what boundaries do with sound, the resonances of a
+room at low frequencies, reverberation and how long it lasts, the distance at which the room becomes louder than the
+loudspeaker, how intelligibility is measured, and how loudspeakers are placed and feedback is controlled when the
+room takes part. Free-field behaviour, the
+inverse square law and gain before feedback are in <a href="06-sound-outdoors.html">chapter 6</a>.</p>
+<h2 id="boundaries">Boundaries</h2>
+<p>A sound wave that hits a wall, a floor or a ceiling is split three ways. Part of it is reflected back into the room,
+part is turned into heat inside the material, and the rest passes through to the other side. The shares depend on the
+frequency and the angle, but not on the level. An object that is small compared with the wavelength, such as a
+lectern at 100 Hz, does not cast a shadow at all, because the sound bends around it. That bending is diffraction,
+which older texts sometimes call refraction.</p>
+<p>The absorption coefficient α, introduced by Wallace Sabine, gives the share of energy that does not come back, from
+0 for a perfect reflector to 1 for an open window. A surface with α = 0.15 reflects 85 % of the energy, which is
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>lg</mi><mo>⁡</mo><mn>0.85</mn><mo>=</mo><mo>−</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">10 \lg 0.85 = -0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.85</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.7</span></span></span></span></eq> dB. A reflection is therefore weakened much less than the absorption coefficient suggests, and a
+room needs many reflections or highly absorbent surfaces before its sound decays.</p>
+<p>The SdWa5 acoustics page gives a table of absorption coefficients with the split into reflected,
+absorbed and transmitted energy, and it adds the sound reduction index that matters for the neighbours. It is the
+reference for this section, in <a href="../acoustics/#reflected-absorbed-and-through">Reflected, absorbed and through</a>.</p>
+<p>Three results from it matter most for a sound system.</p>
+<ul>
+<li><strong>The audience is the main absorber.</strong> An occupied audience area absorbs nearly all the energy at mid and high
+frequencies, so a hall sounds very different empty at the sound check and full at the show.</li>
+<li><strong>Curtains work only at mid and high frequencies.</strong> A curtain hung in front of a wall absorbs most where it hangs a
+quarter wavelength in front of the wall, where the air moves fastest. A curtain 10 cm from a wall helps from about
+850 Hz upwards and does almost nothing at 100 Hz.</li>
+<li><strong>Bass needs mass or depth.</strong> Low frequencies pass through light walls and are absorbed only by deep porous
+absorbers or tuned resonators.</li>
+</ul>
+<h2 id="room-modes">Room modes</h2>
+<p>A wave that reflects back and forth between two parallel walls reinforces itself when a whole number of half
+wavelengths fits between them. The room then resonates at those frequencies, and the pressure varies through the room
+with loud places, the antinodes, and quiet ones, the nodes, half a wavelength apart. These resonances are standing
+waves, and in a room they are called room modes. Between two walls at distance <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></eq> they lie at</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mtext> </mtext><mi>c</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>n</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">f_n = \frac{n\,c}{2L}, \quad n = 1, 2, 3, \dots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></span></eqn></section><p>Those between one pair of opposite surfaces are axial modes. Tangential modes involve four surfaces and oblique modes
+all six, and they are weaker. A rectangular room has all three kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>1st</th>
+<th>2nd</th>
+<th>3rd</th>
+<th>4th</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hall, length 20 m</td>
+<td>8.6 Hz</td>
+<td>17.1 Hz</td>
+<td>25.7 Hz</td>
+<td>34.3 Hz</td>
+</tr>
+<tr>
+<td>Hall, width 12 m</td>
+<td>14.3 Hz</td>
+<td>28.6 Hz</td>
+<td>42.9 Hz</td>
+<td>57.2 Hz</td>
+</tr>
+<tr>
+<td>Hall, height 6 m</td>
+<td>28.6 Hz</td>
+<td>57.2 Hz</td>
+<td>85.8 Hz</td>
+<td>114.3 Hz</td>
+</tr>
+<tr>
+<td>Small room, length 8 m</td>
+<td>21.4 Hz</td>
+<td>42.9 Hz</td>
+<td>64.3 Hz</td>
+<td>85.8 Hz</td>
+</tr>
+<tr>
+<td>Small room, width 5 m</td>
+<td>34.3 Hz</td>
+<td>68.6 Hz</td>
+<td>102.9 Hz</td>
+<td>137.2 Hz</td>
+</tr>
+<tr>
+<td>Small room, height 3 m</td>
+<td>57.2 Hz</td>
+<td>114.3 Hz</td>
+<td>171.5 Hz</td>
+<td>228.7 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>Modes are spaced widely at the bottom of the range and crowd together further up. Above a certain frequency they
+overlap so densely that the room no longer has distinct resonances, and the sound field behaves statistically. That
+limit is the Schroeder frequency, with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></eq> the reverberation time in seconds and <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></eq> the volume in cubic metres.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>S</mi></msub><mo>≈</mo><mn>2000</mn><msqrt><mfrac><mi>T</mi><mi>V</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">f_S \approx 2000 \sqrt{\frac{T}{V}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.769em;"></span><span class="mord">2000</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.671em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.631em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.769em;"><span></span></span></span></span></span></span></span></span></span></eqn></section><table>
+<thead>
+<tr>
+<th>Room</th>
+<th>Volume</th>
+<th>Reverberation time</th>
+<th>Schroeder frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small room 8 × 5 × 3 m</td>
+<td>120 m³</td>
+<td>0.5 s</td>
+<td>129 Hz</td>
+</tr>
+<tr>
+<td>Hall 20 × 12 × 6 m, empty</td>
+<td>1440 m³</td>
+<td>1.79 s</td>
+<td>71 Hz</td>
+</tr>
+<tr>
+<td>Hall 20 × 12 × 6 m, occupied</td>
+<td>1440 m³</td>
+<td>0.93 s</td>
+<td>51 Hz</td>
+</tr>
+<tr>
+<td>Large hall</td>
+<td>10 000 m³</td>
+<td>2.5 s</td>
+<td>32 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>Below the Schroeder frequency, the bass at a seat depends on where the seat lies in the mode pattern, and two seats a
+few metres apart can differ by 10 dB or more. Above it, the reverberation dominates. The practical consequences of the
+modes are these.</p>
+<ul>
+<li><strong>An equalizer cannot fix a mode for the whole room.</strong> A cut at a modal peak helps where the peak is and deepens the
+dip at a node. Moving the subwoofers, the listening position or the measurement position changes more.</li>
+<li><strong>Source position matters.</strong> A mode is excited strongly by a source at its antinode and hardly at all by one at its
+node. Loudspeaker placement does not change the frequencies of the modes, but it does change how strongly they are
+excited. Subwoofers placed at the middle of a wall do not excite the first width
+mode, which has its node there.</li>
+<li><strong>Small rooms are the hard case.</strong> A rehearsal room or a small club has few, widely spaced modes in the range of the
+kick drum and the bass guitar.</li>
+</ul>
+<h2 id="reverberation">Reverberation</h2>
+<p>When a source in a room stops, its sound does not stop with it. The reflections go on, losing energy at every
+boundary and in the air, until they die away. The time it takes for the level to fall by 60 dB is the reverberation
+time <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></eq> or RT60.</p>
+<h3 id="calculating-it">Calculating it</h3>
+<p>Sabine found that the reverberation time grows with the volume and falls with the total absorption. In SI units, with
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></eq> in cubic metres and the equivalent absorption area <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo>∑</mo><msub><mi>S</mi><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A = \sum S_i \alpha_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> in square metres, his equation reads as
+follows.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0.161</mn><mfrac><mi>V</mi><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">T = 0.161 \frac{V}{A}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord">0.161</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p>Sabine's equation overestimates the time in rooms with a lot of absorption, because even a room with α = 1 everywhere
+would still give a finite time. Eyring's equation, with the total surface <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq> and the mean absorption coefficient
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>α</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5678em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></eq>, corrects this.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0.161</mn><mfrac><mi>V</mi><mrow><mo>−</mo><mi>S</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>α</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">T = 0.161 \frac{V}{-S \ln(1 - \bar\alpha)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord">0.161</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p>For a hall of 20 × 12 × 6 m, with 1440 m³ and 864 m² of surface, the two give the following.</p>
+<table>
+<thead>
+<tr>
+<th>Mean absorption</th>
+<th>Sabine</th>
+<th>Eyring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.10</td>
+<td>2.68 s</td>
+<td>2.55 s</td>
+</tr>
+<tr>
+<td>0.15</td>
+<td>1.79 s</td>
+<td>1.65 s</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>1.34 s</td>
+<td>1.20 s</td>
+</tr>
+<tr>
+<td>0.30</td>
+<td>0.89 s</td>
+<td>0.75 s</td>
+</tr>
+</tbody>
+</table>
+<p>The same hall with a mean α of 0.15 empty gets an audience on 150 m² of its floor, which raises the absorption there
+from about 0.1 to about 0.9. The reverberation time at mid frequencies falls from 1.79 s to 0.93 s by Sabine. The
+audience halves the reverberation time, which is why a sound check in an empty hall misleads. The Fitzroy equation
+treats rooms where the absorption is concentrated on one pair of surfaces, such as a
+hall with an absorbent ceiling and hard walls, and it gives longer times than Sabine there.</p>
+<h3 id="what-the-room-should-have">What the room should have</h3>
+<p>A target depends on use and volume. The German DIN 18041 gives target times for rooms by use, as functions of the
+volume, and it is the usual DACH reference for rooms up to about 30 000 m³. For a volume of 1440 m³ its formulas give
+about 1.5 s for music and about 1.0 s for speech. A room for amplified music can be drier than one for acoustic
+music, because the system supplies the energy and the room only needs to stay out of the way.</p>
+<h3 id="measuring-it">Measuring it</h3>
+<p>ISO 3382-1 describes the measurement for performance spaces and ISO 3382-2 for ordinary rooms. A loudspeaker excites
+the room with a sweep or noise, an omnidirectional microphone records the decay at several positions, and the
+software calculates the time. The full 60 dB of decay is rarely above the background noise, so the standard
+extrapolates from the slope between −5 and −25 dB (T20) or between −5 and −35 dB (T30). The early decay time (EDT),
+from the first 10 dB, matches what listeners perceive more closely. REW, which is free, and commercial tools such as
+Smaart and ODEON's measurement module all report these values from an impulse response.</p>
+<h2 id="direct-and-reverberant-sound">Direct and reverberant sound</h2>
+<h3 id="critical-distance">Critical distance</h3>
+<p>Close to a loudspeaker, the direct sound dominates and falls by 6 dB per doubling of the distance as outdoors. The
+reverberant sound, on the other hand, is about equally strong throughout the room, as long as the source keeps
+running. At some distance the two are equally loud. That distance is the critical distance <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">D_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>, and beyond it the
+level stops falling and the room is louder than the loudspeaker.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>c</mi></msub><mo>≈</mo><mn>0.057</mn><msqrt><mfrac><mrow><mi>Q</mi><mtext> </mtext><mi>V</mi></mrow><mi>T</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">D_c \approx 0.057 \sqrt{\frac{Q\,V}{T}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.769em;"></span><span class="mord">0.057</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.671em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.631em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.769em;"><span></span></span></span></span></span></span></span></span></span></eqn></section><p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></eq> is the directivity factor of the loudspeaker on the axis that points at the listener, 1 for an omnidirectional
+source and 10 for a horn with a directivity index of 10 dB. For the example hall, the critical distance is as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Directivity <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></eq></th>
+<th>Directivity index</th>
+<th>Empty, 1.79 s</th>
+<th>Occupied, 0.93 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0 dB</td>
+<td>1.6 m</td>
+<td>2.2 m</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 dB</td>
+<td>2.3 m</td>
+<td>3.2 m</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7 dB</td>
+<td>3.6 m</td>
+<td>5.0 m</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10 dB</td>
+<td>5.1 m</td>
+<td>7.1 m</td>
+</tr>
+<tr>
+<td>20</td>
+<td>13 dB</td>
+<td>7.2 m</td>
+<td>10.0 m</td>
+</tr>
+</tbody>
+</table>
+<p>The direct-to-reverberant ratio falls by 6 dB per doubling of the distance, from +6 dB at half the critical distance
+to −6 dB at twice and −12 dB at four times. Even a directional loudspeaker in a hall of this size leaves most of the
+audience beyond the critical distance.</p>
+<h3 id="why-directivity-matters-indoors">Why directivity matters indoors</h3>
+<p>A directional loudspeaker raises the critical distance along its axis, because it sends more energy towards the
+listener and less into the room. When its axis points at the audience, the energy that misses the listeners' ears
+lands on the most absorbent surface in the room and does not return. Both effects reduce the reverberant field. Off
+the axis, the critical distance shrinks, so the coverage pattern must match the audience area. A loudspeaker that
+covers the side walls as well as the audience feeds the reverberation and gains nothing.</p>
+<p>This is the main reason why directivity, and especially directivity that holds down into the lower midrange,
+is valued so highly in sound reinforcement. A line array or a large horn keeps its pattern to lower frequencies than
+a small box, and the bass, which no practical box can steer, is what makes a reverberant hall sound boomy.</p>
+<h2 id="intelligibility">Intelligibility</h2>
+<p>Reverberation blurs speech. Each syllable is followed by its own decay, which masks the next, quieter syllable, and
+consonants suffer most. A loud system cannot help beyond a point, because it raises the reverberation with the direct
+sound.</p>
+<p>Acousticians long related intelligibility to the direct-to-reverberant ratio and left the methods to the
+specialist. Today, measured indices are routine.</p>
+<ul>
+<li><strong>Speech Transmission Index (STI), IEC 60268-16.</strong> STI measures how much the modulation of speech survives the
+path through the system and the room, including noise and reverberation, on a scale from 0 to 1. The standard's
+categories run from bad below 0.30 to excellent above 0.75. Voice alarm systems usually have to reach about 0.50.
+STIPA is a simplified test signal for measurement with a hand-held meter.</li>
+<li><strong>%ALcons (Peutz).</strong> The articulation loss of consonants is an older measure that estimates the share of consonants
+missed by a listener. Peutz's estimate is <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mtext> </mtext><msup><mi>D</mi><mn>2</mn></msup><msup><mi>T</mi><mn>2</mn></msup><mi>N</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>V</mi><mi>Q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">200\,D^2 T^2 N / (V Q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">200</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal">Q</span><span class="mclose">)</span></span></span></span></eq>, with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq> for a single source. For the
+example hall occupied, a horn with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">Q = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></eq> and a listener at 15 m, it gives about 2.7 %, which counts as good. The
+same hall empty gives about 10 %, at the edge of poor. The estimate is valid up to about three times the critical
+distance.</li>
+<li><strong>Clarity C50 and C80.</strong> These compare the energy arriving in the first 50 ms (for speech) or 80 ms (for music) with
+the energy after it, in decibels. They come from the same impulse response as the reverberation time and are
+defined in ISO 3382-1.</li>
+</ul>
+<p>Background noise reduces intelligibility as well. As a rule, speech should be at least about 10 to 15 dB above the
+noise, and much more makes no further difference.</p>
+<h2 id="loudspeakers-and-feedback-in-a-room">Loudspeakers and feedback in a room</h2>
+<h3 id="placement">Placement</h3>
+<p>The outdoor rules from chapter 6 hold indoors, with the room as an extra participant.</p>
+<ul>
+<li><strong>Aim at the audience, not at the walls.</strong> The audience absorbs, and the walls reflect. A common aim point is about
+two thirds of the depth of the hall, so that the level falls off towards the back and less sound reaches the rear
+wall. A slightly lower level at the back is accepted by listeners and often wanted.</li>
+<li><strong>Treat the rear wall if possible.</strong> A reflective rear wall sends an echo back to the stage and the front rows, which
+is late enough to be heard as a separate event in a large hall. Heavy curtains help at mid and high frequencies.</li>
+<li><strong>Several sources rather than one loud one.</strong> Delay loudspeakers further back keep the listeners there inside the
+critical distance of a closer source, at a lower level overall. Chapter 20 sets them up.</li>
+<li><strong>Mind the boundaries near the subwoofers.</strong> A subwoofer on the floor gains up to 6 dB at low frequencies over the
+same box in free space, in a floor-wall edge up to 12 dB and in a corner up to 18 dB, as long as the distances are
+small compared with the wavelength (<a href="06-sound-outdoors.html#half-quarter-and-eighth-space">chapter 6</a>). At larger
+distances, the reflection from a nearby wall cancels the direct sound at <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f = c / (4d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">4</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></eq>, which is 86 Hz for a box
+1 m from the wall and 43 Hz for 2 m. A subwoofer against the wall or well away from it avoids a cancellation in
+its own range.</li>
+</ul>
+<h3 id="feedback-indoors">Feedback indoors</h3>
+<p>A room makes feedback worse in two ways. The reverberant field adds to the sound at the microphone, and the modes
+favour some frequencies where the loop gain rises first. A feedback frequency in a room is often a modal peak at the
+microphone position, and it can shift when the temperature changes the speed of sound, because the room resonates at
+a fixed wavelength.</p>
+<p>Acoustic measures come before equalization.</p>
+<ol>
+<li><strong>Move the microphone.</strong> A microphone at a node of the troublesome mode picks it up much less, and a microphone in a
+damped part of the stage picks up less reverberation.</li>
+<li><strong>Use a directional microphone close to the source,</strong> with smooth off-axis response, because a lobe off its axis
+cancels the advantage of its pattern.</li>
+<li><strong>Notch narrowly.</strong> A modal resonance is only a few hertz wide. Its bandwidth is about <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2</mn><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">2.2 / T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2.2/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></eq>, which gives
+1.2 Hz for the empty example hall and 2.4 Hz when occupied. A third-octave filter at 250 Hz is 58 Hz wide, a
+tenth-octave filter 17 Hz and a sixtieth-octave filter 3 Hz. Parametric notches of a tenth octave or narrower,
+set by ear or by an automatic feedback suppressor, take far less out of the programme than third-octave
+graphic equalizers. Chapter 12 covers them.</li>
+<li><strong>Ring out with care.</strong> The gain is raised slowly until a frequency rings, that frequency is notched, and the step
+is repeated a few times. After the third or fourth notch, the gain gained per notch is usually small, and the
+remaining margin is better left unused.</li>
+</ol>
+<h2 id="predicting-and-measuring-a-room">Predicting and measuring a room</h2>
+<p>Room acoustics software builds a 3D model of the room with the absorption of its surfaces and calculates the
+reverberation, the coverage of each loudspeaker and the STI before anything is installed. EASE, ODEON and CATT-Acoustic
+are the established tools for this. The loudspeaker manufacturers' own tools, such as EASE Focus, d&amp;b ArrayCalc,
+L-Acoustics Soundvision and Meyer MAPP 3D, calculate their own systems quickly, but they mostly treat the room as free
+field and leave the reverberation out. For an existing room, a measurement with REW, Smaart or a similar tool gives
+the reverberation time, the modes and the clarity from a few impulse responses in an hour, and that is usually the
+better start for a temporary system in a venue that has been measured once.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The quarter-wavelength rule for curtains (850 Hz for 10 cm); check absorber literature for the frequency where a
+porous layer at that distance becomes effective.</li>
+<li>The Schroeder frequency constant 2000; check Schroeder and Kuttruff, <em>Room Acoustics</em>.</li>
+<li>The assumed absorption of an occupied audience area (0.9) against an empty floor (0.1); check published data.</li>
+<li>The Fitzroy equation and when it gives longer times than Sabine.</li>
+<li>DIN 18041:2016, the room groups, the formulas for target reverberation times and their volume limits; and the
+Austrian ÖNORM B 8115-3 as the corresponding reference.</li>
+<li>ISO 3382-1 and ISO 3382-2, the evaluation ranges for T20 and T30, EDT, C50 and C80.</li>
+<li>The critical distance constant 0.057 and the assumption of a diffuse field.</li>
+<li>IEC 60268-16 edition, STI categories and the 0.50 target for voice alarm systems (EN 54-32, ISO 7240-19).</li>
+<li>Peutz's %ALcons formula, its constant, the meaning of <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq> (some versions use <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N + 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>, which doubles the result),
+the categories below 5 % and above 10 %, and its range of validity.</li>
+<li>The 10 to 15 dB speech-to-noise ratio for intelligibility.</li>
+<li>Boundary gains of 6, 12 and 18 dB and the <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c / (4d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">4</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></eq> cancellation.</li>
+<li>The mode bandwidth <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2</mn><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">2.2 / T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2.2/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></eq>.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Kuttruff, H.: <em>Room Acoustics</em>, CRC Press.</li>
+<li>ISO 3382-1 and ISO 3382-2, measurement of room acoustic parameters.</li>
+<li>IEC 60268-16, objective rating of speech intelligibility by speech transmission index.</li>
+<li>DIN 18041, acoustic quality in rooms.</li>
+<li>Peutz, V. M. A.: Articulation loss of consonants as a criterion for speech transmission in a room, <em>JAES</em> 19, 1971.</li>
+<li>SdWa5: <a href="../acoustics/">Acoustics</a>, section <em>Reflected, absorbed and through</em>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §6 (pp. 53–60) and
+§18.3.4 to §18.3.5 (p. 354).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="06-sound-outdoors.html" rel="prev">← 6. Sound outdoors</a>
+<a href="08-specifications.html" rel="next">8. Specifications →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/07-sound-indoors.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

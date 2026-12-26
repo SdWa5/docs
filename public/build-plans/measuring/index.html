@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure a speaker cabinet for a 3D model – SdWa5</title>
+<meta name="description" content="Which numbers of a speaker cabinet to take from the data sheet and which to measure on the box, so that its 3D model is true to scale.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/measuring/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to measure a speaker cabinet for a 3D model">
+<meta property="og:description" content="Which numbers of a speaker cabinet to take from the data sheet and which to measure on the box, so that its 3D model is true to scale.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/measuring/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="./" aria-current="page">Measuring a cabinet</a>
+<ul>
+<li><a href="#what-drifts-between-a-clone-and-its-original">What drifts between a clone and its original</a></li>
+<li><a href="#the-measuring-frame">The measuring frame</a></li>
+<li><a href="#checklist">Checklist</a></li>
+<li><a href="#sanity-checks">Sanity checks</a></li>
+</ul>
+</li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="measuring-a-cabinet">Measuring a cabinet</h1>
+<p>Most SdWa5 cabinets are DIY builds of commercial designs, so there are two ways to fill in a spec:
+copy the original's published numbers, or measure the box we actually own. The first is much faster
+and gets the library usable immediately; the second is the only one that is true of <em>our</em> cabinet.
+Both are legitimate — <code>provenance</code> just has to say which one you did.</p>
+<p>Start from the datasheet, measure later. See <a href="https://github.com/SdWa5/3d/blob/main/docs/inventory.md">inventory.md</a> for identifying originals.</p>
+<h2 id="what-drifts-between-a-clone-and-its-original">What drifts between a clone and its original</h2>
+<p>Worth measuring first, in this order:</p>
+<ol>
+<li><strong>Weight</strong> — different plywood, different hardware, different bracing. Easily 20 % off, and it is
+the number that matters for truss loading and for how many people it takes to lift.</li>
+<li><strong>Outer dimensions</strong> — a build follows plans loosely; a few centimetres are normal, and they are
+what decide whether the stack fits the stage and the van.</li>
+<li><strong>Rigging points</strong> — if there are any, their positions are build-specific. Never take these from
+a datasheet if the cabinet is flown.</li>
+<li>Driver complement and coverage — usually as designed; least likely to have changed.</li>
+</ol>
+<h2 id="the-measuring-frame">The measuring frame</h2>
+<p>Everything is in <strong>metres</strong>, measured in the frame described in
+<a href="https://github.com/SdWa5/3d/blob/main/docs/conventions.md#positions-are-always-measured-from-the-footprint-centre">conventions.md</a>:</p>
+<ul>
+<li>origin at the <strong>middle of the footprint, on the floor</strong></li>
+<li><strong>+Z up</strong>, <strong>front towards −Y</strong>, <strong>+X to the cabinet's right seen from the front</strong></li>
+</ul>
+<p>So a point on the top front left corner of a 0.8 m wide, 0.45 m deep, 0.58 m high cabinet is at
+<code>[-0.40, -0.225, 0.58]</code>.</p>
+<p>This frame never changes, whatever <code>geometry.origin</code> the model uses — <code>origin</code> only moves the
+finished model, it never reinterprets your numbers.</p>
+<h2 id="checklist">Checklist</h2>
+<p>Per cabinet:</p>
+<ul>
+<li>☐ <strong>Width, height, depth</strong> — outer, at the widest point, over the whole cabinet including
+corners and feet. Not the front baffle, not the internal volume.</li>
+<li>☐ <strong>Weight</strong> — a luggage scale is fine; anything better than a guess is an improvement.</li>
+<li>☐ <strong>Grille inset</strong> — how far the grille sits behind the front frame. A few millimetres, and it
+is the difference between a cabinet that looks right and a plain box. Omit if there is no
+grille.</li>
+<li>☐ <strong>Chamfer</strong> — the radius of the rounded edges. Usually 10–15 mm.</li>
+<li>☐ <strong>Handles</strong> — which faces have them (<code>left</code>, <code>right</code>, <code>back</code>, <code>top</code>). To draw the recesses as they are, also the
+middle of each, its width and height, its depth and the radius of its corners.</li>
+<li>☐ <strong>Rigging points</strong> — for each: an id, its position in the frame above, and the thread
+(<code>M10</code>, …). Only if the cabinet is actually flown.</li>
+<li>☐ <strong>Taper</strong> — for a tapered top, the <strong>back</strong> width; for a wedge monitor, the <strong>front</strong> height.</li>
+</ul>
+<p>Then in the spec file:</p>
+<ul>
+<li>
+<p>☐ set the provenance for <strong>what you actually did</strong>. Weighing alone is worth recording on its own:</p>
+<pre><code class="language-yaml">provenance:
+  dimensions: plans      # unchanged
+  weight: measured       # you put it on the scale
+</code></pre>
+<p>Once both are done, <code>provenance: measured</code> as a single value says the same thing more briefly.</p>
+</li>
+<li>
+<p>☐ note anything surprising under <code>deviations</code> — that is what tells the next person the numbers
+are not the original's</p>
+</li>
+<li>
+<p>☐ <code>ddev exec bin/console specs:validate &amp;&amp; ddev exec bin/console models:build --id=&lt;id&gt;</code></p>
+</li>
+<li>
+<p>☐ after a new weight, <code>ddev exec bin/console catalog --write</code> and
+<code>ddev exec bin/console scene:pack --owner=sdwa5 --owner=sepp --write</code>, then the totals and load figures in
+the pages <code>DocumentedFiguresTest</code> names</p>
+</li>
+</ul>
+<h2 id="sanity-checks">Sanity checks</h2>
+<p>The validator catches impossible values, but not wrong ones. Two quick checks:</p>
+<ul>
+<li>Open <code>build/blend/&lt;id&gt;.blend</code>, select the body, press <strong>N</strong>: the dimensions panel must show
+exactly what the spec says, in metres.</li>
+<li>Run <code>ddev exec bin/console catalog</code>. A cabinet whose weight or volume looks out of line next to
+its neighbours usually means a unit slipped — centimetres written as metres is the classic.</li>
+</ul>
+<p><code>catalog</code> is the progress bar for this job — it reports dimensions and weights measured as two
+separate counts, so an afternoon spent only with the hanging scale still shows up. The orange
+viewport tag disappears once a spec's <em>dimensions</em> are no longer <code>estimated</code>.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../community-rs660/" rel="prev">← Community RS660</a>
+<a href="../scale-models/" rel="next">Scale models →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/docs/measuring.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto EQ, gain rider and measurements for the t.racks DSP 8x8 – SdWa5</title>
+<meta name="description" content="Gain rider, compressor, Auto EQ, real-time analyzer, measurements and system tuning for the t.racks 8x8 Matrix DSP.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/dsp-editor/auto-eq/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Auto EQ, gain rider and measurements for the t.racks DSP 8x8">
+<meta property="og:description" content="Gain rider, compressor, Auto EQ, real-time analyzer, measurements and system tuning for the t.racks 8x8 Matrix DSP.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/dsp-editor/auto-eq/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../../">Contents</a></li>
+<li><a href="../">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../manual/">Browser editor</a></div></li>
+<li><div><a href="./" aria-current="page">Auto EQ and measurements</a>
+<ul>
+<li><a href="#gain-rider">Gain rider</a></li>
+<li><a href="#compressor-sdwa5-dspcompressor">Compressor: <code>sdwa5-dsp:compressor</code></a></li>
+<li><a href="#auto-eq">Auto EQ</a></li>
+<li><a href="#measurements-sdwa5-dspmeasure">Measurements: <code>sdwa5-dsp:measure</code></a></li>
+<li><a href="#filter-shapes-sdwa5-dspfilter-shapes">Filter shapes: <code>sdwa5-dsp:filter-shapes</code></a></li>
+<li><a href="#realtime-analyzer">Realtime analyzer</a></li>
+<li><a href="#measurement-state-light">Measurement state light</a></li>
+<li><a href="#countdown-before-takes-sdwa5-dspcountdown">Countdown before takes: <code>sdwa5-dsp:countdown</code></a></li>
+<li><a href="#system-tuning-sdwa5-dsptune">System tuning: <code>sdwa5-dsp:tune</code></a></li>
+<li><a href="#dcx2496-over-rs-232-sdwa5-dspdcx">DCX2496 over RS-232: <code>sdwa5-dsp:dcx</code></a></li>
+</ul>
+</div></li>
+<li><div><a href="../api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../protocol/">Control protocol</a></div></li>
+<li><a href="../../xdj-rr/mods/">XDJ-RR modding</a></li>
+<li><a href="../../xdj-rr/">DJ gear service app</a></li>
+<li><div><a href="../../xdj-rr/device-files/">Device files</a></div></li>
+<li><a href="../../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="../../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../../">Docs</a> › <a href="../../">Software</a> › <a href="../">DSP editor for the t.racks 8x8</a></nav>
+<h1 id="gain-rider-compressor-auto-eq-and-measurements">Gain rider, compressor, auto EQ and measurements</h1>
+<p>Three tools take routine level and EQ work off the operator. Each of them works from the browser editor and
+from the command line. The gain riders run inside the bridge (<code>sdwa5-dsp:bridge</code>). The auto EQ writes through
+the bridge, so the browser editor stays usable at the same time. The compressor command talks to the device
+directly. A fourth command, <code>sdwa5-dsp:measure</code>, checks outputs one at a time with the test tone and prints
+levels and third-octave bands. It runs on the command line only. <code>sdwa5-dsp:tune</code> tunes groups of outputs in
+steps, from a laptop with one mic or on the DSP itself.</p>
+<h2 id="gain-rider">Gain rider</h2>
+<p>In the browser, the Gain page has a <strong>Rider</strong> button under every input. It opens the settings, and <strong>Start
+rider</strong> hands them to the bridge. A line under the button shows what the rider does right now, for example
+&quot;Riding -3.4 dB&quot;, &quot;At its limit&quot;, &quot;Silent, holding&quot; or &quot;Paused after a manual change&quot;. <strong>Stop rider</strong> leaves the
+gain where it is.</p>
+<p>A rider on a linked input rides its whole link group as one. It takes the power mean of the members' meters,
+so a stereo pair with panned material keeps its balance, and writes the same gain to every member. A member
+whose gain differs when the rider starts is set to the rider's gain. A change to any member's gain by somebody
+else pauses the rider, and once the pause ends the other members follow that gain.</p>
+<p>The rider is one for the whole group. Starting, changing or stopping it on any member does so for every member,
+which all show <strong>Rider on</strong> with the same settings, and the dialog title names the group (&quot;Gain rider · In3 +
+In4&quot;). The rider on the lowest input rides, and the others stand by, so they never take each other's writes for
+manual changes. Inputs linked after their riders started take the settings of the rider on the lowest input, and
+a member without a rider gets one. Unlinked again, every member keeps riding on its own with those settings. The
+status line of the leading rider names its members (&quot;Riding -3.4 dB · In3+In4&quot;), and every other member reads
+&quot;Ridden with In3&quot;.</p>
+<p>Riders belong to a preset. Storing a user preset keeps the running riders for its slot, and recalling it brings
+back exactly those, which take the preset's gains as they come. A slot stored without riders, or stored before
+0.42.0, recalls with none, and so does the factory default (F00), so the factory gains stay as they are. The
+bridge keeps the riders of every slot in its riders file next to the running ones, so they survive a restart.
+A preset stored in the vendor editor or on the front panel carries no riders.</p>
+<p>A preset file carries its riders as well. Save preset file writes the running riders into the JSON, and Open preset
+file replaces the running riders with the ones in the file. A file without riders, a vendor <code>.prs</code> file or one
+saved before 0.43.0, stops them.</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:ride in1                              # ride In1 towards -18 dB
+bin/console sdwa5-dsp:ride in1 --level=-20 --min=-12 --max=0   # a second call changes the settings
+bin/console sdwa5-dsp:ride --list                           # running riders with gain, level and status
+bin/console sdwa5-dsp:ride in1 --stop
+</code></pre>
+<p>The rider reads the meters and adjusts the input gain of one channel so that its long term level stays at the
+target. It is meant for a DJ input whose level changes from track to track, not for fast dynamics. That is the
+compressor's job.</p>
+<p>The riders run in the bridge, so they keep working without a browser and after the command has ended. The
+bridge polls the meters while a rider runs, also without a client. It keeps the settings in
+<code>&lt;socket&gt;.riders.json</code> (<code>var/bridge.riders.json</code> by default, <code>--riders-file</code> changes it) and starts the riders
+again after a restart. The auto EQ and <code>sdwa5-dsp:measure</code> pause the riders while they record and start them
+again afterwards.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Browser field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--level</code></td>
+<td>Target level</td>
+<td>-18</td>
+<td>target level in meter dB</td>
+</tr>
+<tr>
+<td><code>--min</code>, <code>--max</code></td>
+<td>Lowest gain, Highest gain</td>
+<td>-20, 0</td>
+<td>gain window in dB, from -59.5 dB, since -60 dB is gain raw 0 and mutes the channel. It never leaves the window, and a gain outside it only moves back in</td>
+</tr>
+<tr>
+<td><code>--allow-boost</code></td>
+<td>Allow a highest gain above 0 dB</td>
+<td>off</td>
+<td>needed for <code>--max</code> above 0 dB</td>
+</tr>
+<tr>
+<td><code>--slew</code></td>
+<td>Fastest change</td>
+<td>0.5</td>
+<td>largest change in dB per second</td>
+</tr>
+<tr>
+<td><code>--average</code></td>
+<td>Averaging time</td>
+<td>5</td>
+<td>averaging time in seconds (power average)</td>
+</tr>
+<tr>
+<td><code>--deadband</code></td>
+<td>Leave alone within</td>
+<td>1</td>
+<td>no change while the average is this close to the target</td>
+</tr>
+<tr>
+<td><code>--silence</code></td>
+<td>Hold below</td>
+<td>-45</td>
+<td>below this level before the gain the gain is frozen, so a pause between tracks does not pull it up</td>
+</tr>
+<tr>
+<td><code>--hold</code></td>
+<td>Pause after a manual change</td>
+<td>30</td>
+<td>seconds the rider pauses after somebody else changed the gain</td>
+</tr>
+</tbody>
+</table>
+<p>A gain change that did not come from the rider (browser editor, vendor editor, another command) counts as a
+manual override. The rider adopts the new gain and pauses for the hold time. The device meters show the level
+after the gain, and the rider compensates its average for every step it writes. For the same reason it judges
+silence on the level before the gain, which is the meter level minus the gain. A quiet track after a loud one
+therefore gets raised, even where the gain the loud track left behind puts its meter level below the silence
+level. A meter at its floor counts as silence at any gain, since gain raw 0 reads the same as no signal. A muted
+input is no pause. Its meter still shows the level, because the mute acts after it, so the rider keeps the
+gain right for the moment the input is unmuted.</p>
+<h2 id="compressor-sdwa5-dspcompressor">Compressor: <code>sdwa5-dsp:compressor</code></h2>
+<pre><code class="language-bash">bin/console sdwa5-dsp:compressor out1,out2 --ratio=4 --threshold=-6 --attack=10 --release=200
+bin/console sdwa5-dsp:compressor out1,out2 --threshold=-10
+bin/console sdwa5-dsp:compressor aux --ratio=limit --threshold=-3
+</code></pre>
+<p>The 8x8 has compressors on the outputs and the Aux only. The command sets one or more values on several
+compressors at once: <code>--ratio</code> (<code>4</code>, <code>1:4</code> or <code>limit</code>), <code>--threshold</code> (-90..20 dB), <code>--attack</code> and <code>--release</code>
+in ms. At least one value must be given. Every value left out keeps what the device holds for that compressor,
+so <code>--threshold=-10</code> changes only the threshold. The byte called knee has no option and always keeps the device's
+value, because the vendor editor has no control for it and its meaning is unmeasured.</p>
+<p>At ratio 1:1.0, the factory setting, the 8x8 applies every output gain but 0 dB more strongly than set and adds
+the spectrum mirrored at 24 kHz (see <a href="#solo">Solo</a>). The browser editor flags such an output on its strip on the
+Comp page, with two buttons that set 1:1.1 from +20 dB. That never compresses below the output ceiling and keeps
+the gain exact. The other compressor values stay as they are. Each button names the gain it sets, for example
+&quot;Exact gain (-6.0dB)&quot; and &quot;Keep level (-8.0dB)&quot; for an output at -6 dB. With <strong>Keep threshold</strong> ticked, the
+buttons set only 1:1.1 and leave the threshold where it is, so levels above it get compressed slightly. The
+browser keeps that choice for every output.</p>
+<ul>
+<li><strong>Exact gain</strong> keeps the gain value, so the output now plays at the level its fader shows. An output set to
+-6 dB that played at -8.2 dB gets 2.2 dB louder.</li>
+<li><strong>Keep level</strong> first moves the gain to the level the output had at 1:1.0, from the model
+10 · log10((A² + A⁴) / 2) of <a href="../../../dsp/measurements.html#output-gain-at-compressor-ratio-110">Measurements</a>. The model
+lies within 0.5 dB of the measurement up to +9 dB set. Above about +6 dB set that level lies beyond +12 dB, and
+the gain stops at +12 dB. The button then says how far the output falls short, for example &quot;Keep level
+(+12.0dB, 9.3 dB short)&quot; for an output at +12 dB, whose level at 1:1.0 the model puts at +21.3 dB. A muted
+gain stays muted.</li>
+</ul>
+<p>On a linked output both buttons fix every output of the link group.</p>
+<p>A gain that differs only in its value cannot fix 1:1.0 on its own, because the 8x8 also mirrors the signal at
+24 kHz there, and that image is only gone at exactly 0 dB.</p>
+<h2 id="auto-eq">Auto EQ</h2>
+<p>The auto EQ runs from the <strong>Auto EQ</strong> page of the browser editor or from <code>sdwa5-dsp:autoeq</code>. Both do the same
+measurement and the same fit, described below.</p>
+<h3 id="in-the-browser">In the browser</h3>
+<p>The page leads through four steps. Every step is one request to <code>/api/autoeq</code>, and the session lives in
+<code>var/autoeq/session.json</code>, so a reload of the page loses nothing.</p>
+<p>Start and every recording answer with <code>warnings</code> about the chosen outputs, which the page lists above the steps
+until the next answer. An output at compressor ratio 1:1.0 with a gain other than 0 dB is warned about, because
+the fit would try to correct its exaggerated gain and its image above 24 kHz. <code>sdwa5-dsp:autoeq</code> prints the same
+warnings before it measures. Neither refuses to measure.</p>
+<ol>
+<li><strong>Setup.</strong> Choose the outputs, the capture device (preselected from <code>SDWA5_DSP_CAPTURE_DEVICE</code>), the mic
+input, the seconds per position, the noise before each recording and the bands to use. Starting saves a
+backup of the device.</li>
+<li><strong>Measure.</strong> <strong>Record position</strong> plays the pink noise, records and analyses one position. The recording
+runs on the server, so <code>arecord</code>, the interface and the mic belong to the machine the web server runs on.
+<strong>Upload WAV</strong> takes a recording made elsewhere instead. <strong>Load</strong> reads a mic calibration file.</li>
+<li><strong>Fit.</strong> Set the target (flat or a tilt) and the limits, then <strong>Fit</strong>. The plot shows the measurement,
+the target, the EQ and the predicted result, the table the bands. Fitting again with other limits needs no
+new measurement.</li>
+<li><strong>Apply and verify.</strong> <strong>Apply</strong> writes the bands. <strong>Record verify position</strong> then measures with the bands
+on, and the next fit shows it as the verified curve next to the prediction. <strong>Revert to backup</strong> restores
+the PEQ of the outputs, <strong>End session</strong> ends it. Recordings and backups stay, the backups are listed at the end of
+the page with a Revert button each.</li>
+</ol>
+<p>A target file (<code>file:</code>) is available on the command line only, so the web page cannot read files of the
+server.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/autoeq</code></td>
+<td>–</td>
+<td><code>{session, recorder, devices, device, backups}</code>: <code>recorder</code> is false without <code>arecord</code>, <code>device</code> is <code>SDWA5_DSP_CAPTURE_DEVICE</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/start</code></td>
+<td><code>{&quot;outputs&quot;: [8, 9], &quot;bands&quot;: 7, &quot;device&quot;: &quot;default&quot;, &quot;mic_channels&quot;: [5, 6], &quot;seconds&quot;: 8, &quot;settle&quot;: 2}</code></td>
+<td>backup, new session. The older <code>&quot;mic_channel&quot;: 1</code> is still accepted. Without <code>device</code> it records from <code>SDWA5_DSP_CAPTURE_DEVICE</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/record</code></td>
+<td><code>{&quot;verify&quot;: false}</code></td>
+<td>records one position, blocks until done, 409 while another measurement runs on the bridge</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/upload?name=&amp;verify=1</code></td>
+<td>a WAV file of up to 64 MB</td>
+<td>adds it as a position, as a verify position with <code>verify=1</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/remove</code></td>
+<td><code>{&quot;index&quot;: 0}</code></td>
+<td>removes one recording from the fit, its file stays as <code>….dropped-1.wav</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/calibration</code></td>
+<td>&quot;frequency dB&quot; lines, empty to remove</td>
+<td>sets the mic calibration</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/fit</code></td>
+<td><code>{&quot;target&quot;: &quot;flat&quot;, &quot;low&quot;: 60, &quot;high&quot;: 16000, &quot;max_boost&quot;: 3, &quot;max_cut&quot;: 9, &quot;max_q&quot;: 5, &quot;tolerance&quot;: 1}</code></td>
+<td>fits, the result has the bands and the curves</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/apply</code></td>
+<td>–</td>
+<td>writes the bands of the last fit</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/revert</code></td>
+<td><code>{&quot;backup&quot;: &quot;backup-&lt;time&gt;.json&quot;}</code>, the session's backup without it</td>
+<td>restores the PEQ</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/autoeq/discard</code></td>
+<td>–</td>
+<td>ends the session, its recordings stay</td>
+</tr>
+</tbody>
+</table>
+<p>Every answer except <code>GET</code> carries the session as <code>{&quot;session&quot;: ...}</code>. Errors are <code>{&quot;error&quot;: &quot;...&quot;}</code> with 400,
+409 (no device, or a measurement running), 500 (the recording failed), 503 or 504 as in the rest of the API.</p>
+<h3 id="on-the-command-line-sdwa5-dspautoeq">On the command line: <code>sdwa5-dsp:autoeq</code></h3>
+<pre><code class="language-bash">bin/console sdwa5-dsp:autoeq out1,out2 --device=plughw:CARD=UMC1820,DEV=0 --mic-channel=1 --positions=3
+bin/console sdwa5-dsp:autoeq out1,out2 --device=plughw:CARD=UMC1820,DEV=0 --mic-channel=5,6 --positions=3
+bin/console sdwa5-dsp:autoeq out1,out2 --cal=ecm8000.txt --target=tilt:-1 --apply
+bin/console sdwa5-dsp:autoeq out1,out2 --wav=var/autoeq/measure-20260927-120000-1.wav
+bin/console sdwa5-dsp:autoeq out1,out2 --revert=var/autoeq/backup-20260927-120000.json
+</code></pre>
+<p>The auto EQ is supervised and runs before the show, not during it. One run does this:</p>
+<ol>
+<li>Saves the device state as a preset file <code>backup-&lt;time&gt;.json</code> in <code>--dir</code> (default <code>var/autoeq</code>).</li>
+<li>For each of <code>--positions</code> positions it saves the restore to a file (see <a href="#restore">Restore</a>), pauses the
+gain riders, bypasses the PEQ bands it owns on the
+chosen outputs (bands 1 to <code>--bands</code>) and starts the device's pink noise on every routed output. Keep the
+level safe before starting. With more than one position it asks before each recording.</li>
+<li>Waits until the device has taken these writes, lets the noise settle for <code>--settle</code> seconds (default 2) and
+records the measurement mic with <code>arecord</code> for <code>--seconds</code>.</li>
+<li>Switches the test tone back, restores the bands and starts the riders again.</li>
+<li>Analyses the recordings and averages them.</li>
+<li>Fits peaking bands to the target and prints them with the deviation before and after.</li>
+<li>Writes the bands only with <code>--apply</code> or after a confirmation, whose default is no. Unused owned bands are
+set flat and bypassed. Without a write, the original bands are restored.</li>
+</ol>
+<p>The tone and the bands are restored when a recording fails. Ctrl+C before or during a recording puts them back,
+skips the recording and ends the remaining positions. See <a href="#restore">Restore</a> for a device that drops off. <code>--revert</code> restores the PEQ of the outputs from a backup. <code>--wav</code> analyses existing
+recordings instead of measuring and leaves the device untouched until the write.</p>
+<p>Only one measurement runs on a bridge at a time. The Auto EQ page, <code>sdwa5-dsp:autoeq</code> and <code>sdwa5-dsp:measure</code>
+share the lock <code>&lt;socket&gt;.measure.lock</code> (<code>var/bridge.measure.lock</code> by default), and the one that comes second
+fails with &quot;Another measurement is running on this bridge&quot;.</p>
+<h3 id="measurement">Measurement</h3>
+<ul>
+<li>One or two mono measurement mics on inputs of the interface, <code>--mic-channel</code> counts from 1. With two
+(<code>--mic-channel=5,6</code>) both record at once and each position's spectrum is their power average. One
+calibration file applies to both, so use a matched pair. <code>--device</code> is the ALSA
+capture device, by default <code>SDWA5_DSP_CAPTURE_DEVICE</code>, and <code>arecord -l</code> lists them. Recordings are 48 kHz,
+32 bit, with two channels at least. Asked for a single channel, plughw averages every input of a multichannel
+interface into it, while from two channels up it copies them one to one.</li>
+<li><code>--cal</code> reads a calibration file with &quot;frequency dB&quot; lines (the usual format of mic calibration files,
+header lines are skipped) for the first mic, <code>--cal=&lt;input&gt;:&lt;file&gt;</code> for another one; it is repeatable, and each
+mic loses its curve before the mics are averaged. Without it a mic is taken as flat. The browser page keeps one
+file that applies to the average.</li>
+<li>The analysis is a Welch power spectrum (16384-point FFT, Hann window, 50 % overlap) summed into
+1/6-octave bands on a 24-points-per-octave grid from 20 Hz to 20 kHz. Pink noise reads flat.</li>
+<li>Several positions are averaged in the power domain, which evens out room modes at single spots.</li>
+<li>ddev has <code>arecord</code> and the host's sound cards (<code>.ddev/docker-compose.alsa.yaml</code>). Inside ddev <code>default</code> is
+the laptop's own codec, so <code>.env.local</code> names the interface in <code>SDWA5_DSP_CAPTURE_DEVICE</code>. PipeWire has to
+let go of the card first, <code>pactl set-card-profile &lt;card&gt; off</code>.</li>
+</ul>
+<h3 id="fit">Fit</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--target</code></td>
+<td>flat</td>
+<td><code>flat</code>, <code>tilt:&lt;dB per octave&gt;</code> (pivot 1 kHz) or <code>file:&lt;path&gt;</code> with &quot;frequency dB&quot; lines</td>
+</tr>
+<tr>
+<td><code>--low</code>, <code>--high</code></td>
+<td>60, 16000</td>
+<td>range to correct in Hz</td>
+</tr>
+<tr>
+<td><code>--bands</code></td>
+<td>7</td>
+<td>bands it owns, from band 1 up. An active Low Pass, High Pass, Allpass1 or Allpass2 band among them stays as it is, is not bypassed while measuring, and is named in the warnings</td>
+</tr>
+<tr>
+<td><code>--max-boost</code></td>
+<td>3</td>
+<td>largest total boost at any frequency in dB</td>
+</tr>
+<tr>
+<td><code>--max-cut</code></td>
+<td>9</td>
+<td>deepest cut of one band in dB</td>
+</tr>
+<tr>
+<td><code>--max-q</code></td>
+<td>5</td>
+<td>narrowest cut. Boosts are never narrower than Q 2</td>
+</tr>
+<tr>
+<td><code>--tolerance</code></td>
+<td>1</td>
+<td>deviations up to this size are left alone</td>
+</tr>
+</tbody>
+</table>
+<p>Only the shape counts. The measurement is shifted to the target's mean level first, and the output gain is
+not touched. Every new band goes to the largest remaining deviation, with its width taken from where the
+deviation falls to half. After each band all bands are refined in raw device steps (1/30 octave, 0.1 dB, one
+Q step), so nothing is lost when they are written. Frequency and Q, and gain and Q, also move together, so a cut
+can narrow and deepen in one step. When every band is placed, each band in turn is taken out, the rest refined
+and a new band placed on the largest remaining deviation; the exchange stays when it lowers the deviation. Then a
+band whose removal raises the RMS deviation by less than 0.05 dB goes, so no band is spent on the flank of
+another or stacked on one that does the same.</p>
+<p>Peaks are cut as measured. A dip counts only as far as it survives 1-octave smoothing. Narrow dips are
+usually room cancellations that more power cannot fill, so boosting them wastes headroom. The filter model
+is the 8x8's own peak at 48 kHz, which the loopback walk of <code>sdwa5-dsp:filter-shapes</code> measured (<code>App\Filter\Biquad</code>).
+A boost has its poles at the band's frequency with the band's Q, so a band is wider than the RBJ peak of the
+same Q. Measure again after writing to verify the fit.</p>
+<p>The fit plot also draws the phase of the fitted bands together (<code>eq_phase</code>, degrees, ±180° on the ±18 dB
+scale), so the phase cost of a correction shows next to its magnitude.</p>
+<h2 id="measurements-sdwa5-dspmeasure">Measurements: <code>sdwa5-dsp:measure</code></h2>
+<p><code>sdwa5-dsp:measure</code> plays the device's test tone on some outputs through the bridge, records inputs of the
+interface and prints their levels and third-octave bands. With <code>--reference</code> it also prints the transfer
+function of every channel against the reference loopback. It is meant for checking the measurement chain, the
+8x8 and the speakers one output at a time. Every recording stays in <code>--dir</code> with a JSON file of its results,
+so it can be analysed again later. A running realtime analyzer hands the interface over to the recording and
+follows it (<a href="#realtime-analyzer">Realtime analyzer</a>), so its live capture never makes a take fail as busy.</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:measure out3 -c 1,2,6 --trim=-20             # pink noise on Out3 alone, Out8 keeps playing
+bin/console sdwa5-dsp:measure out7 -c 5,6 --relative=6             # a loopback against the reference loopback
+bin/console sdwa5-dsp:measure out3 -c 1,6 --reference=6            # delay, polarity and phase of Out3 at mic 1
+bin/console sdwa5-dsp:measure out7 -c 5 --signal=sine:100          # level of a 100 Hz sine
+bin/console sdwa5-dsp:measure -c 1 --signal=none                   # generator off: noise floor and hum
+bin/console sdwa5-dsp:measure -c 1,2,5,6 --wav=var/measure/stage1-loopback.wav   # no bridge needed
+</code></pre>
+<p>The argument names the outputs to play, and every other output is muted for the recording. Without it every
+output plays as set. One run does this:</p>
+<ol>
+<li>Takes the measurement lock, reads the device state from the bridge and plans the solo (see <a href="#solo">Solo</a>). Every frame of the setup
+and of the restore is built before the first write.</li>
+<li>Saves the restore to a file, pauses the gain riders, mutes the other outputs, sets the compressor of a trimmed output at ratio 1:1.0 to
+1:1.1 from +20 dB, trims the played ones and unmutes a played output that is muted. 0.2 s later it starts the
+test tone in a write of its own: with the tone in the same write, outputs about to be muted still played a
+burst of it (measured in the hall on 2026-12-17, <code>Playback::QUIET</code>).</li>
+<li>Waits until the device has taken these writes, fades the played outputs in over <code>--fade</code> seconds, lets the
+tone settle for <code>--settle</code> seconds and records <code>--seconds</code> from <code>--device</code>.</li>
+<li>Fades the played outputs out, switches the tone back to what it was and, 0.2 s later when the tone has died
+away, puts the gains, the compressors and the mutes back and starts the riders again. This also happens when the recording fails. Ctrl+C before or during the recording skips it
+and puts the device back.</li>
+<li>Prints the levels and the bands, with <code>--reference</code> also the transfer functions, and saves the recording
+and its JSON file in <code>--dir</code>. <code>state</code> in that file holds the settings of the 8x8 before the take.</li>
+</ol>
+<p><code>App\Measurement\Measurer</code> does the take and its analysis for the command and the editor. It holds two channels in memory
+at most, so that a long take with several mics fits PHP-FPM's memory limit.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c</code>, <code>--channels</code></td>
+<td>1</td>
+<td>inputs of the interface to record and analyse, counted from 1, for example <code>1,5,6</code></td>
+</tr>
+<tr>
+<td><code>-d</code>, <code>--device</code></td>
+<td><code>SDWA5_DSP_CAPTURE_DEVICE</code></td>
+<td>ALSA capture device, recorded as for the auto EQ (see <a href="#measurement">Measurement</a>)</td>
+</tr>
+<tr>
+<td><code>--signal</code></td>
+<td>pink</td>
+<td><code>pink</code>, <code>white</code>, <code>sine:&lt;Hz&gt;</code> or <code>none</code>. A sine takes the nearest of the device's 31 frequencies (20 Hz to 20 kHz in third octaves) and is refused more than 1/6 octave away from it. <code>none</code> switches the generator off, so whatever arrives at the analog inputs plays</td>
+</tr>
+<tr>
+<td><code>--trim</code></td>
+<td>0</td>
+<td>dB added to the gain of every played output except the reference. Each output is trimmed from its own gain and held within -60..+12 dB. A trimmed output at compressor ratio 1:1.0 runs at 1:1.1 from +20 dB for the recording, see <a href="#solo">Solo</a></td>
+</tr>
+<tr>
+<td><code>--allow-boost</code></td>
+<td>off</td>
+<td>needed for a positive <code>--trim</code></td>
+</tr>
+<tr>
+<td><code>--reference-output</code></td>
+<td>out8</td>
+<td>output that keeps playing, unmuted and untrimmed, so that every recording also holds its loopback. <code>none</code> plays the outputs given and nothing else. At the event pass <code>--reference-output=out7</code>, because OUT8 drives the Achenbach there</td>
+</tr>
+<tr>
+<td><code>--seconds</code></td>
+<td>10</td>
+<td>recording length in whole seconds, 2 at least</td>
+</tr>
+<tr>
+<td><code>--settle</code></td>
+<td>2</td>
+<td>seconds of tone before the recording</td>
+</tr>
+<tr>
+<td><code>--fade</code></td>
+<td>0.5</td>
+<td>seconds over which the played outputs, not the reference, step from -60 dB to their gain after the tone starts and back before it stops, in steps of 0.05 s, each taken by the device before the next. Without it the abrupt onset overshot the steady tone by 1 to 3.4 dB on the SKRAM in the hall (<code>tools/hall/pop-capture.php</code>, 2026-12-17). <code>0</code> for none. The wizard's device rig fades the same way</td>
+</tr>
+<tr>
+<td><code>--cal</code></td>
+<td>–</td>
+<td>mic calibration file for the first recorded channel, or <code>&lt;channel&gt;:&lt;file&gt;</code>. It can be given once per channel and corrects the bands only</td>
+</tr>
+<tr>
+<td><code>--relative</code></td>
+<td>–</td>
+<td>shows the other channels relative to this input</td>
+</tr>
+<tr>
+<td><code>--reference</code></td>
+<td>–</td>
+<td>input that records the reference loopback, recorded also when <code>--channels</code> lacks it. Every other recorded channel gets its transfer function against it, see <a href="#transfer-function">Transfer function</a></td>
+</tr>
+<tr>
+<td><code>--wav</code></td>
+<td>–</td>
+<td>analyses this recording instead of measuring, without the bridge. The JSON file is written only with <code>--save</code></td>
+</tr>
+<tr>
+<td><code>--save</code></td>
+<td><code>measure-&lt;time&gt;</code></td>
+<td>base name of the recording and its JSON file in <code>--dir</code>. An existing file is never overwritten</td>
+</tr>
+<tr>
+<td><code>--repeats</code></td>
+<td>–</td>
+<td>takes a set of this many takes named <code>&lt;save&gt;-r1</code>, <code>-r2</code> and so on, see <a href="#take-sets">Take sets</a>. Needs <code>--save</code>, and <code>--reference</code> for the comparison</td>
+</tr>
+<tr>
+<td><code>--reason</code></td>
+<td>–</td>
+<td>why a set has fewer than three takes</td>
+</tr>
+<tr>
+<td><code>--restore</code></td>
+<td>–</td>
+<td>replays the restore file a crashed measurement left behind and stops, see <a href="#restore">Restore</a></td>
+</tr>
+<tr>
+<td><code>-s</code>, <code>--socket</code></td>
+<td><code>SDWA5_DSP_BRIDGE_SOCKET</code> or <code>var/bridge.sock</code></td>
+<td>bridge socket</td>
+</tr>
+<tr>
+<td><code>--dir</code></td>
+<td><code>var/measure</code></td>
+<td>directory for recordings and results</td>
+</tr>
+</tbody>
+</table>
+<p>Symfony Console reads <code>-c=1,5,6</code> as <code>=1,5,6</code>. Write <code>-c 1,5,6</code> or <code>--channels=1,5,6</code>.</p>
+<h3 id="take-sets">Take sets</h3>
+<p><code>--repeats=3 --save=tops-before --reference=6</code> takes a set (<code>App\Measurement\MeasureSet</code>): one countdown, then the takes
+under one measurement lock. A set leaves these files, never overwrites one and never deletes one:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;set&gt;-8x8.bin</code></td>
+<td>the 8x8 before the first take</td>
+</tr>
+<tr>
+<td><code>&lt;set&gt;-rN.wav</code>, <code>&lt;set&gt;-rN.json</code></td>
+<td>recording and result of take N</td>
+</tr>
+<tr>
+<td><code>&lt;set&gt;-rN.context.json</code></td>
+<td>CPU temperature and load before and after, the mixer, and from the Event page also event, mic places, amplifier, note, tuning session and the DCX2496's sha256</td>
+</tr>
+<tr>
+<td><code>&lt;set&gt;.set.json</code></td>
+<td>takes, verdict, warnings, flag and note</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The verdict (<code>App\Measurement\Agreement</code>) compares the takes per mic in third-octave bands from 40 Hz to 16 kHz, each
+band against the reference input, so that a change of the noise itself cancels. Bands more than 12 dB below the
+loudest one do not count. The set is accepted when no band differs by more than 1 dB between two takes.</li>
+<li>Takes of 10 s often differ by more than that at 40 to 50 Hz, so a set takes 20 s.</li>
+<li>The 8x8 is read again after every take. A setting that changed ends the set with an error that names it. A set that
+ended early keeps its takes and has no verdict.</li>
+<li>Fewer than three takes need <code>--reason</code>. A set is refused before any sound when a file of its name exists or the disk
+lacks room for it.</li>
+<li>The command exits 1 when the set is not accepted or ended early.</li>
+</ul>
+<h3 id="solo">Solo</h3>
+<ul>
+<li>Linked outputs play together. Asking for <code>out2</code> plays Out1 and Out2 when the two are linked, and the command
+says so. Every member gets its own mute and gain frame.</li>
+<li>A played output that is muted plays for the recording and is muted again afterwards.</li>
+<li>At compressor ratio 1:1.0, the factory setting, the 8x8 applies every output gain but 0 dB more strongly
+than set and adds the spectrum mirrored at 24 kHz (<a href="../../../dsp/measurements.html#output-gain-at-compressor-ratio-110">Measurements</a>).
+A trim at -20 dB would act as -23.4 dB and lift the top octave by several dB. So a trimmed output at 1:1.0
+runs at 1:1.1 from +20 dB for the recording, which never compresses below the output ceiling and keeps the
+gain exact, and it gets its own compressor back afterwards. The command says so in a note.</li>
+<li>A linked reference output is refused, and so is a reference output among the played ones.</li>
+<li>Warnings name what can make a recording misleading. These are a played output without a routed input, a
+compressor on a played output, a played output at 1:1.0 whose own gain is not 0 dB, an output group or the
+sub control that mutes or lowers a played output, an Aux that takes inputs and is not muted, a test tone that
+was already on, and a reference output that is not flat (PEQ, HPF, LPF, compressor, a gain off 0 dB at 1:1.0,
+delay or inverted phase).</li>
+</ul>
+<h3 id="levels-and-bands">Levels and bands</h3>
+<ul>
+<li>The analysis leaves out the first 100 ms of every recording. The UMC1820 sometimes starts a capture with a
+click shorter than 5 ms, up to -16 dBFS on a line input that is silent afterwards, which would spoil the
+levels of quiet inputs.</li>
+<li>The levels are in dBFS. The table shows RMS, peak, the crest factor (peak minus RMS) and the samples at full
+scale (|x| ≥ 0.9999). A full-scale sine reads -3.01 dBFS RMS. Silence reads &quot;silent&quot;, which is -200 dB in
+the JSON file. A warning names every input that clipped or delivers digital silence.</li>
+<li>The bands are the 31 third octaves of the test tone from 20 Hz to 20 kHz. They come from a Welch power
+spectrum with a 65536-point FFT (Hann window, 50 % overlap), so that the 20 Hz band gets enough bins. Their
+powers add up to the RMS level of everything between 17.8 Hz and 22.4 kHz.</li>
+<li><code>--relative</code> shows the difference to that input, for the RMS in the level table and per band in the band
+table. The difference between two inputs includes the difference of their preamp gains, so compare two
+outputs recorded on the same pair of inputs.</li>
+<li>The JSON file holds the settings of the run (signal, played outputs, reference output, trims, notes,
+warnings, seconds, settle) and per channel the levels, the calibration file and the bands, rounded to
+0.01 dB.</li>
+</ul>
+<h3 id="transfer-function">Transfer function</h3>
+<p><code>--reference</code> names the input that records the reference output's loopback, for example IN6 for Out8. The
+reference has to be one of at least two recorded channels. Every other channel then gets its transfer function
+against it, on a live recording and on a <code>--wav</code> file alike. The interface records both inputs with one clock,
+so no drift correction is needed.</p>
+<ul>
+<li>The analysis is a dual-channel FFT (<code>App\Measurement\TransferFunction</code>). Welch's method with Hann windows and
+50 % overlap gives the auto spectra Gxx and Gyy and the cross spectrum Gxy. The transfer function is
+H = Gxy / Gxx and the coherence is γ² = |Gxy|² / (Gxx · Gyy). Both signals of a segment go through one
+complex FFT.</li>
+<li>The first pass uses 65536 points and finds the whole-sample lag from the peak of the cross correlation with
+SCOT weighting, Gxy / √(Gxx · Gyy), within ±682 ms. Unlike H it does not raise the bins above a low-passed
+way's band, where a weak mic records only noise. The second pass shifts the reference by that lag and computes H and γ² with 16384 points, which gives
+bins of 2.9 Hz. It averages up to 32 segments, about 2.8 s of the recording, and refuses fewer than 8,
+because the coherence of a few segments reads too high. A recording of 2 s is enough for a lag up to about
+350 ms.</li>
+<li>The delay is the peak of the envelope of the analytic impulse response. Every bin counts by its coherence, so
+bins without signal add no noise. The envelope is evaluated on a grid of 1/8 sample around the peak and
+refined with a parabola. Without a peak at least 20 dB above the envelope's median there is no delay. The
+delay covers everything between the two inputs, which means the output path past the loopback, any delay set
+on the output, the processors and amplifiers in the chain and the air.</li>
+<li>The polarity comes from the phase of the analytic impulse response at the peak. It reads normal within ±45°
+of 0°, inverted within ±45° of 180° and unclear otherwise. For a way that is coherent over fewer than
+3 octaves, the command adds a note. There the peak gives the group delay of that band, and the way is aligned
+by its phase in the crossover region instead.</li>
+<li>The phase leaves out the measured delay, so a pure delay reads 0° at every frequency. Without a delay it leaves
+out the whole-sample lag.</li>
+<li>The bands are the third octaves of the level bands. Each gives the power mean of |H| in dB, the phase of the
+coherence-weighted mean of H/|H| and the mean γ². A band's phase is hidden below a mean γ² of 0.5.</li>
+<li>The summary names the widest run of adjacent bands with γ² of 0.5 or more as the coherent range, which is the
+band a way plays in, and the mean γ² inside it.</li>
+<li>A reference that clips or is silent gives a warning and no transfer functions, while the levels and the bands
+still count. A reference below -50 dBFS RMS gives a warning, since the interface noise then lowers the
+coherence.</li>
+<li>The magnitude includes the difference between the preamp gains of the two inputs, like <code>--relative</code>. Compare
+outputs recorded on the same pair of inputs.</li>
+<li>The JSON file names <code>reference_input</code> and holds per channel a <code>transfer</code> with the lag, the delay in samples
+and in ms, the delay the phase leaves out (<code>aligned</code>), the onset, the polarity, the phase and the ratio of the
+peak, the mean coherence, the coherent range, the segments, the warnings and the bands.</li>
+<li>The onset is the first envelope maximum within 6 dB of the peak, searched up to 20 ms before it, in whole
+samples. It differs from the delay where a reflection outweighs the direct sound, as on a Bose 301 whose
+strongest arrival came 7 ms after the direct sound (<a href="../../../dsp/measurements.html#home-laptop-rig-2026-12-08">home laptop rig</a>).</li>
+<li>The FFT runs in plain PHP. <code>sdwa5-dsp:measure</code> and <code>sdwa5-dsp:autoeq</code> switch PHP's JIT on at their start
+(<code>App\Measurement\Jit</code>), which makes it about twice as fast where the JIT is set to <code>off</code> with a buffer, as
+in <code>.ddev/php/jit.ini</code>. One pair of a 10 s recording then takes about 2 s in ddev.</li>
+</ul>
+<h3 id="restore">Restore</h3>
+<p><code>sdwa5-dsp:measure</code>, <code>sdwa5-dsp:autoeq</code> and the Auto EQ page share one restore:</p>
+<ul>
+<li>Before the setup, the frames that put the device back and the settings of the paused gain riders are saved
+to <code>&lt;socket&gt;.measure.restore.json</code> (<code>var/bridge.measure.restore.json</code> by default). A measurement whose
+restore file cannot be saved does not start.</li>
+<li>The restore also runs when the setup writes fail or time out, since the bridge still applies a write whose
+client has gone.</li>
+<li>When the device drops off or the bridge restarts, the restore waits up to 30 s for the connection and sends the
+frames again, also when the device connected again during the write. Sending them twice is safe, because they carry
+absolute values. The riders start again even when the device stays gone, as long as the bridge runs.</li>
+<li>Only a restore that the device has taken deletes the file. The error then names both failures when the
+recording failed as well.</li>
+</ul>
+<p>While a restore file is there, no measurement starts and the error names the file, because the next snapshot
+would take the device as it was left for the original. Once the device is connected again, replay the file:</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:measure --restore        # prints what it put back, or &quot;Nothing to restore.&quot;
+</code></pre>
+<p>The editor's footer shows a red notice with the start time of the cut-off measurement and the button &quot;Put the device
+back&quot;, which does the same (<code>POST /api/measuring/restore</code> with that <code>time</code>), but waits only 5 s for a lost device. The
+replay also undoes a mute or tone set by hand since then. A closed terminal or a dropped <code>ssh -t</code> ends a measurement
+like Ctrl+C: the device is put back, or the file stays when it is not reachable.</p>
+<p>Deleting the file instead keeps the device as it is. After a crash of the bridge, start it first, since the
+replay goes through it.</p>
+<p>Ctrl+C or SIGTERM sets a flag that the settle and the wait for the device check every 0.1 s. The recording then
+does not start, a recording that ends after the signal is dropped, and the restore runs without waiting for
+another signal.</p>
+<h3 id="mic-matching-sdwa5-dspmic-match">Mic matching: <code>sdwa5-dsp:mic-match</code></h3>
+<p><code>sdwa5-dsp:mic-match</code> turns a matching take into calibration files that bring further mics onto one mic. In the
+take all mics record the same noise with their capsules side by side, for example take 0 of the hall
+(<a href="../../../dsp/hall-rig.html">Hall rig</a>).</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:measure -c 1,2,3,6 --reference=6 --relative=1 --save=match
+bin/console sdwa5-dsp:mic-match var/measure/match.json        # files/calibration/match-in2.txt and -in3.txt
+bin/console sdwa5-dsp:measure -c 1,2,3,6 --reference=6 --cal=2:files/calibration/match-in2.txt --cal=3:files/calibration/match-in3.txt
+bin/console sdwa5-dsp:tune start --rig=device --mic-channel=1,2,3 --cal=2:files/calibration/match-in2.txt --cal=3:files/calibration/match-in3.txt --group=…
+</code></pre>
+<ul>
+<li>The reference mic is <code>--relative</code>, by default the take's <code>--relative</code>, else input 1. The take's reference
+loopback is no mic and gets no file.</li>
+<li>A file holds per third-octave band the further mic's level minus the reference mic's, as &quot;frequency dB&quot; lines.
+<code>--cal</code> subtracts it from the bands, so the further mic then reads as the reference mic. A reference mic with a
+calibration of its own passes it on.</li>
+<li>A band is left out where either mic reads silence or lacks the band, and, with <code>--reference</code> in the take,
+where either mic's coherence against the loopback stays below γ² 0.5. <code>--cal</code> interpolates over such a gap and
+holds the outermost kept band beyond the ends.</li>
+<li>A further mic that the take already corrected with <code>--cal</code> gets no file, nor does one with fewer than two usable
+bands. The command then exits 1.</li>
+<li>The files are named <code>&lt;take&gt;-in&lt;input&gt;.txt</code> in <code>--dir</code> (<code>files/calibration/</code> by default, tracked in git). They are
+read only, and the command refuses to overwrite one, because takes name them. It prints them
+with the bands left out, the largest correction per mic and the <code>--cal</code> options.</li>
+<li><code>sdwa5-dsp:tune</code> and <code>sdwa5-dsp:autoeq</code> take the same <code>--cal</code> options and correct each mic before the mics are
+averaged (<a href="#several-mics">Several mics</a>).</li>
+</ul>
+<h2 id="filter-shapes-sdwa5-dspfilter-shapes">Filter shapes: <code>sdwa5-dsp:filter-shapes</code></h2>
+<pre><code class="language-bash">bin/console sdwa5-dsp:filter-shapes out7 --input=5 --reference-output=out6 --reference=6
+bin/console sdwa5-dsp:filter-shapes out7 --input=5 --reference=6 --cases=peq,hpf
+</code></pre>
+<p>The command walks filter settings on one output and measures each one over the output's loopback against a
+reference loopback. Both outputs play pink noise alone, and the other outputs are muted as in <code>sdwa5-dsp:measure</code>.
+The first recording takes the output as set, and every later setting is divided by it, which leaves that setting's
+own magnitude and phase. Each setting is then compared with the filter model in <code>App\Filter</code>. <code>--cases</code> takes <code>all</code>,
+the groups <code>timing</code>, <code>peq</code>, <code>hpf</code> and <code>lpf</code>, or single case ids such as <code>peak-1k,hpf-lk24</code>. The tone, the gains and
+every changed filter value are put back afterwards, also after Ctrl+C. The JSON in <code>var/measure/</code> keeps the points
+of every setting, and <code>tests/fixtures/filter-shapes.json</code> was taken from a walk of Out7 on 2026-09-30.</p>
+<h2 id="realtime-analyzer">Realtime analyzer</h2>
+<p>The editor tab Analyzer shows the spectrum of one or more mic inputs (RTA) and, with a reference input, the live
+transfer function mic/reference of each: magnitude, phase and coherence, with a delay finder and the polarity per
+mic, and the average over the chosen mics. The tuning wizard links to it.</p>
+<p>On a card with a &quot;Capture Source&quot; mixer control, such as a laptop's internal, headset and front mic, the capture
+form selects it (<code>GET</code>/<code>POST /api/analyzer/source</code>, <code>App\Measurement\CaptureSource</code> through <code>amixer</code>). It is a
+setting of the whole card, so measurements on that card record the same source.</p>
+<p>Start runs one detached <code>arecord</code> on the board into <code>var/analyzer/live.wav</code> that records every chosen mic input
+(up to 8, typed as <code>1, 2, 3</code>) and the reference together, for at most 600 s, and one frame
+worker <code>sdwa5-dsp:analyzer-worker</code> under <code>nice 10</code> (<code>App\Measurement\Analyzer</code>, files in <code>var/analyzer/</code>), pinned
+with <code>taskset</code> to the CPUs of <code>SDWA5_DSP_WORKER_CPUS</code> when set (<code>2-4</code> on the VIM3, an invalid list pins nothing),
+and with the JIT on where the CLI opcache allows it (<a href="https://github.com/SdWa5/dsp/blob/main/docs/vim3.md#compute">vim3.md</a>). Every
+other recording hands the interface over when it starts (<code>RecorderFactory::create()</code> → <code>Analyzer::follow()</code>): the
+analyzer's <code>arecord</code> ends, so a take never finds the interface busy, and the worker reads the take's WAV file
+instead. The tab shows &quot;Following take&quot;, shows an error when the take lacks one of the analyzer's mic or
+reference inputs, and shows &quot;Take ended&quot; once the file is unchanged for 10 s. It keeps polling, so the next take shows by
+itself; the analyzer's own capture resumes only on Start. A recording outside <code>RecorderFactory</code>, such as
+<code>tools/hall/pop-capture.php</code>, cannot hand over: it refuses to start before any write while the live capture runs
+(<code>Analyzer::refuseWhileLive()</code>), names the Stop button and <code>POST /api/analyzer/stop</code>, and never stops it.</p>
+<p>&quot;Follow measurements&quot; (<code>POST /api/analyzer/follow</code>, kept in <code>var/analyzer/follow.json</code> across Stop) makes the
+analyzer follow every take: an idle analyzer starts by itself with the take's device, mics and reference
+(<code>RecorderFactory::create()</code> passes them), and an idle tab watches <code>GET /api/analyzer</code> every 2 s and shows it. It
+shows every mic of the newest take, since the take's WAV holds every recorded channel; the take list chooses
+another take (<code>POST /api/analyzer/select</code>), and the mic toggles choose among its mics. Once no
+<code>*.measure.lock</code> next to the bridge socket is held (read from <code>/proc/locks</code>, never taken) and the newest take has
+not grown for 5 s, longer than the 1 s between the shots of a laptop-rig run, it resumes its own capture of Start,
+or ends when it had none. A phone capture joins by calling <code>Analyzer::follow()</code> once it records under the
+measurement lock. The worker and its arecord start while the take holds the session and measurement locks, and
+inherit none of them: every lock (<code>FileLock::acquire()</code>, the DCX port lock) and the DCX and 8x8 device handles open
+close-on-exec, because a flock lasts in every process that holds its descriptor.</p>
+<p>A laptop-rig take writes <code>&lt;name&gt;.play.wav</code> and has no
+reference input, so while following it the worker uses the same frames of the played signal, summed over its
+channels, as the reference. aplay's start offset of some 0.1 s stays as the delay; Find delay removes it. The played signal already passed the simulated device, so the curves show
+speaker and room. The
+worker reads the newest samples (<code>WavTail</code>) once per interval and writes one frame (<code>AnalyzerFrame</code>) to
+<code>frame.json</code>: per mic and fractional-octave band the mic power, the reference power and the cross spectrum
+conj(ref)·mic, plus that mic's last found delay and its sign, and once per frame a sequence number, the settings
+it used and its compute time. Mics with the same removed delay share one reference window and its FFT
+(<code>AnalyzerFrame::computeMany()</code>), so a frame costs one FFT per mic plus one per distinct delay. A poll of <code>GET /api/analyzer/frame</code> hands its settings to the worker (<code>settings.json</code>) and
+returns the newest frame, so any number of browsers costs one FFT per interval; with two browsers the last poll's
+settings win. The browser (<code>assets/lib/analyzer.js</code>) skips a frame it has seen or of older settings, averages the
+sums of every mic over frames in one pass (<code>MicAverager</code>) and derives the curves. H = Sxy/Sxx, coherence
+|Sxy|²/(Sxx·Syy). Load on the VIM3:
+<a href="https://github.com/SdWa5/dsp/blob/main/docs/vim3.md#realtime-analyzer-load">vim3.md</a>, measured times: <a href="https://github.com/SdWa5/dsp/blob/main/docs/vim3.md#compute">vim3.md</a>.</p>
+<p>Every fourth frame the worker searches the delay of one mic (<code>DelaySearch</code>), the mics in turn, independent of the
+FFT size: a linear cross correlation of the newest 16384 mic frames against the newest 32768 reference frames. So
+the search costs the same for any number of mics, and with three mics each is searched every twelfth frame. The
+frames between show each mic's last result of the same take and reference. Find delay takes each mic's delay and
+sends them with every poll (<code>delays=1:100,2:300</code>); the server works as a delay line per mic and reads the
+reference window that many frames earlier than that mic's window. Both windows then hold the same content at any
+FFT size, and each mic's phase shows what is left after its own time of flight. A mic earlier than its reference
+is not searched.</p>
+<table>
+<thead>
+<tr>
+<th>Search range</th>
+<th>Delay</th>
+<th>Distance at 343 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 16384 frames at 48 kHz</td>
+<td>0 to 341 ms</td>
+<td>0 to 117 m</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FFT size, window, bands per octave</td>
+<td>server, per poll</td>
+<td>4096 to 65536; hann, blackman-harris, flattop, rect; 1/3 to 1/48</td>
+</tr>
+<tr>
+<td>Averaging</td>
+<td>browser</td>
+<td>exponential (weight of the newest), fixed count, none; mic, reference and transfer magnitude show mean ± SD of the averaged frames as a shaded band (weighted SD for exponential)</td>
+</tr>
+<tr>
+<td>Update interval, frequency and level range, traces</td>
+<td>browser</td>
+<td></td>
+</tr>
+<tr>
+<td>Per mic: shown, in the average</td>
+<td>browser, kept per browser (<code>analyzer.mics</code> in localStorage)</td>
+<td>all shown and in the average by default</td>
+</tr>
+<tr>
+<td>Spectrogram source</td>
+<td>browser</td>
+<td>average or one mic</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/analyzer</code></td>
+<td>–</td>
+<td>running, device, mics, mic (the first), reference, remaining s, capture devices</td>
+</tr>
+<tr>
+<td><code>POST /api/analyzer/start</code></td>
+<td><code>{&quot;device&quot;, &quot;mics&quot;: [1, 2, 3], &quot;reference&quot;}</code>, 1 to 8 different inputs, reference null for the RTA alone and none of the mics; <code>&quot;mic&quot;: 1</code> stands for <code>&quot;mics&quot;: [1]</code></td>
+<td>status</td>
+</tr>
+<tr>
+<td><code>POST /api/analyzer/stop</code></td>
+<td>–</td>
+<td>status</td>
+</tr>
+<tr>
+<td><code>POST /api/analyzer/follow</code></td>
+<td><code>{&quot;on&quot;: true}</code></td>
+<td>status with follow, takes, selected, shot_gap</td>
+</tr>
+<tr>
+<td><code>POST /api/analyzer/select</code></td>
+<td><code>{&quot;source&quot;, &quot;mics&quot;}</code> of a listed take, <code>&quot;mic&quot;</code> for one, neither for all its mics</td>
+<td>status, 400 for another take or input</td>
+</tr>
+<tr>
+<td><code>GET /api/analyzer/frame?size&amp;window&amp;per_octave&amp;delay&amp;delays&amp;interval</code></td>
+<td>delay for every mic, delays per input (<code>1:100,2:300</code>) instead</td>
+<td><code>{&quot;frame&quot;: {freqs, mics: [{input, mic, ref, re, im, rms, delay, polarity}], seq, settings, compute_ms, running}}</code>, null before the first, and <code>status</code>; 409 without a capture</td>
+</tr>
+</tbody>
+</table>
+<h3 id="several-mics-and-their-average">Several mics and their average</h3>
+<p>With several mics the plots show each mic as a thin trace in its own colour, one line style per curve (spectrum
+dashed, transfer magnitude and phase solid, coherence dotted), and the average over the mics chosen for it as bold
+traces in the curve colours, with the SD over the averaged frames shaded around it. One mic looks as before. Per
+mic two toggles under the legend choose whether it shows and whether it is part of the average; both start on,
+and the choice is kept per browser. The reference shows once, as part of the average.</p>
+<p>The average is a power average per band over the chosen mics, computed in the browser from each mic's band sums
+after the frame averaging (<code>combine()</code> in <code>assets/lib/analyzer.js</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Curve</th>
+<th>Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spectrum (RTA)</td>
+<td>10·log10 of the mean of the mics' powers |X|²</td>
+</tr>
+<tr>
+<td>Transfer magnitude</td>
+<td>10·log10 of the mean of |H|² = |Sxy|²/Sxx²</td>
+</tr>
+<tr>
+<td>Coherence</td>
+<td>mean of the mics' coherences</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>10·log10 of the mean of the reference powers</td>
+</tr>
+<tr>
+<td>Phase, delay</td>
+<td>not defined for an average; the phase plot shows the mics only</td>
+</tr>
+</tbody>
+</table>
+<p>A mean of powers, not of dB, keeps a deep notch at one position from pulling the average down further than the
+energy it lacks, as in the spatial averaging of the professional tools. The level to target reads the same power
+average.</p>
+<h3 id="professional-baseline">Professional baseline</h3>
+<p>The analyzer aims at the practice of professional dual-channel tools such as Smaart and SysTune. The pro column
+follows their published feature sets and is not measured here. Open rows are TODOs under &quot;Realtime analyzer&quot;.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Professional practice</th>
+<th>sdwa5-dsp</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer function, coherence</td>
+<td>Averaged cross spectrum (H1), coherence per band</td>
+<td>Sxy, Sxx, Syy averaged in the browser</td>
+<td>done (1.31.0)</td>
+</tr>
+<tr>
+<td>Delay compensation</td>
+<td>Reference delay line; delay search separate from the display FFT</td>
+<td>Delay line; search over 0 to 341 ms every fourth frame</td>
+<td>done (1.37.0)</td>
+</tr>
+<tr>
+<td>Delay tracking</td>
+<td>Repeated search, optionally applied by itself</td>
+<td>Applied on Find delay</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Delay resolution</td>
+<td>Fractional samples</td>
+<td>Whole samples, 20.8 µs at 48 kHz</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Time windows</td>
+<td>Multi-time-window: long windows low, short windows high</td>
+<td>One window for all bands</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Impulse response</td>
+<td>Live impulse response and ETC view</td>
+<td>none</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Coherence blanking</td>
+<td>Magnitude hidden below a coherence threshold</td>
+<td>none</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Spectrograph</td>
+<td>RTA over time</td>
+<td>Mic spectrum of the last 20 s under the RTA, one row per frame</td>
+<td>done (1.67.0)</td>
+</tr>
+<tr>
+<td>Several measurements</td>
+<td>Several mic/reference pairs, a spatial average, stored traces as overlays</td>
+<td>Up to 8 mics against one reference in one capture, each with its own delay, and their power average; no overlays</td>
+<td>mics done (1.69.0), overlays open</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spectrogram">Spectrogram</h3>
+<p>Directly below the spectrum plot the spectrogram shows the spectrum of the last 20 s, newest row on top:
+frequency on the plot's log axis and margins, so each column sits under the same frequency, and the level as
+colour on the view's level range, with a colour bar in dB below. Each new frame gives one row of its raw,
+unaveraged band powers, from the own capture or a followed take alike, so it costs no capture or FFT of its own.
+With several mics a row is the power average of the mics in the average (all of them while none is), or the one
+mic chosen under &quot;Spectrogram of&quot; in the view; another choice clears the image.
+A row is as tall as the frames since the last one (seq) times the interval, so a missed poll leaves no gap in
+time. A row is drawn alone, by shifting the image and putting one pixel row on top; the whole image is redrawn
+only on resize, a changed range and when shown again. While the browser tab or the Analyzer page is hidden,
+rows are only kept. Start and another take or input in the take list clear it; a changed band resolution
+keeps the older rows with their own bands. &quot;Spectrogram&quot; in the view hides it. The code is
+<code>assets/lib/spectrogram.js</code>; one <code>Waterfall</code> draws one row source.</p>
+<h3 id="level-to-target">Level to target</h3>
+<p>The Analyzer card &quot;Level to target&quot; sums the averaged mic power (the power average of the mics in the average,
+or of all mics while none is) over a band (default 500 to 4000 Hz, above the
+fan noise) and shows it against a target in dBFS: the deviation in dB, ▼ to turn down, ▲ to turn up, and ✓ in
+green inside the OK zone (± tolerance). It reads while the analyzer runs, for turning an amp knob or TV volume to
+a level (<code>bandLevel()</code> and <code>meterReading()</code> in <code>assets/lib/analyzer.js</code>).</p>
+<h2 id="measurement-state-light">Measurement state light</h2>
+<p>A round light right of the editor menu is red and pulses with &quot;Measuring: keep quiet&quot; while a test signal plays
+or a take records: takes, noise captures, Auto EQ and tuning shots and <code>measure</code>, started from the editor or the
+CLI. It is amber with &quot;Analyzer listening (holds the audio interface)&quot; while only the realtime analyzer's live
+capture runs, green when idle and grey while the board does not answer. A take beside a listening analyzer stays
+red and its text names both; &quot;Follow measurements&quot; alone holds nothing and shows nothing. A take with a dead
+speaker or amp still shows red, so nobody talks into a noise take.</p>
+<p>It polls <code>GET /api/measuring</code> once a second (<code>App\Measurement\MeasurementState</code>): <code>measuring</code> while a
+<code>*.measure.lock</code> next to the bridge socket is held or an <code>arecord</code> other than the analyzer's own runs, <code>listening</code>
+while the analyzer's own capture runs (<code>Analyzer::livePid()</code>), and <code>captures</code> with every <code>arecord</code> from <code>/proc</code>,
+each with <code>analyzer</code> true for the live capture. <code>describeMeasuring()</code> in <code>assets/lib/measuring.js</code> picks the light.</p>
+<h2 id="countdown-before-takes-sdwa5-dspcountdown">Countdown before takes: <code>sdwa5-dsp:countdown</code></h2>
+<pre><code class="language-bash">bin/console sdwa5-dsp:countdown set lead=30 end=on        # stored for the editor and every command
+bin/console sdwa5-dsp:countdown show
+bin/console sdwa5-dsp:countdown test                      # plays it once, also with a lead of 0
+bin/console sdwa5-dsp:countdown start --name=tec-4        # before a script's first take; &quot;end&quot; after its last
+bin/console sdwa5-dsp:measure out3 -c 1,6 --lead=10 --chime=none --no-overlay
+</code></pre>
+<p>Before a take or run the board counts down, so the person measuring can leave the room, and every open editor page
+shows the run. It applies to <code>tune take</code>, <code>tune run</code> and the measuring steps of the tuning wizard (CLI and Tuning
+page, once per step), <code>measure</code>, the Auto EQ page's recordings and <code>tools/hall/take-ways.sh</code>. The settings live in
+<code>var/countdown/settings.json</code> (<code>App\Countdown\CountdownSettings</code>) and are set in the countdown card of the Tuning
+and Auto EQ pages, <code>POST /api/countdown</code> or <code>countdown set</code>; the console options <code>--lead</code>, <code>--chime</code>,
+<code>--chime-outputs</code>, <code>--chime-trim</code>, <code>--[no-]speech</code>, <code>--[no-]end-chime</code> and <code>--[no-]overlay</code> override them for one call.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lead</code></td>
+<td>0</td>
+<td>Seconds of countdown, 0 = off: neither sound nor overlay</td>
+</tr>
+<tr>
+<td><code>gaps</code></td>
+<td>15,8,4,2,1</td>
+<td>Seconds between the chimes, counted back from the start (the hall's pattern); every third chime and the last are loud</td>
+</tr>
+<tr>
+<td><code>via</code></td>
+<td><code>pa</code></td>
+<td><code>pa</code>: the 8x8's sine test tone on the PA; <code>board</code>: the chime file on the board's own ALSA output; <code>none</code>: overlay only</td>
+</tr>
+<tr>
+<td><code>outputs</code>, <code>trim</code>, <code>sine</code></td>
+<td>all, −30 dB, 1 kHz</td>
+<td>PA chime outputs, trim on their gains and tone; trim and tone are first guesses until a listen in the hall</td>
+</tr>
+<tr>
+<td><code>loud</code>, <code>quiet</code></td>
+<td>0, −6 dB</td>
+<td>Level of the loud and the quiet chime</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td>off</td>
+<td>Speaks the seconds left with <code>espeak-ng</code> or <code>spd-say</code> on the board's output; unavailable without either</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>off</td>
+<td>Two loud chimes after the take</td>
+</tr>
+<tr>
+<td><code>playback</code></td>
+<td><code>default</code></td>
+<td>ALSA device of the board's output, for <code>board</code> and the speech</td>
+</tr>
+<tr>
+<td><code>visual</code>, <code>size</code>, <code>vibrate</code></td>
+<td>on, normal, on</td>
+<td>The overlay, its digits (<code>huge</code> fills the screen) and a phone vibration on the last 5 s (<code>navigator.vibrate</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The PA chimes run as a measurement (<code>PaChimes</code> through <code>Playback</code>): under the measurement lock, with the restore
+file, the riders paused, the outputs held at the fade floor ahead of the tone, and the 8x8 put back exactly. They
+never start while a recording runs (409).</p>
+<p><strong>Overlay.</strong> The process that counts down writes <code>var/countdown/state.json</code> (<code>CountdownState</code>): phase <code>countdown</code>,
+then <code>measuring</code> with the take's expected length where known (<code>measure</code>, Auto EQ, the device rig), then <code>done</code> for
+4 s. <code>GET /api/measuring</code> adds it as <code>countdown</code>, so the state light's poll feeds the overlay
+(<code>countdownoverlay_controller.js</code>, <code>overlayView()</code> in <code>assets/lib/countdown.js</code>): blue &quot;Leave the room&quot;, orange
+&quot;Quiet please&quot; over the last 10 s, red &quot;Measuring: keep quiet&quot; with the recording seconds left, green &quot;Done&quot;, grey
+&quot;Cancelled&quot;. A state whose process is gone, or 60 s past its expected end, counts as none.</p>
+<p><strong>Cancel.</strong> The overlay's Cancel sends <code>POST /api/countdown/cancel {&quot;id&quot;}</code>, which writes the run's id to
+<code>var/countdown/cancel</code>. The measuring process watches it through its <code>Interrupt</code> (<code>Interrupt::watch()</code>), the same
+flag Ctrl+C sets: a countdown stops before the take plays and a running take stops the way Ctrl+C stops it, with
+the 8x8 put back by <code>Playback</code>. Neither the countdown nor a take writes the DCX2496 (the rigs skip it), so a cancel
+leaves it as it is; in <code>take-ways.sh</code> it stays as the script's last mute write left it.</p>
+<h2 id="system-tuning-sdwa5-dsptune">System tuning: <code>sdwa5-dsp:tune</code></h2>
+<pre><code class="language-bash">bin/console sdwa5-dsp:tune take out1 out2 out1,out2 --rig=laptop --playback=plughw:CARD=PCH,DEV=0 \
+    --device=plughw:CARD=PCH,DEV=0 --mic-channel=1 --save=pair
+bin/console sdwa5-dsp:tune set outputs.1.phase=true outputs.1.delay=12
+bin/console sdwa5-dsp:tune start --rig=laptop --group=low:out1 --group=high:out2
+bin/console sdwa5-dsp:tune check --expect=out1:low,out2:high
+bin/console sdwa5-dsp:tune align low high
+bin/console sdwa5-dsp:tune edit align outputs.1.delay=6
+bin/console sdwa5-dsp:tune apply align
+bin/console sdwa5-dsp:tune verify align
+bin/console sdwa5-dsp:tune gains
+bin/console sdwa5-dsp:tune eq low
+bin/console sdwa5-dsp:tune level low high --offset=0
+bin/console sdwa5-dsp:tune phase low high
+bin/console sdwa5-dsp:tune system
+bin/console sdwa5-dsp:tune revert   # or keep, which ends the session with its changes
+</code></pre>
+<p>The command tunes groups of outputs in steps. Every step measures, proposes changes with their predicted effect,
+writes them only after a confirmation (<code>--yes</code> skips it), and measures again against the prediction.</p>
+<h3 id="take-series-tune-run">Take series: <code>tune run</code></h3>
+<pre><code class="language-bash">bin/console sdwa5-dsp:tune run out1 out2 out1,out2 --rig=laptop --playback=plughw:CARD=PCH,DEV=0 \
+    --device=plughw:CARD=PCH,DEV=0 --level=-15 --save='dev-{speakers}-{mic}-a3-{seed}' \
+    --cells=bose:headset,notebook:internal --seeds=1,2,3 --floor=headset:&lt;quiet take&gt; \
+    --fan-fifo=var/home-rig-fan.fifo
+</code></pre>
+<p><code>run</code> takes the same shots in every speaker × mic cell of the laptop codec (<code>MixerCell</code>, card <code>PCH</code>) and seed,
+unattended. Per take it runs the fans at full for <code>--settle</code> seconds (60), then low, sets the cell, listens to the
+room for 3 s, takes, listens again and returns the fans to full. The loudest 0.5 s block per octave of both listens
+and the take's lead noise are compared with the mic's floor, the per-octave minimum of the <code>--floor</code> takes and of
+every clean take so far; without <code>--floor</code> the first take sets it. More than 6 dB in one octave from 250 Hz to
+4 kHz is disturbed (<code>RoomNoise::DISTURBED_DB</code>, provisional): the take's files are kept with the suffix
+<code>.DISTURBED-room-noise-&lt;try&gt;</code> and the take runs again after <code>--wait</code> seconds (120), at most <code>--retries</code> times (3).
+The listens are stored as <code>&lt;take&gt;.room-before.wav</code> and <code>.room-after.wav</code>, the readings and the verdict under <code>room</code>
+in the take context. A take that exists is skipped, a dead take is logged and the run goes on. The end is a table
+per take; the exit code is 1 when a take ended disturbed or dead. Fans need <code>fan-ctl</code> of
+<code>bestcodename/clevo-fan-control</code> on <code>--fan-fifo</code> (<code>tools/home-rig/quiet-takes.sh</code> starts it); without the option
+the fans stay as they are.</p>
+<h3 id="rigs">Rigs</h3>
+<p>A take measures shots, each a set of outputs that play together. All shots of one take share one time base, so
+differences of delay and phase between them are meaningful.</p>
+<table>
+<thead>
+<tr>
+<th>Rig</th>
+<th>Plays</th>
+<th>Timing reference</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>laptop</code></td>
+<td>the outputs of the simulated device, rendered in software (<code>SoftwareOutputs</code>) on a sound card</td>
+<td>none: one recording holds every shot, and the unknown start offset of <code>aplay</code> and <code>arecord</code> cancels in every difference</td>
+<td><code>--playback</code>, <code>--device</code>, <code>--mic-channel</code>, <code>--map=out1:1,out2:2</code>, <code>--level=-20</code>, <code>--periods=3</code>, <code>--seed</code>, <code>--period=65536</code></td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>the DSP's pink test tone on the shot's outputs alone (<code>Solo</code>)</td>
+<td>the reference output's loopback into an input of the interface, per shot</td>
+<td><code>--device</code>, <code>--mic-channel</code>, <code>--mic-map=out7:5,out5:7</code>, <code>--reference-output=out7</code>, <code>--reference-input=6</code>, <code>--trim=-20</code></td>
+</tr>
+</tbody>
+</table>
+<p>The laptop rig runs on the simulated device only and never writes during a take. Its excitation is periodic pink
+noise of 65536 samples (1.37 s) by default. Without <code>--seed</code> every take draws a fresh seed, stored in its JSON,
+so the dips and distortion products of one noise realisation do not repeat across a take set; <code>--seed</code> fixes it
+for a reproducible take. The period must outlast the room's decay, else the response time-aliases: pass
+<code>--period=131072</code> (2.73 s) in a hall with an RT60 near 1.5 s. The silent tail after the last shot lasts one
+period, and a decay that reaches 90 % of it gets a warning. Every shot plays a guard of 32768 samples before its analysed periods, which
+covers the start offset of up to ±682 ms, the travel to the mic and the decay of the shot before. A compressor is
+not emulated and gets a warning. A headset mic only shows differences at one position, never an absolute response.</p>
+<p>At the event OUT6 feeds the DCX2496 and OUT8 the Achenbach, so OUT7, borrowed from the video mapping, carries the
+reference; on the bench pass <code>--reference-output=out6</code> when Out7 is a measured way.</p>
+<h4 id="several-dsps">Several DSPs</h4>
+<p>One session covers the outputs of up to four DSPs on the device rig, one bridge per DSP with its own socket.
+<code>--dsp=&lt;socket&gt;,&lt;reference input&gt;[,&lt;reference output&gt;]</code> adds DSP 2, DSP 3 and so on, in the API the rig key
+<code>dsps</code> with <code>socket</code>, <code>reference_input</code> and <code>reference_output</code>. Their outputs are named <code>dsp2:out1</code> and so on
+in <code>--group</code>, <code>--mic-map</code> and <code>--expect</code>, and labelled <code>DSP2 Out1</code>; DSP 1 keeps <code>out1</code>.</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:tune start --rig=device --reference-input=6 --dsp=var/bridge-rack2.sock,8,out7 \
+    --group=low:out1,dsp2:out1 --group=high:out2
+</code></pre>
+<p><code>DspSet</code> merges the states, with DSP n's Out k at <code>outputs.(n - 1) * 16 + k - 1</code>, and sends each change of an
+applied proposal or a revert to its own DSP. Every DSP plays its own test tone into its own reference loopback, so
+a shot stays on one DSP: a group may span DSPs for check, EQ and system, but a step that plays two groups together
+(align, phase, verify of level) needs both on one DSP. Start writes <code>backup-&lt;id&gt;.json</code> for revert and one
+<code>backup-&lt;id&gt;-dsp&lt;n&gt;.json</code> per DSP, with that DSP's riders, that the editor restores by hand. When a later DSP
+refuses a write, the earlier DSPs are rolled back, and start refuses a group on a DSP the session lacks. The
+laptop rig plays one DSP only. A DCX2496 joins as <code>--dsp=dcx:&lt;serial port&gt;[,&lt;device id&gt;]</code> (rig key
+<code>{dcx, id}</code>), see <a href="#dcx2496-over-rs-232-sdwa5-dspdcx">DCX2496</a>. It has no test tone, so its outputs are set by
+the session but not measured on their own.</p>
+<h4 id="several-mics">Several mics</h4>
+<p><code>--mic-channel=1,2,3</code> (API rig key <code>mic_channels: [1, 2, 3]</code>, the older <code>mic_channel</code> still works) records every
+listed input in each shot and analyses each against the one reference, on both rigs; in the hall M1 to M3 sit on
+inputs 1 to 3 with the loopback on input 6. The first mic drives the live view. The steps decide as follows
+(<code>App\Tuning\Mics</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>With several mics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eq</code>, <code>level</code>, <code>system</code>, their <code>verify</code></td>
+<td>fit the power average of the mics' magnitudes and third octaves, inside the first mic's coherent range; a third octave averages only the mics that heard it, paired by centre frequency</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td>solves per mic and proposes from the first; the proposal lists every mic (<code>mics</code>) and the delay spread in samples (<code>mic_spread</code>); mics that disagree on the invert refuse the step and drop its earlier proposal</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>solves per mic and proposes from the first; <code>mics</code> lists every mic's allpass, <code>mic_spread</code> the spread of their centre frequencies in Hz; mics that disagree on whether B sums with A inverted refuse the step like <code>align</code></td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>prints a table per mic and the arrival spread per output; mics that hear an output with opposite polarities refuse the step</td>
+</tr>
+</tbody>
+</table>
+<p>A further mic that gives no solution only warns. An output in <code>--mic-map</code> records its mapped input alone, so a take
+with such a shot falls back to one mic per shot and says so before it plays and in the step's result,
+<code>check</code> included. <code>start</code> refuses a mic or <code>--mic-map</code> input on a reference input of any DSP. The take JSON keeps the first mic where one-mic readers
+find it and adds <code>mic_inputs</code> and per shot <code>mics</code>; a take without them, also an older one, is a one-mic take. With
+one mic every result and every JSON stays as before.</p>
+<p><code>start --cal=&lt;input&gt;:&lt;file&gt;</code> (repeatable, a bare <code>&lt;file&gt;</code> for the first mic; API rig key <code>cal</code>, input =&gt; file)
+keeps a calibration file per mic in the session, such as the files of <code>sdwa5-dsp:mic-match</code>. Every magnitude and
+third octave of that mic loses the file's curve before the power average, as <code>measure --cal</code> does; align and phase
+work on the transfers as recorded. The command stores absolute paths, so the browser finds the files too. The take
+JSON names the files under <code>cal</code> and keeps their curves under <code>calibrations</code> (mic index from 0), which the system
+step reads back. A take with a <code>--mic-map</code> shot leaves the calibrations out and warns.</p>
+<p>Every take writes <code>&lt;name&gt;.json</code> with the rig, the device settings (the whole state before each shot as <code>states</code> on the
+device rig, the played outputs as <code>settings</code> on the laptop rig), the transfer summary of every
+shot and its response on 1/48-octave points. The laptop rig also keeps <code>&lt;name&gt;.play.wav</code> and <code>&lt;name&gt;.wav</code>, the
+device rig one recording per shot. Takes share the measurement lock with <code>sdwa5-dsp:measure</code> and the auto EQ.
+A take counts as done once its JSON exists, so a take that failed is retried under the same name and its WAV
+files are renamed to <code>&lt;name&gt;.failed-1.wav</code> and so on. Nothing deletes a recording.</p>
+<h3 id="writes">Writes</h3>
+<p><code>set &lt;path&gt;=&lt;value&gt;</code> and every applied proposal go through the bridge's <code>history</code> op (<code>HistoryPatch</code>). The op
+checks that every value is still what the proposal was made against and refuses the whole write with a 409
+otherwise, so a setting changed in the editor since the proposal is never overwritten. Values are raw state values:
+<code>true</code>/<code>false</code>, integers, or strings. A repeated path keeps its last value.</p>
+<h3 id="in-the-browser-1">In the browser</h3>
+<p>The editor's <strong>Tuning</strong> page (<code>/api/tuning</code>) runs the same session file as the command, so a session started on
+one continues on the other. Setup takes the rig options of <code>start</code>; the groups are typed as <code>low:out1 high:out2</code>.
+Each mic input gets a calibration file of <code>files/calibration/</code>, further DSPs are typed as for <code>--dsp</code>, separated by
+spaces, and Target also lists the curves <code>target-*.txt</code> of the open event. &quot;Event setup&quot; fills the form for the
+<a href="../../../dsp/event-runbook.html">event runbook</a>, with the calibration files of the event's newest matching set.
+Step 1 shows the check table and step 2 the gains. The side each output should play, low or high, is
+chosen beside it, as with <code>--expect</code>. One form chooses steps 3 to 7 and their groups, and
+&quot;Measure and propose&quot; shows the proposal: its summary, the warnings, a change table (setting, from, to, and after
+apply the value read back, marked when it differs) and the plot of the curves before and predicted, each shifted
+to a 0 dB mean, since a take knows no absolute level. Until the step is applied, the To column takes
+corrections as the editor shows its values (a delay in samples, or in ms with &quot;ms&quot;); each change predicts anew,
+marks the edited rows, and &quot;Back to the proposal&quot; restores it. &quot;Apply&quot; writes after a confirmation as one undo step of the
+editor's history, &quot;Measure again&quot; overlays the verify take, and &quot;Revert all changes&quot; writes the backup values.
+&quot;Level&quot; moves the output gains of the ticked groups together by 0.5 or 1 dB, also as one undo step, and writes nothing
+when one output is muted by its gain, at the end of its range or on a further DSP. &quot;End session, keep the changes&quot; ends
+the session as <code>tune keep</code> does.</p>
+<p>Every step that changes the session holds the lock <code>session.lock</code> in the session's directory, so the console and
+every browser take turns and a second step answers 409. Apply and revert also take the measurement lock, so neither
+writes into a running take. The locks open close-on-exec, so a process a step starts, such as the analyzer worker
+under &quot;Follow measurements&quot;, ends no later step by holding them. Auto EQ locks its session the same way. The page asks before every take, with the level and
+the outputs, as Auto EQ does, and sends the id of the session it asked about as <code>session</code>: a 409 answers when another
+browser replaced that session meanwhile.</p>
+<p>While a take records, the measuring request blocks and the page polls <code>GET /api/tuning/live?since=&lt;n&gt;</code> every
+0.5 s. The rig appends numbered events to <code>var/tuning/live.ndjson</code> (<code>App\Tuning\Live</code>): <code>start</code>, then about every
+0.5 s a <code>record</code> event with the shot, the elapsed time, the mic RMS and an 8192-point Hann FFT of the newest
+samples in 1/12-octave bands, averaged exponentially (<code>LiveSpectrum</code>, the reference input as well on the device
+rig), a <code>shot</code> event with the analysed magnitude and coherence after each shot, and <code>done</code> or <code>error</code>. The numbers
+keep counting across takes, so a page that polls with the last number it saw never repeats an event. A take
+started on the command line shows on an open page too. The <code>start</code> event is written with a take's first measured
+event, so a take that fails before it measured, such as one refused by the measurement lock while another tab
+measures, writes no event and leaves the running take's events alone; its answer carries the error.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/tuning</code></td>
+<td>–</td>
+<td>session, rigs, capture devices, last live number, <code>event</code>, <code>calibrations</code> and <code>targets</code> as <code>[{name, path}]</code>, newest first</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/start</code></td>
+<td><code>{rig: {rig, mic_channels: [1, 2, 3], …RigFactory keys}, groups: {low: &quot;out1&quot;}, bands: [3, 2, 2], target}</code></td>
+<td>backup and new session; <code>mic_channel: 1</code> still works; <code>dsps</code> takes objects or texts as for <code>--dsp</code></td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/check</code></td>
+<td><code>{expect: {Out1: &quot;low&quot;}}</code></td>
+<td>step 1</td>
+</tr>
+<tr>
+<td><code>GET /api/tuning/gains</code></td>
+<td>–</td>
+<td>step 2</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/propose/&lt;eq|level|align|phase|system&gt;</code></td>
+<td><code>{group}</code>, <code>{a, b, offset}</code>, <code>{a, b, runs, from, to}</code>, <code>{a, b, from, to}</code> or <code>{}</code></td>
+<td>steps 3 to 7</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/edit</code></td>
+<td><code>{step, values: {&quot;outputs.1.delay&quot;: 6}}</code></td>
+<td>correct the proposal before apply, <code>{}</code> restores it</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/apply</code>, <code>/verify</code></td>
+<td><code>{step}</code></td>
+<td>write, measure again</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/set</code></td>
+<td><code>{values: {&quot;outputs.2.gain&quot;: 270}}</code></td>
+<td>write raw values in the session, <code>changes</code> as <code>[{path, before, after, now}]</code>; 409 without a session, 502 when the device did not take one</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/keep</code></td>
+<td>–</td>
+<td>end the session with its changes, <code>kept</code> and <code>backup</code> name its files</td>
+</tr>
+<tr>
+<td><code>POST /api/tuning/revert</code>, <code>/discard</code></td>
+<td>–</td>
+<td>revert, end the session (409 while changes are not reverted)</td>
+</tr>
+<tr>
+<td><code>GET /api/tuning/live?since=&lt;n&gt;</code></td>
+<td>–</td>
+<td>live events after number n</td>
+</tr>
+</tbody>
+</table>
+<p>A take answers 409 while another measurement or an Auto EQ recording runs on the bridge.</p>
+<h3 id="session">Session</h3>
+<p><code>start</code> saves the whole state as a preset file (<code>var/tuning/backup-&lt;id&gt;.json</code>, the format of <code>/api/download</code>,
+restorable with the editor's upload) and the session in <code>var/tuning/session.json</code>. <code>apply</code> waits for the
+writes, refreshes the device, reads the changed paths back and lists every path it changed as touched; <code>set</code> during a session adds its paths too. <code>set</code> builds the
+frames locally before it writes, so a value outside the device range (freq index 0..300, slope index into
+<code>Labels::SLOPES</code> 0..20, delay 0..32640 samples at 48 kHz, PEQ gain 0..240, Q 0..100, type 0..6) fails with
+nothing written. A step
+that is applied already is refused with a 409 until it is proposed again or reverted. <code>revert</code> writes the backup
+value of every touched path. <code>discard</code> refuses while something is touched.
+<code>keep</code> ends the session and leaves the device as it is: <code>session.json</code> becomes <code>session-&lt;id&gt;.json</code>, the backup stays, and
+the editor's File &gt; Open preset file restores it later.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Measures</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>check [--expect=out1:low,…]</code></td>
+<td>every output of every group alone</td>
+<td>none; flags dead (&quot;low SNR&quot; instead when the shot's best octave is below 10 dB, where a live output looks dead), inverted, polarity unclear, late (onset 2 ms after the median), swapped ways, noisy (SNR below 10 dB at a crossing, from the take's silent lead), mic clipped</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>gains</code></td>
+<td>nothing</td>
+<td>none; lists the output gains every later step starts from</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>eq &lt;group&gt;</code></td>
+<td>the group alone</td>
+<td>peaking bands on the group bands of its outputs, fitted to <code>--target</code> inside its coherent range clipped to its passband</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>level &lt;A&gt; &lt;B&gt; [--offset=0]</code></td>
+<td>group A alone, group B alone</td>
+<td>the gain of group B so that its passband mean sits <code>--offset</code> dB above A's, over the shared band when both overlap by an octave</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>align &lt;A&gt; &lt;B&gt; [--from=HZ --to=HZ] [--runs=N]</code></td>
+<td>group A alone, group B alone</td>
+<td>delay and polarity of B (or A's delay when B would go negative) for the best sum an octave each side of the crossing, or across <code>--from</code> to <code>--to</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>phase &lt;A&gt; &lt;B&gt; [--from=HZ --to=HZ]</code></td>
+<td>group A alone, group B alone</td>
+<td>an Allpass1 or Allpass2 band on one group that lowers the sum loss across the crossing, or with its frequency inside <code>--from</code> to <code>--to</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>system</code></td>
+<td>all groups together, once per call</td>
+<td>peaking bands on the system bands of every tuned output, fitted to the average of the <code>system</code> takes since the last apply or revert, from 40 Hz to 16 kHz</td>
+</tr>
+</tbody>
+</table>
+<p><code>start --bands=3,2,2</code> splits the seven PEQ bands of every tuned output into group EQ (bands 1 to 3), allpass
+(bands 4 and 5) and system EQ (bands 6 and 7). Steps 3 and 7 leave a band of their range alone on every output
+of the group when it holds an active pass or allpass filter on any of them, and name it. They fit from the bands
+of the group's first output and warn when another output's bands differ.</p>
+<p>Steps 3 and 4 work inside each group's passband: its coherent range clipped to the pass filters of its outputs in
+the 8x8 state, the highest HPF and the lowest LPF over the outputs (<code>Equalise::passband()</code>). A side no output
+filters stays open, such as tops on the 8x8 whose crossover sits in a DCX2496. Under an octave left refuses the
+step. So step 3 places no band in a filter's slope, and step 4 compares no slope. Step 4 compares both groups over
+the overlap of their clipped ranges when it spans an octave, as for two sub groups, and else each over its own, as
+for subs against tops, where <code>--offset</code> is a tonal choice; <code>from</code> and <code>to</code> give the range used for B.</p>
+<p>Step 4 clamps the gain to -59.5..+12 dB,
+since raw 0 (-60 dB) mutes, and moves an output at compressor 1:1.0 to 1:1.1 from +20 dB (<code>Solo::EXACT_RATIO</code>), as
+a solo measurement does. On the device rig with <code>--trim=0</code> it also names every output at 1:1.0 with a gain off
+0 dB, which that measurement hears exaggerated. Step 6 first warns when the crossover types of both groups differ,
+since matching them sets most of the phase, then searches the allpass frequency (and Q for Allpass2) on either
+group, two octaves around the crossing or, with <code>--from</code> and <code>--to</code>, inside that region, as for <code>align</code>. The allpass takes the place of what its band holds, so the search and the prediction take that band out of
+the measurement; a peak or shelf there gets a warning, and a low or high pass refuses the step. Step 7 takes
+several positions by calling <code>system</code> once per mic position; each call adds a take and proposes from the average
+of the takes since the last apply or revert, because every write makes the earlier positions stale.</p>
+<p>With three groups or more, name the group that was aligned before as A, so B gets the delay. When B arrives later than
+A by more than the delay B already has, <code>align</code> delays A instead and its earlier alignment no longer holds; the
+proposal then warns.</p>
+<p><code>align</code> finds the highest crossing of the 1/6-octave smoothed magnitudes where both groups are coherent (mean
+coherence over the smoothing band at least 0.1) and minimises the coherence-weighted sum loss
+20·log10((|A| + |B|) / |A + B|) over two periods of the crossing frequency around the difference of the onsets, for
+both polarities. Onsets put the hint up to ca. 25 samples off, more than one period at 2.3 kHz. The window always
+includes no delay, and a solution worse than no change is replaced by no change. It refuses, and stores no proposal, when either group has no clear arrival (no onset, peak
+less than 20 dB over the envelope median). <code>align low high --runs=5</code> takes and solves five times (at most 10), proposes
+the majority polarity (none on an even split, so use an odd count) with the mean delay of its runs and adds a
+repeatability gate: every run the same polarity and the 95 % prediction half width of the delays at most 3 samples
+(<code>Tuning::ALIGN_GATE_SAMPLES</code>). The summary names the half width; a failed gate adds the warning &quot;align does not
+repeat&quot;, and apply stays possible. A run without a clear arrival refuses the whole align and names the run. The
+API takes <code>runs</code> in the body of <code>propose/align</code>.</p>
+<p><code>--from=40 --to=160</code> (API <code>from</code>, <code>to</code> for <code>align</code> and <code>phase</code>) replaces the automatic region by a given one, for
+groups that share a band and cross several times in it, such as two subs, where the loudest crossing depends on the
+ripple at the mic. The delay window then uses the region's geometric centre as the crossing. Both bounds are needed,
+within 20 to 20000 Hz and at least an octave apart, or the step refuses before any sound. Proposal and take record
+<code>from</code>, <code>to</code> and <code>region</code> (<code>manual</code> or <code>auto</code>), and the summary names the region. <code>verify &lt;step&gt;</code> measures the shots of the step again and reports the deviation of the last one from
+the predicted curve inside the step's range, after removing their mean offset, so only the shape counts. It also
+gives a verdict on the third-octave bands in the range: pass when every band lies within 1 dB of the prediction
+(<code>Tuning::ACCEPT_DB</code>, the acceptance band of home session A3), else fail at the worst band. With fewer than two
+bands in range there is no verdict. The verdict informs only; the exit code stays 0 and revert stays your call. An inverted high pass often reads &quot;polarity unclear&quot; in <code>check</code>; <code>align</code> settles it.</p>
+<h4 id="correcting-a-proposal">Correcting a proposal</h4>
+<p><code>edit &lt;step&gt; &lt;path&gt;=&lt;value&gt;…</code> (<code>POST /api/tuning/edit</code>, the To column of the Tuning page) changes the target
+value of changes the proposal already makes, before apply. A setting the step did not propose stays a job for a
+new proposal or the editor. The edited changes keep the proposal's values before, so apply still refuses a
+setting changed since the proposal with a 409, and a value is validated as the write would validate it; a
+delay above 32640 samples (680 ms) is refused. The
+prediction follows the edit through one model for every step (<code>OutputChange</code>): the mean over the step's outputs
+of their chain after the change divided by their chain before, with delay, polarity, gain, PEQ bands, EQ Bypass,
+HPF and LPF as the laptop rig plays them and the compressor left out. Steps 3, 4 and 7 add its magnitude to the
+measured curve; steps 5 and 6 rebuild the sum of both groups from the step's last take. <code>edit &lt;step&gt;</code> without
+values restores the proposal as it was made. Apply, verify and revert work on the edited proposal as on any other.</p>
+<h3 id="bench-run-sdwa5-dspbench">Bench run: <code>sdwa5-dsp:bench</code></h3>
+<pre><code class="language-bash">SDWA5_DSP_CAPTURE_DEVICE=plughw:CARD=UMC1820,DEV=0 bin/console sdwa5-dsp:bench
+bin/console sdwa5-dsp:bench --mic-map=out7:5,out5:7 --reference-output=out6 --reference-input=6 --skip-shapes -y
+</code></pre>
+<p>The command runs the bench checks of the device rig on loopbacks in one go. Output A and output B of <code>--mic-map</code>
+each play into the input named after them, and <code>--reference-output</code> plays into <code>--reference-input</code>. B gets the
+planted errors. The first failing check stops the run, and the device is put back in every case, also after an
+error or Ctrl+C. The reference output must not be linked with A or B.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Measures</th>
+<th>Passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>the raw configuration through the bridge's <code>config</code> op</td>
+<td>it is read</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>A and B with polarity, phase, delay, filters, EQ and compressor neutral</td>
+<td>each normal, third octaves 100 Hz to 10 kHz within ±0.2 dB of their mean, mean γ² ≥ 0.98; B − A within ±0.1 sample</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>B inverted and 12 samples late</td>
+<td>the device reads both back; only B inverted; B − A 12 ± 0.1 samples</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>A low-passed, B high-passed at 1 kHz LK -24, B still inverted and late</td>
+<td>align proposes invert and −12 ± 0.1 samples, changes only B's phase and delay, apply reads them back; the sum of both solos 500 Hz to 2 kHz within ±0.2 dB</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>revert and the planted values written back</td>
+<td>the configuration equals B0</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>a <code>sdwa5-dsp:tune take</code> killed by SIGKILL during its recording</td>
+<td>it leaves the restore file, the replay works, the configuration equals B0</td>
+</tr>
+<tr>
+<td>B6</td>
+<td><code>sdwa5-dsp:filter-shapes</code> on A, all cases (ca. 4 minutes, <code>--skip-shapes</code> skips it)</td>
+<td>every case fits the model</td>
+</tr>
+</tbody>
+</table>
+<p>The bench works around three limits of the single commands. <code>dump</code> cannot open the device while the bridge holds
+it, so the configuration comes from the bridge. <code>revert</code> puts back only what <code>apply</code> wrote, so the bench notes the
+value of every path before it plants it and writes them back itself. <code>verify</code> records a sum shot on the input of
+its first output only, so the bench sums the two solos numerically. The run directory <code>&lt;dir&gt;/bench-&lt;time&gt;/</code> keeps
+the takes, the session backup, <code>before.bin</code>, <code>after.bin</code>, <code>shapes.json</code> and <code>bench.md</code>, the report table for
+<a href="../../../dsp/measurements.html">docs/measurements.md</a>.</p>
+<h2 id="dcx2496-over-rs-232-sdwa5-dspdcx">DCX2496 over RS-232: <code>sdwa5-dsp:dcx</code></h2>
+<p>The Behringer DCX2496 is read and set over a USB-to-RS-232 adapter at 38400 baud 8N1 without flow control, as in
+the field session (docs/measurements.md &quot;DCX2496 serial control&quot;). Framing, dump layout and parameter numbers come
+from <a href="https://github.com/lasselukkari/DuinoDCX">DuinoDCX</a> <code>Ultradrive.cpp</code> and its UI
+<a href="https://github.com/lasselukkari/dcx-ui">dcx-ui</a> <code>src/dcx2496/</code>; both sources agree on all 707 parameter
+locations. <code>tools/dcx2496-tables.mjs</code> regenerates <code>src/Dcx/Tables.php</code> from them.</p>
+<pre><code class="language-bash">bin/console sdwa5-dsp:dcx search                       # every DCX2496 on the line: id, firmware, name
+bin/console sdwa5-dsp:dcx ping                         # level LEDs, proof that device id 0 answers
+bin/console sdwa5-dsp:dcx state --save=var/dcx/a.json  # readback (twice, byte-equal) as a table; --json for every value
+bin/console sdwa5-dsp:dcx set out2.gain=-3 out2.mute=off out1.eq2.frequency=12000
+bin/console sdwa5-dsp:dcx restore var/dcx/a.json       # writes every differing value back and checks the readback
+</code></pre>
+<p><code>--port</code> names the adapter (default <code>$SDWA5_DSP_DCX_PORT</code>, else <code>/dev/ttyUSB0</code>), <code>--id</code> the device id set on the
+DCX2496 (0 in the field). A path is <code>setup.&lt;name&gt;</code>, <code>inA</code>…<code>inC</code>, <code>inSum</code> or <code>out1</code>…<code>out6</code>, then <code>.eq&lt;n&gt;.</code> for EQ n
+and the parameter in snake case as <code>state --json</code> lists it: <code>gain</code> (dB), <code>mute</code>, <code>delay_on</code>, <code>long_delay</code> (cm),
+<code>short_delay</code> (mm, outputs), <code>polarity</code>, <code>source</code>, <code>highpass_filter</code> (<code>off</code>, <code>but6</code>…<code>lr48</code>),
+<code>highpass_frequency</code> (Hz, nearest step), <code>eq_on</code>, <code>eq_number</code>, <code>eq2.gain</code>, <code>eq2.q</code> and so on. The delay in ms is
+the distance divided by the speed of sound, 331.3 + 0.606 · T m/s with the set air temperature when delay
+correction is on, else 20 °C.</p>
+<p><code>set</code> and <code>restore</code> show every change and ask before writing unless <code>--yes</code>. They save the state before to
+<code>var/dcx/before-&lt;time&gt;.json</code> and print the <code>restore</code> command that undoes them, with this <code>--port</code> and <code>--id</code>,
+before they write, so a failed write still has its way back. The question names the mute. A write sends at most 8 changes per direct command.
+It mutes every output that plays and switches the links off, writes the settings, switches the links on again and
+unmutes last, and reads the whole state back after each step. A step that fails leaves the outputs muted, and the error
+names the step. Expect ca. 5 s of silence; a write of mutes alone has none. <code>restore</code> writes only the
+difference it showed and refuses a device that changed since; it refuses a file saved from another port or device
+id unless <code>--any-target</code>, and also takes the per-DSP backup <code>backup-&lt;id&gt;-dsp&lt;n&gt;.json</code> of a tuning session. Ping and
+dump answers must carry the asked device id, so a second unit on the line cannot answer for it. A lock file in
+<code>/run/lock</code>, named after the device a path resolves to, keeps the editor and the CLI from using the adapter at the
+same time, also when one names <code>/dev/serial/by-id/…</code> and the other <code>/dev/ttyUSB0</code>. A line that takes no bytes for
+2 s and an unplugged adapter fail instead of hanging. A frequency more than 1/6 octave from the device's range is
+refused, so <code>out3.highpass_frequency=2.5</code> does not become 20 Hz. Preset recall is not implemented: neither source
+covers it.</p>
+<p>With a link on, the DCX2496 also changes values nobody wrote (measured in the hall on 2026-12-17). The crossover link
+moves the partner of a crossover frequency by the ratio of the write: Out2's high-pass from 184 to 2510 Hz took Out1's
+low-pass from 2510 to 20000 Hz. The stereo link A+B in configuration lhlhlh copies every setting of a way but mute, name
+and source to the same way of the other systems. The links are off while this tool writes, so <code>set</code> gives the linked
+ways the same value itself, lists them before it asks, and refuses two values for linked ways. It leaves the partner of
+a crossover frequency alone, so name both sides. The wizard's writes and its revert work the same way.</p>
+<p>In a tuning session the DCX2496 shows its six outputs in the output schema of the 8x8: gain (shown up to +12 dB),
+mute, phase as polarity, delay in samples, HPF and LPF as frequency index and slope (BW -6/-12/-18/-24/-48,
+BL -12/-24, LK -12/-24/-48), <code>eq_bypass</code> and nine PEQ bands (Peak, Low Shelf, High Shelf). A band is active while
+its number is below the DCX's EQ number, so only the last bands can be bypassed. Other changes are refused. A write
+that does not read back right is undone natively before the error goes up. <code>tune apply</code> counts its paths as
+touched before it writes, so <code>tune revert</code> also covers a write that landed partly, and <code>tune revert</code> puts the
+DCX2496's paths back natively from its per-DSP backup, because the schema loses values (+15 dB reads as +12 dB).
+The editor's DCX2496 page reads the device on request. It shows every value of the readback as
+the device groups it: the setup, inputs A, B, C and Sum, and outputs 1 to 6 with name, limiter, phase and filters.
+A delay, EQ or dynamic EQ cell shows what <code>state</code> prints and opens into its details: the delay switch and distances,
+the bands 1 to the EQ number (also while the EQ is off) and every dynamic EQ value. <code>App\Dcx\DcxSheet</code> formats both
+the page and the <code>state</code> table, so both read alike; <code>GET /api/dcx</code> sends it as <code>sheet</code> beside the raw <code>state</code>.</p>
+<p>The page's Write card does what <code>set</code>, <code>restore</code> and <code>state --save</code> do, through the same <code>App\Dcx\DcxWriter</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/dcx/files</code></td>
+<td></td>
+<td><code>presets</code> in <code>files/presets/</code>, <code>backups</code> in <code>var/dcx/</code>, newest first</td>
+</tr>
+<tr>
+<td><code>POST /api/dcx/preview</code></td>
+<td><code>{&quot;preset&quot;: name}</code>, <code>{&quot;backup&quot;: name}</code> or <code>{&quot;values&quot;: [&quot;out1.gain=-3&quot;]}</code>, optional <code>&quot;any_target&quot;: true</code></td>
+<td><code>sha256</code> of the state now, <code>changes</code> (<code>path</code>, <code>now</code>, <code>write</code>), <code>links</code> that are on</td>
+</tr>
+<tr>
+<td><code>POST /api/dcx/write</code></td>
+<td>the same with the preview's <code>sha256</code>, optional <code>&quot;time&quot;: &quot;18:05&quot;</code> to log it</td>
+<td><code>sha256</code>, <code>sheet</code>, <code>backup</code>, <code>changes</code></td>
+</tr>
+<tr>
+<td><code>POST /api/dcx/save</code></td>
+<td><code>{&quot;name&quot;: name}</code></td>
+<td><code>name</code>, <code>sha256</code>; an existing preset is refused</td>
+</tr>
+</tbody>
+</table>
+<p>A write holds the measurement lock, so it answers 409 while a take runs, and also when the device changed since the
+preview. An error after the backup names it. With <code>time</code> and an open event the write adds a row to the event's log; when
+that fails, the answer holds <code>log_error</code> and the write still counts.</p>
+<h3 id="event-page">Event page</h3>
+<p>An event is a directory <code>files/measurements/&lt;date&gt;-&lt;name&gt;/</code> with the log <code>context.md</code> and the mic places <code>spots.json</code>.
+<code>App\Event\EventStore</code> keeps both, and <code>var/event.json</code> names the open one. The log is only appended to, and an existing
+<code>context.md</code> is never replaced. Saving new places keeps the former ones as <code>spots-&lt;date&gt;-&lt;time&gt;.json</code>. Times come from
+the browser, because the board's clock may be wrong at a venue.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/event</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>POST /api/event/open</code></td>
+<td><code>{&quot;slug&quot;: &quot;2026-12-19-krampustek&quot;}</code>, created when new</td>
+</tr>
+<tr>
+<td><code>POST /api/event/log</code></td>
+<td><code>{&quot;time&quot;: &quot;18:05&quot;, &quot;step&quot;, &quot;note&quot;}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/event/spots</code></td>
+<td><code>{&quot;time&quot;, &quot;temperature_c&quot;: 20, &quot;inputs&quot;: {&quot;1&quot;: {&quot;mic&quot;, &quot;spot&quot;, &quot;distance_cm&quot;, &quot;height_cm&quot;}}}</code>, also logged</td>
+</tr>
+</tbody>
+</table>
+<p>Every route above answers <code>current</code>, <code>sessions</code> (newest first), <code>rows</code> (the last 30 of the log) and <code>spots</code>. Without an open
+event the last two routes answer 409.</p>
+<p>The card Show base writes the preset files of the server. For the 8x8 it uses <code>App\Preset\MatrixPreset</code>, as
+<code>sdwa5-dsp:apply &lt;file&gt;</code> does: save the device to <code>var/presets/before-&lt;date&gt;-&lt;time&gt;.bin</code>, stop the gain riders, write the
+dump, read back and name every setting that still differs. Name, test tone and the bytes the unit keeps for itself do not
+count. The DCX2496 goes through <code>/api/dcx</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/presets</code></td>
+<td></td>
+<td><code>matrix</code> and <code>dcx</code> in <code>files/presets/</code>, <code>backups</code> of the 8x8</td>
+</tr>
+<tr>
+<td><code>GET /api/presets/file/&lt;name&gt;</code></td>
+<td></td>
+<td>the listed <code>.bin</code> or <code>.dcx.json</code> file as a download, else 404</td>
+</tr>
+<tr>
+<td><code>POST /api/presets/preview</code></td>
+<td><code>{&quot;preset&quot;: name}</code> or <code>{&quot;backup&quot;: name}</code></td>
+<td><code>differences</code>, such as <code>outputs.4.gain</code></td>
+</tr>
+<tr>
+<td><code>POST /api/presets/apply</code></td>
+<td>the same, optional <code>&quot;time&quot;</code> to log it</td>
+<td><code>backup</code>, and the <code>differences</code> that remain</td>
+</tr>
+</tbody>
+</table>
+<p>Preview and apply hold the measurement lock, so they answer 409 while a take runs. Apply also refuses while a cut-off
+measurement waits to be put back.</p>
+<p>The card Pre-event check runs <code>App\Event\PreEventCheck</code>, as <code>sdwa5-dsp:pre-event &lt;8x8 preset&gt; &lt;dcx preset&gt; [--expect-version=…]</code> does, which exits 1 when a line fails. <code>POST /api/event/check</code> takes <code>{&quot;matrix&quot;, &quot;dcx&quot;, &quot;version&quot;, &quot;time&quot;: &lt;unix seconds&gt;, &quot;clock&quot;: &quot;18:05&quot;}</code>, logs the result with <code>clock</code> and answers <code>{&quot;lines&quot;: [{&quot;key&quot;, &quot;ok&quot;, &quot;text&quot;}]}</code>,
+where <code>ok</code> is <code>null</code> when nobody can tell. The keys are <code>version</code>, <code>take</code>, <code>restore</code>, <code>matrix</code>, <code>dcx</code>, <code>slot</code>, <code>services</code>
+and <code>clock</code>. It changes nothing.</p>
+<p>The card Mics checks the inputs and matches the mics:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/event/mics</code></td>
+<td></td>
+<td><code>files</code>: the calibration files of the event to use</td>
+</tr>
+<tr>
+<td><code>POST /api/event/mics/check</code></td>
+<td><code>{&quot;mics&quot;: [1, 2, 3], &quot;reference_input&quot;: 6, &quot;device&quot;, &quot;seconds&quot;: 30, &quot;time&quot;}</code></td>
+<td><code>take</code>, <code>ok</code>, <code>inputs</code> with <code>input</code>, <code>role</code>, <code>peak_db</code>, <code>peak_at</code>, <code>clipped</code>, <code>problem</code></td>
+</tr>
+<tr>
+<td><code>POST /api/event/mics/match</code></td>
+<td><code>{&quot;set&quot;: &quot;match&quot;, &quot;relative&quot;: 1, &quot;time&quot;}</code></td>
+<td><code>accepted</code>, <code>mics</code> by input with <code>spread</code>, <code>band</code>, <code>accepted</code>, <code>points</code>, <code>left_out</code>, <code>problem</code>, and <code>files</code> by input</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The check (<code>App\Measurement\MicCheck</code>) records without a signal as <code>mic-check-&lt;n&gt;.wav</code> with the result in
+<code>mic-check-&lt;n&gt;.check.json</code>. It names digital silence, clipping, a mic without a tap above −50 dBFS, a mic whose loudest
+moment is not after that of the mic before it, and a loopback above −60 dBFS.</li>
+<li>The match (<code>App\Measurement\MicMatchSet</code>) takes a set of at least three takes without a calibration file and compares
+the curves of <a href="#mic-matching-sdwa5-dspmic-match">Mic matching</a> per mic. When every mic agrees within 1 dB in all bands
+that every take has, it writes <code>&lt;event&gt;-&lt;set&gt;-r&lt;N&gt;-in&lt;input&gt;.txt</code> for every take, and those of the first take are the
+ones to use. Otherwise it writes nothing.</li>
+<li>Both log what they found.</li>
+</ul>
+<p>The card Show pair sends <code>POST /api/event/pair</code> <code>{&quot;time&quot;, &quot;suffix&quot;: &quot;&quot;}</code>. <code>App\Event\ShowPair</code> reads both devices under the
+measurement lock and then writes <code>&lt;event&gt;.bin</code> and <code>&lt;event&gt;.dcx.json</code>, or <code>&lt;event&gt;-&lt;suffix&gt;</code>, into <code>files/presets/</code>, never
+over an existing file. The answer names <code>matrix</code> and <code>dcx</code> with <code>file</code> and <code>sha256</code>: the one of the 8x8 is that of the
+file, the one of the DCX2496 that of its state, as in the file's own <code>sha256</code>. A DCX2496 that does not answer gives 409 and
+no file.</p>
+<p>The card Arrivals sends <code>POST /api/event/arrivals</code> <code>{&quot;set&quot;}</code>. <code>App\Event\Arrivals</code> turns the taped distances into times with
+331.3 + 0.606 × temperature m/s and compares the differences between the mics with those of <code>transfer.onset</code>. The answer
+holds <code>mics</code> by input with <code>distance_cm</code>, <code>taped_ms</code>, <code>measured_ms</code>, <code>spread_ms</code>, <code>error_ms</code>, <code>unclear</code> and <code>ok</code>, then
+<code>offset_ms</code>, the delay of the first clear mic beyond its distance, and <code>ok</code>. A mic is ok up to 0.5 ms (17 cm), and unclear
+when a take found no arrival there or the takes spread by more. A set without Out5 or Out6 is refused, since subs alone
+give no usable arrival. The sets come from <code>GET /api/event/venue</code>.</p>
+<p>The card Venue against reference compares the band levels of two take sets, as <code>tools/event/band_levels.py</code> does:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/event/venue?session=&lt;event&gt;</code></td>
+<td></td>
+<td><code>sets</code> without the bad ones, of the open event by default, and <code>calibrations</code></td>
+</tr>
+<tr>
+<td><code>POST /api/event/venue</code></td>
+<td><code>{&quot;set&quot;, &quot;ref_set&quot;, &quot;session&quot;, &quot;compare&quot;, &quot;compare_ref_set&quot;, &quot;pairs&quot;: {&quot;1&quot;: 1, &quot;2&quot;: 3, &quot;3&quot;: 2}, &quot;cal&quot;: {&quot;2&quot;: file name}}</code></td>
+<td><code>bands</code> with <code>hz</code>, <code>label</code>, <code>spots</code> by input (<code>venue</code>, <code>reference</code>, <code>difference</code>) and <code>mean</code>, <code>sub</code> by input, <code>rms</code>, <code>pairs</code>, <code>warnings</code></td>
+</tr>
+<tr>
+<td><code>POST /api/event/venue/target</code></td>
+<td><code>{&quot;session&quot;, &quot;compare&quot;, &quot;compare_ref_set&quot;, &quot;cal&quot;, &quot;name&quot;, &quot;time&quot;}</code></td>
+<td><code>target</code>: the file name</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>App\Event\BandLevels</code> takes the power mean over the takes of a set and subtracts a calibration only where a take had
+none. Every mic is relative to its mean from 1 to 4 kHz, taken from <code>ref_set</code> when given.</li>
+<li><code>App\Event\VenueComparison</code> pairs the spots. <code>sub</code> is the mean of 50 to 100 Hz over that of 1 to 4 kHz, <code>rms</code> covers the
+differences from 40 Hz to 16 kHz. A set and its <code>ref_set</code> played at different gains give a warning.</li>
+<li>The target is the mean of the reference over its mics, smoothed over three bands, as <code>target-&lt;name&gt;.txt</code> in the open
+event. A file that exists is not replaced.</li>
+</ul>
+<p>The card Take sets takes sets into the event's directory, see <a href="#take-sets">Take sets</a>. A set of three takes of 20 s takes ca.
+2 minutes 5 seconds on the board plus the countdown, and the countdown overlay's Cancel ends it.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/event/takes</code></td>
+<td></td>
+<td><code>sets</code> as in <code>&lt;set&gt;.set.json</code>, newest first, <code>devices</code>, <code>device</code>, <code>calibrations</code> in <code>files/calibration/</code></td>
+</tr>
+<tr>
+<td><code>POST /api/event/takes</code></td>
+<td><code>{&quot;set&quot;, &quot;outputs&quot;: &quot;out5,out6&quot;, &quot;mics&quot;: [1, 2, 3], &quot;reference_input&quot;: 6, &quot;reference_output&quot;: &quot;out7&quot;, &quot;device&quot;, &quot;seconds&quot;: 20, &quot;trim&quot;: -20, &quot;signal&quot;: &quot;pink&quot;, &quot;repeats&quot;: 3, &quot;reason&quot;, &quot;cal&quot;: {&quot;2&quot;: file}, &quot;amp&quot;, &quot;note&quot;, &quot;time&quot;}</code>, empty <code>outputs</code> plays every output as set</td>
+<td><code>set</code>, with <code>error</code> when it ended early</td>
+</tr>
+<tr>
+<td><code>POST /api/event/takes/flag</code></td>
+<td><code>{&quot;set&quot;, &quot;flag&quot;: &quot;bad&quot; or null, &quot;note&quot;, &quot;time&quot;}</code></td>
+<td><code>set</code></td>
+</tr>
+</tbody>
+</table>
+<p>Single takes named <code>&lt;name&gt;-r1</code>, <code>-r2</code> and so on count as a set too. The last two routes log what they did. A set records
+300 s at most.</p>
+<h3 id="bench-test">Bench test</h3>
+<p>Neither the adapter model nor the cable is known. ddev's web container reaches the adapter through
+<code>.ddev/docker-compose.hidraw.yaml</code>, which allows the USB serial major (<code>c 188:* rmw</code>) and sets <code>SDWA5_DSP_DCX_PORT</code>
+to the host's first <code>ttyUSB</code> node, once <code>udev/70-sdwa5-dsp.rules</code> is installed on the host. That rule also keeps
+ModemManager from probing the adapter. On the VIM3 the user <code>sdwa5-dsp</code> needs the group <code>dialout</code> (<code>docs/vim3.md</code>).</p>
+<pre><code class="language-bash">lsusb                                                  # the adapter's chip: pl2303, ch341, ftdi or cp210x
+sudo dmesg | grep -i tty                               # its node, e.g. ttyUSB0; the user needs the dialout group
+bin/console sdwa5-dsp:dcx search --port=/dev/ttyUSB0
+bin/console sdwa5-dsp:dcx state --save=var/dcx/bench.json
+bin/console sdwa5-dsp:dcx set out6.gain=-1             # one write that changes a value on a muted output; prints its undo
+bin/console sdwa5-dsp:dcx restore var/dcx/bench.json
+bin/console sdwa5-dsp:dcx state                        # sha256 equal to the first readback
+</code></pre>
+<p>Open for the bench: whether the DCX minds the DTR and RTS that Linux raises on open, whether a dump right after a
+direct command already shows it, the most changes per direct command, whether raising the EQ number activates EQ
+slots as DCX Remote's &quot;add EQ&quot; does, and whether answers of a unit with a nonzero id carry that id (a refused
+answer names the id it came from).</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../manual/" rel="prev">← Browser editor</a>
+<a href="../api/" rel="next">Device bridge and JSON API →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/dsp/blob/main/docs/automation.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/dsp/blob/main/LICENSE">SdWa5, MIT</a></p>
+</div>
+</body>
+</html>

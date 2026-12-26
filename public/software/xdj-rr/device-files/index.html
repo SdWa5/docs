@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device files of the DJ gear service app – SdWa5</title>
+<meta name="description" content="The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the complete example.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/xdj-rr/device-files/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Device files of the DJ gear service app">
+<meta property="og:description" content="The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the complete example.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/xdj-rr/device-files/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../../">Contents</a></li>
+<li><a href="../../dsp-editor/">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../../dsp-editor/manual/">Browser editor</a></div></li>
+<li><div><a href="../../dsp-editor/auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="../../dsp-editor/api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../../dsp-editor/protocol/">Control protocol</a></div></li>
+<li><a href="../mods/">XDJ-RR modding</a></li>
+<li><a href="../">DJ gear service app</a></li>
+<li><div><a href="./" aria-current="page">Device files</a>
+<ul>
+<li><a href="#top-level">Top level</a></li>
+<li><a href="#kinds">Kinds</a></li>
+<li><a href="#modes">Modes</a></li>
+<li><a href="#map">Map</a></li>
+<li><a href="#trusted-html">Trusted HTML</a></li>
+</ul>
+</div></li>
+<li><a href="../../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="../../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../../">Docs</a> › <a href="../../">Software</a> › <a href="../">DJ gear service app</a></nav>
+<h1 id="device-files">Device files</h1>
+<p>Every <code>devices/&lt;slug&gt;.yaml</code> describes one device. The file name is the slug in URLs and in the report command, so
+it is 1 to 64 characters of <code>a-z</code>, <code>0-9</code> and <code>-</code>. <a href="https://github.com/SdWa5/xdj-rr/blob/main/devices/xdj-rr.yaml"><code>devices/xdj-rr.yaml</code></a> is the complete
+example.</p>
+<p>A file is checked in two steps when it loads. <code>src/Device/DeviceConfiguration.php</code> checks structure and types and
+stops at the first error. <code>src/Device/DeviceValidator.php</code> then checks the references between sections and lists
+every problem at once. A broken file stops the page with that message, and <code>ddev composer test</code> fails on it. An
+optional text that is left empty counts as not set.</p>
+<h2 id="top-level">Top level</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>Device name on the start page</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>Page heading and report title</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>no</td>
+<td>One line under the name on the start page</td>
+</tr>
+<tr>
+<td><code>intro.title</code>, <code>intro.steps</code></td>
+<td>yes</td>
+<td>How to start the test mode, as numbered steps</td>
+</tr>
+<tr>
+<td><code>intro.note</code></td>
+<td>no</td>
+<td>A boxed note under the steps</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>no</td>
+<td>Text at the end of the page</td>
+</tr>
+<tr>
+<td><code>kinds</code></td>
+<td>yes</td>
+<td>Symptom sets, see below</td>
+</tr>
+<tr>
+<td><code>modes</code></td>
+<td>yes</td>
+<td>The checklist, see below</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>yes</td>
+<td>The panel drawing, see below</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kinds">Kinds</h2>
+<p>A kind is the symptom set of a type of control, keyed by its name.</p>
+<pre><code class="language-yaml">kinds:
+    pad:
+        symptoms: [&quot;No reaction&quot;, &quot;Triggers twice&quot;, &quot;Needs a hard press&quot;, &quot;LED dead&quot;]
+        hint: &quot;&lt;b&gt;Fix:&lt;/b&gt; clean or replace the pad's switch.&quot;
+        placeholder: &quot;When it happens, e.g. only every third press&quot;
+        donor: false
+</code></pre>
+<p><code>symptoms</code> are the choices offered for a fault, and the API accepts no others. <code>hint</code> is shown with the control,
+and <code>placeholder</code> fills the empty note field. <code>donor: true</code> marks rarely used controls whose parts can replace a
+worn one.</p>
+<h2 id="modes">Modes</h2>
+<p>Modes follow the device's test modes, and each holds groups of controls.</p>
+<pre><code class="language-yaml">modes:
+    - key: m5
+      badge: &quot;MODE 5&quot;
+      title: &quot;Pads and buttons&quot;
+      how: &quot;Press each pad once and watch the value.&quot;
+      scale: {marks: [&quot;000&quot;, &quot;~200 middle&quot;, &quot;3FF&quot;], label: &quot;Value range of a pot&quot;}
+      groups:
+          - name: &quot;Deck 1 pads&quot;
+            items:
+                - {id: d1-pad1, name: &quot;Pad 1&quot;, kind: pad, extra: &quot;&lt;b&gt;Workaround:&lt;/b&gt; keep hot cues off slot A.&quot;}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>yes</td>
+<td>Unique within the file</td>
+</tr>
+<tr>
+<td><code>badge</code>, <code>title</code></td>
+<td>yes</td>
+<td>Heading of the mode, and <code>badge</code> names the mode in the report</td>
+</tr>
+<tr>
+<td><code>how</code></td>
+<td>no</td>
+<td>One line on what to do in this mode</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>no</td>
+<td>A value scale drawn under the heading, with <code>marks</code> and an accessible <code>label</code></td>
+</tr>
+<tr>
+<td><code>groups[].name</code></td>
+<td>yes</td>
+<td>Group heading, shown in the report as well</td>
+</tr>
+<tr>
+<td><code>items[].id</code></td>
+<td>yes</td>
+<td>Control id, unique within the file, 1 to 64 characters of <code>a-z</code>, <code>0-9</code> and <code>-</code></td>
+</tr>
+<tr>
+<td><code>items[].name</code></td>
+<td>yes</td>
+<td>Control name</td>
+</tr>
+<tr>
+<td><code>items[].kind</code></td>
+<td>yes</td>
+<td>One of the keys under <code>kinds</code></td>
+</tr>
+<tr>
+<td><code>items[].extra</code></td>
+<td>no</td>
+<td>Appended to the kind's hint for this control only</td>
+</tr>
+</tbody>
+</table>
+<p>A control id is the key of its stored results. Renaming an id orphans its results, which the API and the report
+then skip.</p>
+<p>A symptom is stored by its text. After a rename the page leaves the old text out, and the next change to such a
+fault removes it from the stored result. Until then the API and the report still return it.</p>
+<h2 id="map">Map</h2>
+<p>The map is a CSS grid of panels, and each panel is an SVG drawing of shapes.</p>
+<pre><code class="language-yaml">map:
+    description: &quot;Tap a control to mark it.&quot;
+    heat_legend: &quot;Probably used most: pad 1 holds hot cue A, the first slot&quot;
+    columns: &quot;1fr 1.1fr 1fr&quot;
+    areas: [&quot;d1 sc d2&quot;, &quot;d1 mx d2&quot;]
+    off_panel:
+        - {id: jog-ucom, label: &quot;JOG uCom check (mode 1)&quot;}
+    panels:
+        - key: deck1
+          title: &quot;Deck 1&quot;
+          area: d1
+          width: 300
+          height: 470
+          shapes:
+              - {type: ring, id: d1-jog-rotate, cx: 150, cy: 205, r: 80, width: 16, label: &quot;JOG&quot;}
+</code></pre>
+<p><code>columns</code> and <code>areas</code> become <code>grid-template-columns</code> and <code>grid-template-areas</code> on wide screens. Every row of
+<code>areas</code> needs the same number of cells, and every panel's <code>area</code> must appear in it. On narrow screens the panels
+stand in one row that scrolls sideways. <code>width</code> and <code>height</code> set the panel's SVG viewBox. <code>off_panel</code> lists controls
+that have no place on the panel, such as internal checks, and shows them as buttons under the map.</p>
+<p>Every control from <code>modes</code> has to appear either as a shape with its id or in <code>off_panel</code>.</p>
+<h3 id="shapes">Shapes</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fields</th>
+<th>Drawing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code></td>
+<td><code>id x y w h label</code>, optional <code>inside</code></td>
+<td>Rectangle, label below or with <code>inside: true</code> inside</td>
+</tr>
+<tr>
+<td><code>pad</code></td>
+<td><code>id x y w h label</code>, optional <code>heat</code></td>
+<td>Performance pad, <code>heat: true</code> adds the heat halo</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td><code>id cx cy r</code>, optional <code>label</code></td>
+<td>Round button</td>
+</tr>
+<tr>
+<td><code>knob</code></td>
+<td><code>id cx cy r label</code></td>
+<td>Pot with a pointer</td>
+</tr>
+<tr>
+<td><code>rotary</code></td>
+<td><code>id cx cy label</code></td>
+<td>Rotary encoder with five ticks</td>
+</tr>
+<tr>
+<td><code>slide</code></td>
+<td><code>id cx cy label</code></td>
+<td>Small slide switch</td>
+</tr>
+<tr>
+<td><code>vfader</code></td>
+<td><code>id cx y h label</code></td>
+<td>Vertical fader</td>
+</tr>
+<tr>
+<td><code>hfader</code></td>
+<td><code>id cx cy w label</code></td>
+<td>Horizontal fader, such as a crossfader</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td><code>id cx cy r width</code>, optional <code>label</code></td>
+<td>Ring, such as a jog wheel edge</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>x y text</code>, optional <code>style</code></td>
+<td>Text, not interactive</td>
+</tr>
+<tr>
+<td><code>decor</code></td>
+<td><code>x y w h</code>, optional <code>style</code></td>
+<td>Rectangle, not interactive</td>
+</tr>
+</tbody>
+</table>
+<p><code>label</code> and <code>decor</code> must not have an id. A <code>label</code> takes the <code>style</code> <code>plain</code>, which is the default, <code>in</code> for text on
+a control or <code>hdr</code> for a heading. A <code>decor</code> takes <code>decor</code>, which is the default, or the paler <code>front</code>. The styles are
+classes in <code>assets/styles/app.css</code>. Coordinates are in viewBox units. The drawing code is
+<code>assets/checklist/shapes.js</code>.</p>
+<h2 id="trusted-html">Trusted HTML</h2>
+<p><code>intro.steps</code>, <code>intro.note</code>, <code>kinds.*.hint</code> and <code>items[].extra</code> are rendered as HTML, so they may hold <code>&lt;b&gt;</code> and
+similar markup. Device files are part of the repository and reviewed like code, which is why they count as trusted.
+All other text is escaped.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../" rel="prev">← DJ gear service app</a>
+<a href="../../banksync/" rel="next">Dolibarr BankSync →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/xdj-rr/blob/main/docs/devices.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/xdj-rr/blob/main/LICENSE">SdWa5, MIT</a></p>
+</div>
+</body>
+</html>

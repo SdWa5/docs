@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pioneer XDJ-RR service test mode: panel map and checklist – SdWa5</title>
+<meta name="description" content="A small web app that leads through the service test mode of DJ gear with a panel map and a checklist. The first device is the Pioneer XDJ-RR.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/xdj-rr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pioneer XDJ-RR service test mode: panel map and checklist">
+<meta property="og:description" content="A small web app that leads through the service test mode of DJ gear with a panel map and a checklist. The first device is the Pioneer XDJ-RR.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/xdj-rr/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../dsp-editor/">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../dsp-editor/manual/">Browser editor</a></div></li>
+<li><div><a href="../dsp-editor/auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="../dsp-editor/api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../dsp-editor/protocol/">Control protocol</a></div></li>
+<li><a href="mods/">XDJ-RR modding</a></li>
+<li><a href="./" aria-current="page">DJ gear service app</a>
+<ul>
+<li><a href="#status">Status</a></li>
+<li><a href="#the-unit">The unit</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#authors">Authors</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+</li>
+<li><div><a href="device-files/">Device files</a></div></li>
+<li><a href="../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Software</a></nav>
+<h1 id="sdwa5-xdj-rr">DJ gear service app</h1>
+<p>A small Symfony app for the service test mode of DJ gear. It shows a map of the device's panel and a checklist of
+every control, grouped by the test mode that checks it. Each control is marked as ok or faulty, with symptoms and a
+note. The results are stored right away and can be read back as a report, so worn controls can be matched to
+donors, workarounds or spare parts.</p>
+<p>The first and only device so far is the association's Pioneer XDJ-RR.</p>
+<h2 id="status">Status</h2>
+<p>The app runs locally under ddev and has no production deployment. The checklist and the map were ported from
+a one-page prototype. Device files live in <a href="https://github.com/SdWa5/xdj-rr/tree/main/devices"><code>devices/</code></a>, so a further device needs a YAML file and no code.</p>
+<h2 id="the-unit">The unit</h2>
+<p>The association's XDJ-RR runs stock firmware 1.08 with <a href="https://github.com/DJJohanLi/RRMODS">RRMODS</a>
+loaded from a USB stick (RAM-only, reverts on a power-cycle). It unlocks extra effects, slip and
+stems and reassigns some SHIFT controls. See <a href="mods/">docs/mods.md</a>. The service test mode in
+this app runs on stock behaviour.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><a href="https://ddev.com">ddev</a> with Docker. The project config pins PHP 8.4 and Node 24, and it needs no database
+container, because results are stored in SQLite under <code>var/</code>.</li>
+</ul>
+<p>PHP and Composer run inside the container, so the host needs neither.</p>
+<h2 id="installation">Installation</h2>
+<pre><code class="language-sh">ddev start
+ddev composer install
+ddev exec bin/console doctrine:migrations:migrate --no-interaction
+</code></pre>
+<p>The app then answers at <a href="https://sdwa5-xdj-rr.ddev.site">https://sdwa5-xdj-rr.ddev.site</a>. <code>ddev describe</code> lists the direct port as well, for a
+browser that cannot reach the ddev router.</p>
+<h2 id="usage">Usage</h2>
+<h3 id="checklist">Checklist</h3>
+<ol>
+<li>Start the device's test mode as the intro of the device page describes. On the XDJ-RR that is holding DECK 1
+MEMORY and DECK 1 TEMPO RANGE while switching on.</li>
+<li>Open the device on the start page and work through the modes. Tap a control on the map or in the list, then
+mark it <strong>OK</strong> or <strong>Fault</strong>. A fault takes symptoms and a note.</li>
+<li>Every mark is saved on the spot, and a note once typing pauses or the page is left. Pressing the active status
+again resets the control to untested. A note stays with its control until it is cleared.</li>
+</ol>
+<h3 id="report">Report</h3>
+<pre><code class="language-sh">ddev exec bin/console app:checks:report xdj-rr
+ddev exec bin/console app:checks:report xdj-rr --format=json
+</code></pre>
+<p>The table lists faults first, then the other marked controls in the order of the device file. The JSON form carries
+the same rows for scripts and agents. An unknown device or format ends with exit code 2.</p>
+<h3 id="json-api">JSON API</h3>
+<p>The checklist page loads and saves its results here. Errors come back as JSON with <code>title</code>, <code>status</code> and <code>detail</code>.
+Only a path or method that matches neither route answers in HTML, unless the request sends
+<code>Accept: application/json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method and path</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/devices/{slug}/checks</code></td>
+<td>Every stored result by control id. Controls without one are absent.</td>
+</tr>
+<tr>
+<td><code>PUT /api/devices/{slug}/checks/{controlId}</code></td>
+<td>Stores one result and returns it. A blank result deletes the row and returns 204.</td>
+</tr>
+</tbody>
+</table>
+<p>A result looks like this.</p>
+<pre><code class="language-json">{&quot;status&quot;: &quot;fault&quot;, &quot;symptoms&quot;: [&quot;Triggers twice&quot;], &quot;note&quot;: &quot;every third press&quot;, &quot;updatedAt&quot;: &quot;2026-11-15T10:00:00+00:00&quot;}
+</code></pre>
+<p>A <code>PUT</code> replaces the whole result. <code>status</code> is required and is <code>untested</code>, <code>ok</code> or <code>fault</code>. <code>symptoms</code> and <code>note</code>
+are optional, and leaving one out clears it. Symptoms are allowed on a fault only, and each must be one the
+control's kind offers in the device file. The note holds at most 500 characters. A body that breaks one of these
+rules answers 422, and an unknown device or control answers 404.</p>
+<h3 id="adding-a-device">Adding a device</h3>
+<p>Copy <a href="https://github.com/SdWa5/xdj-rr/blob/main/devices/xdj-rr.yaml"><code>devices/xdj-rr.yaml</code></a> to <code>devices/&lt;slug&gt;.yaml</code> and describe the new device. The format,
+the shape types of the map and the checks a file has to pass are in <a href="device-files/">docs/devices.md</a>.
+<code>ddev composer lint</code> checks the YAML syntax, and <code>ddev composer test</code> loads every shipped device file.</p>
+<h2 id="development">Development</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ddev composer cs</code></td>
+<td>Symfony coding standard (<code>cs-fix</code> applies it)</td>
+</tr>
+<tr>
+<td><code>ddev composer lint</code></td>
+<td>YAML syntax of <code>config/</code>, <code>devices/</code> and the CI workflow</td>
+</tr>
+<tr>
+<td><code>ddev composer stan</code></td>
+<td>PHPStan level 8 on <code>src/</code> and <code>tests/</code></td>
+</tr>
+<tr>
+<td><code>ddev composer test</code></td>
+<td>PHPUnit, with a fresh SQLite test database built by the migrations</td>
+</tr>
+<tr>
+<td><code>ddev composer test-js</code></td>
+<td>Node tests of the browser modules in <code>assets/checklist/</code></td>
+</tr>
+<tr>
+<td><code>ddev composer ci</code></td>
+<td>All of the above, in that order</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SdWa5/xdj-rr/blob/main/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a> runs the same checks on every push, plus a gitleaks scan of
+the working tree and the full history.</p>
+<h2 id="authors">Authors</h2>
+<p>Musikverein Schmeiß die Wand an 5 (SdWa5). Org-level documentation lives in the association's
+<a href="https://github.com/SdWa5/docs"><code>docs</code></a> repository.</p>
+<h2 id="license">License</h2>
+<p><a href="https://github.com/SdWa5/xdj-rr/blob/main/LICENSE">MIT</a>.</p>
+<p>sdwa5-xdj-rr is not affiliated with or endorsed by AlphaTheta or Pioneer DJ. The product names only say which device it
+works with.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="mods/" rel="prev">← XDJ-RR modding</a>
+<a href="device-files/" rel="next">Device files →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/xdj-rr/blob/main/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/xdj-rr/blob/main/LICENSE">SdWa5, MIT</a></p>
+</div>
+</body>
+</html>

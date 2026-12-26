@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pioneer XDJ-RR modding with RRMODS on firmware 1.08 – SdWa5</title>
+<meta name="description" content="What the free mod RRMODS adds to a Pioneer XDJ-RR, such as all 8 Beat FX, 12 more Color FX, slip and stems. It runs from a USB stick and installs nothing.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/xdj-rr/mods/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pioneer XDJ-RR modding with RRMODS on firmware 1.08">
+<meta property="og:description" content="What the free mod RRMODS adds to a Pioneer XDJ-RR, such as all 8 Beat FX, 12 more Color FX, slip and stems. It runs from a USB stick and installs nothing.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/xdj-rr/mods/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../../">Contents</a></li>
+<li><a href="../../dsp-editor/">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../../dsp-editor/manual/">Browser editor</a></div></li>
+<li><div><a href="../../dsp-editor/auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="../../dsp-editor/api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../../dsp-editor/protocol/">Control protocol</a></div></li>
+<li><a href="./" aria-current="page">XDJ-RR modding</a>
+<ul>
+<li><a href="#what-you-get">What you get</a></li>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#load-it">Load it</a></li>
+<li><a href="#firmware-108">Firmware 1.08</a></li>
+<li><a href="#service-checklist">Service checklist</a></li>
+</ul>
+</li>
+<li><a href="../">DJ gear service app</a></li>
+<li><div><a href="../device-files/">Device files</a></div></li>
+<li><a href="../../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="../../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../../">Docs</a> › <a href="../../">Software</a></nav>
+<h1 id="xdj-rr-modding">XDJ-RR modding</h1>
+<p><a href="https://github.com/DJJohanLi/RRMODS">RRMODS</a> by Johan Li switches on features that are built into the Pioneer XDJ-RR
+but out of reach, and adds new ones. It runs from a USB stick in the memory of the unit and installs nothing. Switching
+the unit off and on brings back the stock firmware. RRMODS is free software (GPL-3.0 or later) and not affiliated with
+AlphaTheta. Our XDJ-RR runs version 1.1.0 of it.</p>
+<h2 id="what-you-get">What you get</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 8 Beat FX instead of 3</td>
+<td>Hold BEAT ◀ + ▶ for 1.2 s, tap to choose, hold again</td>
+</tr>
+<tr>
+<td>Free time for the Beat FX, to the millisecond</td>
+<td>SHIFT + LEVEL/DEPTH</td>
+</tr>
+<tr>
+<td>12 more Color FX in 4 banks</td>
+<td>Hold a Color FX button for 1 s</td>
+</tr>
+<tr>
+<td>A PARAMETER knob for the Color FX</td>
+<td>AUX knob, while the AUX switch is OFF</td>
+</tr>
+<tr>
+<td>An EQ for the effects alone</td>
+<td>MIC EQ knobs, while the MIC switch is OFF</td>
+</tr>
+<tr>
+<td>Slip</td>
+<td>SHIFT + MEMORY</td>
+</tr>
+<tr>
+<td>Reverse, or slip reverse while slip is on</td>
+<td>SHIFT + DELETE</td>
+</tr>
+<tr>
+<td>Vinyl brake and spin-up</td>
+<td>SHIFT + AUX knob</td>
+</tr>
+<tr>
+<td>Stems, made on a computer before</td>
+<td>Hold BEAT LOOP for 0.5 s, then the pads</td>
+</tr>
+<tr>
+<td>Beat jumps of 16 to 128 beats</td>
+<td>BEAT JUMP again on page 2</td>
+</tr>
+<tr>
+<td>Beat FX on the microphone or AUX</td>
+<td>SHIFT + Beat FX channel switch</td>
+</tr>
+<tr>
+<td>Backspin, reverse roll, channel EQ up to +12 dB, key notation</td>
+<td>MODS menu</td>
+</tr>
+<tr>
+<td>Waveforms in 3 bands, more of the track ahead, FLAC files</td>
+<td>On from the start</td>
+</tr>
+<tr>
+<td>Screenshots</td>
+<td>SHIFT + TAG LIST</td>
+</tr>
+<tr>
+<td>MODS menu</td>
+<td>SHIFT + MENU</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/DJJohanLi/RRMODS#the-features-in-detail">manual of RRMODS</a> explains each of them, and
+<code>RRMODS.txt</code> on the stick switches them on and off.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>An XDJ-RR on firmware <a href="#firmware-108">1.08</a>. On any other version RRMODS changes nothing.</li>
+<li>A USB stick formatted as FAT32. Your music can be on the same stick.</li>
+<li>The zip file of the <a href="https://github.com/DJJohanLi/RRMODS/releases/latest">newest release</a></li>
+</ul>
+<h2 id="load-it">Load it</h2>
+<ol>
+<li>Unzip the file and copy <code>autoexec.bin</code> and <code>RRMODS.txt</code> to the stick, outside of any folder. This is needed once.</li>
+<li>Switch the XDJ-RR on and wait until it has fully booted.</li>
+<li>Insert the stick. After a few seconds the screen shows for 3 seconds how many mods are loaded.</li>
+</ol>
+<p>RRMODS stays until the unit goes off, also without the stick. Set Power Management in UTILITY to OFF, because waking up
+from standby is a fresh start without the mods.</p>
+<p>Try it at home before a set. RRMODS comes without any warranty, and its manual lists the
+<a href="https://github.com/DJJohanLi/RRMODS#good-to-know">known issues</a>.</p>
+<h2 id="firmware-108">Firmware 1.08</h2>
+<p>AlphaTheta released it on 13 May 2025. The file is on the
+<a href="https://support.alphatheta.com/en-US/articles/4405088896665">firmware page</a> of the XDJ-RR, and the
+<a href="https://support.alphatheta.com/en-US/articles/4413945933209">update guide</a> leads through the update.</p>
+<p>The update starts with <strong>USB1 STOP</strong> and <strong>RELOOP/EXIT</strong> held while switching on. The service test mode of the unit
+starts with other buttons, DECK 1 MEMORY and DECK 1 TEMPO RANGE.</p>
+<h2 id="service-checklist">Service checklist</h2>
+<p>The checklist of the <a href="../">DJ gear service app</a> tests the stock functions. With RRMODS loaded, the controls in
+the table above do more, so a control that passes the test can still behave differently live. RRMODS adds functions and
+repairs none. A faulty control keeps the workaround that the checklist names.</p>
+<p>The checklist names AUX TRIM, MIC LEVEL and the two MIC EQ knobs as donor candidates. RRMODS gives all of them but MIC
+LEVEL a job, so only MIC LEVEL is a donor without a loss there.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../../dsp-editor/protocol/" rel="prev">← Control protocol</a>
+<a href="../" rel="next">DJ gear service app →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/xdj-rr/blob/main/docs/mods.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/xdj-rr/blob/main/LICENSE">SdWa5, MIT</a></p>
+</div>
+</body>
+</html>

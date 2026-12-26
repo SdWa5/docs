@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolibarr PmTools: REST and MCP tools for tickets – SdWa5</title>
+<meta name="description" content="Dolibarr module with REST endpoints for ticket dictionaries and for closing, canceling and reopening tickets, and MCP tools for its ai module.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/pmtools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dolibarr PmTools: REST and MCP tools for tickets">
+<meta property="og:description" content="Dolibarr module with REST endpoints for ticket dictionaries and for closing, canceling and reopening tickets, and MCP tools for its ai module.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/pmtools/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../dsp-editor/">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../dsp-editor/manual/">Browser editor</a></div></li>
+<li><div><a href="../dsp-editor/auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="../dsp-editor/api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../dsp-editor/protocol/">Control protocol</a></div></li>
+<li><a href="../xdj-rr/mods/">XDJ-RR modding</a></li>
+<li><a href="../xdj-rr/">DJ gear service app</a></li>
+<li><div><a href="../xdj-rr/device-files/">Device files</a></div></li>
+<li><a href="../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="./" aria-current="page">Dolibarr PmTools</a>
+<ul>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#rest-api">REST API</a></li>
+<li><a href="#mcp-tools">MCP tools</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+</li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Software</a></nav>
+<h1 id="dolibarr-pmtools">Dolibarr PmTools</h1>
+<p>PmTools is a Dolibarr external module that fills the gaps of the core REST API and the core MCP
+server for ticket and project work. It adds:</p>
+<ul>
+<li><strong>REST endpoints</strong> for writing the ticket dictionaries (types, severities, categories) and for
+closing, canceling and reopening tickets the way the ticket card does;</li>
+<li><strong>MCP tools</strong> for the MCP server that ships with Dolibarr 24 (module <code>ai</code>), covering tickets,
+projects and the ticket dictionaries, which the core server does not offer.</li>
+</ul>
+<p>Both sides call one service class, so validation, rights and behaviour are the same whichever way a
+client comes in. Every write goes through the core classes with the caller's rights, so triggers,
+the ticket history and <code>date_close</code> match what the user interface does.</p>
+<p>The module follows SemVer from 1.0.0. A minor release changes nothing a deployment relies on, so
+pinning the major version is safe. Deployments check out a tag.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Dolibarr 24.0 or later, with the modules Tickets and, for the MCP tools, <code>ai</code> enabled</li>
+<li>PHP 8.1 or later</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<p>Clone the repository as <code>custom/pmtools</code> and check out a tag, then enable <strong>PmTools</strong> in
+Setup → Modules. On erp.sdwa5.org this is <code>tools/dolibarr/deploy-module.sh pmtools https://github.com/SdWa5/dolibarr-pmtools.git v1.0.0</code> from <code>sdwa5-vps</code>.</p>
+<p>Writing a dictionary needs an admin or the right <strong>Manage ticket dictionaries</strong> (5003021).
+Closing, canceling and reopening needs the same right the ticket card asks for, which is the ticket
+write right, or &quot;manage advanced&quot; when <code>MAIN_USE_ADVANCED_PERMS</code> is on.</p>
+<h2 id="rest-api">REST API</h2>
+<p>All paths are below <code>/api/index.php/pmtools</code> and take the usual <code>DOLAPIKEY</code> header.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>dictionary/{name}</code></td>
+<td>Lists the entries of <code>ticket_types</code>, <code>ticket_severities</code> or <code>ticket_categories</code>, inactive ones included</td>
+</tr>
+<tr>
+<td>POST, PUT</td>
+<td><code>dictionary/{name}</code></td>
+<td>Creates an entry or updates it by <code>code</code>. Body: <code>code</code>, <code>label</code> (required when new), <code>pos</code>, <code>description</code>, <code>active</code>, <code>use_default</code>, plus <code>color</code> for severities and <code>public</code> for categories</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>tickets/{id}/close</code></td>
+<td>Closes a ticket as solved</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>tickets/{id}/cancel</code></td>
+<td>Closes a ticket as not solved</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>tickets/{id}/reopen</code></td>
+<td>Reopens a closed or canceled ticket</td>
+</tr>
+</tbody>
+</table>
+<p><code>{id}</code> is a ticket ref such as <code>TS2610-0050</code> or the numeric id. Every write answers with an
+<code>action</code> of <code>created</code>, <code>updated</code>, <code>closed</code>, <code>canceled</code>, <code>reopened</code> or <code>unchanged</code>, so repeating a call
+is harmless. Turning a closed ticket into a canceled one, or back, answers 409, because it needs a
+reopen first. Bad input answers 400, a missing right 403 and an unknown ticket 404.</p>
+<pre><code class="language-sh">curl -H &quot;DOLAPIKEY: $KEY&quot; -H 'Content-Type: application/json' \
+  --data '{&quot;code&quot;:&quot;RECURRING&quot;,&quot;label&quot;:&quot;Dauerauftrag&quot;,&quot;pos&quot;:50}' \
+  https://erp.example.org/api/index.php/pmtools/dictionary/ticket_types
+</code></pre>
+<h2 id="mcp-tools">MCP tools</h2>
+<p>The module registers these tools through the <code>addMcpTools</code> hook. They run with the rights of the
+MCP service user (<code>AI_MCP_USER_ID</code>). Each definition carries <code>readOnlyHint</code> and <code>destructiveHint</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Read-only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pm_tickets_list</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>pm_ticket_get</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>pm_ticket_create</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>pm_ticket_update</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>pm_ticket_add_message</code></td>
+<td>no, private and without mail by default</td>
+</tr>
+<tr>
+<td><code>pm_ticket_close</code></td>
+<td>no, marked destructive</td>
+</tr>
+<tr>
+<td><code>pm_ticket_reopen</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>pm_projects_list</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>pm_ticket_dictionary_list</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>pm_ticket_dictionary_upsert</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>A failing call returns a text result that starts with <code>Error:</code> and says why. The core server would
+turn a thrown error into a bare &quot;Internal server error&quot;.</p>
+<h2 id="development">Development</h2>
+<pre><code class="language-sh">docker run --rm -u &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/app -w /app composer:2 install
+docker run --rm -u &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/app -w /app php:8.1-cli vendor/bin/phpunit --testsuite unit
+</code></pre>
+<p>The integration suite needs a Dolibarr 24 container with this checkout mounted as <code>custom/pmtools</code>.
+Each test runs inside a transaction that is rolled back.</p>
+<pre><code class="language-sh">docker exec -u www-data -e DOLIBARR_MAIN_INC=/var/www/html/master.inc.php \
+  -w /var/www/html/custom/pmtools &lt;container&gt; vendor/bin/phpunit --testsuite integration
+</code></pre>
+<p>Code follows the Symfony coding standards (<code>.php-cs-fixer.dist.php</code>). Changes are listed in
+<a href="https://github.com/SdWa5/dolibarr-pmtools/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<h2 id="license">License</h2>
+<p>GPL-3.0-or-later, see <a href="https://github.com/SdWa5/dolibarr-pmtools/blob/main/LICENSE">LICENSE</a>.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../banksync/paypal/" rel="prev">← PayPal and auto-posting</a>
+
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/dolibarr-pmtools/blob/main/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/dolibarr-pmtools/blob/main/LICENSE">SdWa5, GPL-3.0-or-later</a></p>
+</div>
+</body>
+</html>

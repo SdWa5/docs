@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SdWa5 2x12 inch three-way horn top: 3D model – SdWa5</title>
+<meta name="description" content="3D model, drivers and passive crossover design of the three-way horn top that SdWa5 built itself, with two 12 inch woofers and 3D-printed HF horns.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/self-built-top-2x12/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SdWa5 2x12 inch three-way horn top: 3D model">
+<meta property="og:description" content="3D model, drivers and passive crossover design of the three-way horn top that SdWa5 built itself, with two 12 inch woofers and 3D-printed HF horns.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/self-built-top-2x12/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/self-built-top-2x12/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="./" aria-current="page">SdWa5 2×12″ top</a>
+<ul>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#crossover">Crossover</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#filters">Filters</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../measuring/">Measuring a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="sdwa5-212-top">SdWa5 2×12″ top</h1>
+<p><img class="dark-only" src="preview-closed.webp" alt="The SdWa5 2×12″ top" loading="lazy"><img class="light-only" src="preview-closed-light.webp" alt="The SdWa5 2×12″ top" loading="lazy"></p>
+<p>A three-way horn top with five drivers that SdWa5 designed and built. It is modelled on the Tecnare M2122 and no copy
+of it: the front, the crossover, the HF drivers and the sockets are our own.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td>None yet, because nobody has taken the finished cabinet's dimensions</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td><a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/published/self-built-top-2x12/self-built-top-2x12.glb">Turn it in the browser</a> · <a href="self-built-top-2x12.glb" download="">GLB</a></td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Our own design</td>
+</tr>
+<tr>
+<td>At SdWa5</td>
+<td><a href="https://sdwa5.org/Hardware/">Number, drivers and power</a></td>
+</tr>
+</tbody>
+</table>
+<p>The model takes its outer size of 500 × 960 × 520 mm from the M2122, its front is read off photographs to about 10 mm,
+and what lies behind the mouths is an estimate.</p>
+<h2 id="drivers">Drivers</h2>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Driver</th>
+<th>Horn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LF</td>
+<td>2 × Eighteen Sound 12NMB1000, 12″</td>
+<td>Two horns that share a mouth of about 420 × 640 mm</td>
+</tr>
+<tr>
+<td>MF</td>
+<td>1 × PRV Audio D4400Ti-Nd, 2″ exit, 8 Ω</td>
+<td>One horn above them, with a mouth of about 370 × 130 mm</td>
+</tr>
+<tr>
+<td>HF</td>
+<td>2 × PRV Audio D280Ti-B, 1″</td>
+<td>Two 3D-printed horns inside the LF horns, 140 × 70 mm at the mouth and 75 mm deep</td>
+</tr>
+</tbody>
+</table>
+<h2 id="crossover">Crossover</h2>
+<p>The LF way has an amplifier channel of its own. A passive third-order Butterworth crossover at 6.5 kHz splits a second
+channel between MF and HF. These are the values of its design. The built board has not been compared with them.</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Parts, from the input to the driver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MF, low-pass for 8 Ω</td>
+<td>0.29 mH in series, 4.08 µF across, 0.10 mH in series</td>
+</tr>
+<tr>
+<td>HF, high-pass for 4 Ω, with both drivers in parallel</td>
+<td>4.08 µF in series, 0.07 mH across, 12.24 µF in series</td>
+</tr>
+<tr>
+<td>HF, L-pad of −5 dB behind the high-pass</td>
+<td>1.75 Ω in series, 5.14 Ω across, both 20 W wirewound</td>
+</tr>
+</tbody>
+</table>
+<p>The HF drivers are connected with reversed polarity. The cabinet has two NL4 sockets.</p>
+<h2 id="measurements">Measurements</h2>
+<p>On 2026-12-17 it played in a hall on the same spot as two factory M2122 and through the same filters, still without
+its printed HF horns. Up to 2.5 kHz every third-octave band was within about 2 dB of the factory tops, and from 3.15 to
+16 kHz it was 2 to 7 dB lower.</p>
+<p><img class="dark-only" src="../../dsp/speakers/self-built-top-2x12-hall.svg" alt="Level of the SdWa5 2×12″ top and two factory tops on the same spot in a hall" loading="lazy"><img class="light-only" src="../../dsp/speakers/self-built-top-2x12-hall-light.svg" alt="Level of the SdWa5 2×12″ top and two factory tops on the same spot in a hall" loading="lazy"></p>
+<p>0 dB is the mean of the first factory top from 250 Hz to 2.5 kHz. Each curve is the mean of three mics on the floor,
+2 and 4 m away. The hall sessions show <a href="../../dsp/hall-sessions.html#tecnare-full">each mic alone</a> and
+<a href="../../dsp/hall-sessions.html#tecnare-3">each way of this top</a>, which they call Tecnare 3.</p>
+<h2 id="filters">Filters</h2>
+<p>Our tops get these filters, one for the LF way and one for MF and HF together. The curves show the processing alone,
+without the cabinet.</p>
+<p><img class="dark-only" src="../../dsp/speakers/self-built-top-2x12-filters.svg" alt="Filters of the tops and the subs" loading="lazy"><img class="light-only" src="../../dsp/speakers/self-built-top-2x12-filters-light.svg" alt="Filters of the tops and the subs" loading="lazy"></p>
+<p><a href="../../dsp/stack.html#stages">Settings</a> lists every value.</p>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="self-built-top-2x12.glb" download=""><code>self-built-top-2x12.glb</code></a> is the 3D model, generated from the numbers above.</li>
+<li><a href="https://github.com/SdWa5/3d/blob/main/specs/speakers/sdwa5/self-built-top-2x12.yaml"><code>self-built-top-2x12.yaml</code></a> is its spec, with every dimension
+and where it comes from.</li>
+</ul>
+<h2 id="licence">Licence</h2>
+<p>The design is SdWa5's own. The model is published under CC BY-SA 4.0.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../eighteensound-2way-15/" rel="prev">← Eighteen Sound 15″ 2-way top</a>
+<a href="../tha-fighter-horn-15/" rel="next">THA 15″ Fighter horn →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/published/self-built-top-2x12/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

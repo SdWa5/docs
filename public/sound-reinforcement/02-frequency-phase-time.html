@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Frequency, phase and time – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers how a device or a system changes a signal depending on its frequency, and why time and phase belong in the same picture as level. It…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/02-frequency-phase-time.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2. Frequency, phase and time">
+<meta property="og:description" content="This chapter answers how a device or a system changes a signal depending on its frequency, and why time and phase belong in the same picture as level. It…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/02-frequency-phase-time.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html" aria-current="page">2. Frequency, phase and time</a>
+<ul>
+<li><a href="#the-transfer-function">The transfer function</a></li>
+<li><a href="#octaves-decades-and-standard-bands">Octaves, decades and standard bands</a></li>
+<li><a href="#phase-group-delay-and-minimum-phase">Phase, group delay and minimum phase</a></li>
+<li><a href="#filters-and-slopes">Filters and slopes</a></li>
+<li><a href="#voices-instruments-and-harmonics">Voices, instruments and harmonics</a></li>
+<li><a href="#the-comb-filter">The comb filter</a></li>
+<li><a href="#square-waves-and-other-legacy-tests">Square waves and other legacy tests</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="2-frequency-phase-and-time">2. Frequency, phase and time</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers how a device or a system changes a signal depending on its frequency, and why time and phase
+belong in the same picture as level. It introduces the transfer function, the frequency bands used for measurement
+and equalisation, filters and their slopes, the frequency content of voices and instruments, and the comb filter
+that appears whenever a signal meets a delayed copy of itself.</p>
+<h2 id="the-transfer-function">The transfer function</h2>
+<p>The classic definition of frequency response uses a sine generator, a black box and a level meter. The generator is
+swept across the audio band at constant level, and the output level is plotted against frequency. The plot shows
+which frequencies pass and how much each one is raised or lowered.</p>
+<p>That plot is half of the description. Any linear device changes two things at each frequency, the <strong>magnitude</strong>
+(how much larger or smaller the output is) and the <strong>phase</strong> (how far the output is shifted in time against the
+input). Together they form the <strong>transfer function</strong> <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(f)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span></span></span></span></eq>. Two devices with identical magnitude curves can sound
+different and combine differently with other devices if their phase curves differ.</p>
+<p>The transfer function has a twin in the time domain, the <strong>impulse response</strong>. It is the output of the device when
+the input is a single, infinitely short click. The impulse response and the transfer function contain exactly the
+same information, and the Fourier transform (computed as an FFT) converts one into the other. Modern measurement
+software never sweeps a sine slowly past a meter. It plays a known signal, such as a sweep, pink noise or the
+programme itself, records the output, and computes the transfer function by comparing output and input (chapter 16).</p>
+<figure class="diagram"><svg id="diagram-3" width="936" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="264" viewBox="4 4 936 264" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-3{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-3 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-3 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-3 .error-icon{fill:#552222;}#diagram-3 .error-text{fill:#552222;stroke:#552222;}#diagram-3 .edge-thickness-normal{stroke-width:1px;}#diagram-3 .edge-thickness-thick{stroke-width:3.5px;}#diagram-3 .edge-pattern-solid{stroke-dasharray:0;}#diagram-3 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-3 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-3 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-3 .marker{fill:#666;stroke:#666;}#diagram-3 .marker.cross{stroke:#666;}#diagram-3 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-3 p{margin:0;}#diagram-3 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-3 .cluster-label text{fill:#333;}#diagram-3 .cluster-label span{color:#333;}#diagram-3 .cluster-label span p{background-color:transparent;}#diagram-3 .label text,#diagram-3 span{fill:#000000;color:#000000;}#diagram-3 .node rect,#diagram-3 .node circle,#diagram-3 .node ellipse,#diagram-3 .node polygon,#diagram-3 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-3 .rough-node .label text,#diagram-3 .node .label text,#diagram-3 .image-shape .label,#diagram-3 .icon-shape .label{text-anchor:middle;}#diagram-3 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-3 .rough-node .label,#diagram-3 .node .label,#diagram-3 .image-shape .label,#diagram-3 .icon-shape .label{text-align:center;}#diagram-3 .node.clickable{cursor:pointer;}#diagram-3 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-3 .arrowheadPath{fill:#333333;}#diagram-3 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-3 .flowchart-link{stroke:#666;fill:none;}#diagram-3 .edgeLabel{background-color:white;text-align:center;}#diagram-3 .edgeLabel p{background-color:white;}#diagram-3 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-3 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-3 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-3 .cluster text{fill:#333;}#diagram-3 .cluster span{color:#333;}#diagram-3 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-3 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-3 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-3 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-3 rect.text{fill:none;stroke-width:0;}#diagram-3 .icon-shape,#diagram-3 .image-shape{background-color:white;text-align:center;}#diagram-3 .icon-shape p,#diagram-3 .image-shape p{background-color:white;padding:2px;}#diagram-3 .icon-shape .label rect,#diagram-3 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-3 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-3 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-3 .node .neo-node{stroke:#999;}#diagram-3 [data-look="neo"].node rect,#diagram-3 [data-look="neo"].cluster rect,#diagram-3 [data-look="neo"].node polygon{stroke:url(#diagram-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-3 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-3 [data-look="neo"].node path{stroke:url(#diagram-3-gradient);stroke-width:1px;}#diagram-3 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-3 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-3 [data-look="neo"].node circle{stroke:url(#diagram-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-3 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-3 [data-look="neo"].icon-shape .icon{fill:url(#diagram-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-3 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-3 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-3_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-3_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-3_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-3_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-3_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-3_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-3_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-3_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-3_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-3_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-3_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-3_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M164,111.33333333333333L176.92893218813452,111.33333333333333Q184,111.33333333333333 184,104.26226552146785L184,89.9044011451988Q184,82.83333333333333 191.07106781186548,82.83333333333333L200,82.83333333333333" id="diagram-3-L_gen_dut_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 55.17165756225586 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_gen_dut_0" data-points="W3sieCI6MTY0LCJ5IjoxMTEuMzMzMzMzMzMzMzMzMzN9LHsieCI6MTg0LCJ5IjoxMTEuMzMzMzMzMzMzMzMzMzN9LHsieCI6MTg0LCJ5Ijo4Mi44MzMzMzMzMzMzMzMzM30seyJ4IjoyMDQsInkiOjgyLjgzMzMzMzMzMzMzMzMzfV0=" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M164,136.66666666666666L176.92893218813452,136.66666666666666Q184,136.66666666666666 184,143.73773447853213L184,187.76226552146784Q184,194.83333333333331 191.07106781186548,194.83333333333331L280,194.83333333333331L392,194.83333333333331" id="diagram-3-L_gen_ref_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 276.83831787109375 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_gen_ref_0" data-points="W3sieCI6MTY0LCJ5IjoxMzYuNjY2NjY2NjY2NjY2NjZ9LHsieCI6MTg0LCJ5IjoxMzYuNjY2NjY2NjY2NjY2NjZ9LHsieCI6MTg0LCJ5IjoxOTQuODMzMzMzMzMzMzMzMzF9LHsieCI6MjgwLCJ5IjoxOTQuODMzMzMzMzMzMzMzMzF9LHsieCI6Mzk2LCJ5IjoxOTQuODMzMzMzMzMzMzMzMzF9XQ==" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M356,82.83333333333333L392,82.83333333333333" id="diagram-3-L_dut_meas_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_dut_meas_0" data-points="W3sieCI6MzU2LCJ5Ijo4Mi44MzMzMzMzMzMzMzMzM30seyJ4IjozOTYsInkiOjgyLjgzMzMzMzMzMzMzMzMzfV0=" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M548,194.83333333333331L560.9289321881345,194.83333333333331Q568,194.83333333333331 568,187.76226552146784L568,143.73773447853213Q568,136.66666666666666 575.0710678118655,136.66666666666666L584,136.66666666666666" id="diagram-3-L_ref_fft_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 84.8384017944336 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_ref_fft_0" data-points="W3sieCI6NTQ4LCJ5IjoxOTQuODMzMzMzMzMzMzMzMzF9LHsieCI6NTY4LCJ5IjoxOTQuODMzMzMzMzMzMzMzMzF9LHsieCI6NTY4LCJ5IjoxMzYuNjY2NjY2NjY2NjY2NjZ9LHsieCI6NTg4LCJ5IjoxMzYuNjY2NjY2NjY2NjY2NjZ9XQ==" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M548,82.83333333333333L560.9289321881345,82.83333333333333Q568,82.83333333333333 568,89.9044011451988L568,104.26226552146785Q568,111.33333333333333 575.0710678118655,111.33333333333333L584,111.33333333333333" id="diagram-3-L_meas_fft_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 55.171730041503906 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_meas_fft_0" data-points="W3sieCI6NTQ4LCJ5Ijo4Mi44MzMzMzMzMzMzMzMzM30seyJ4Ijo1NjgsInkiOjgyLjgzMzMzMzMzMzMzMzMzfSx7IngiOjU2OCwieSI6MTExLjMzMzMzMzMzMzMzMzMzfSx7IngiOjU4OCwieSI6MTExLjMzMzMzMzMzMzMzMzMzfV0=" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M740,105L752.9289321881345,105Q760,105 760,97.92893218813452L760,43.071067811865476Q760,36 767.0710678118655,36L776,36" id="diagram-3-L_fft_mag_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 95.67171478271484 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_fft_mag_0" data-points="W3sieCI6NzQwLCJ5IjoxMDV9LHsieCI6NzYwLCJ5IjoxMDV9LHsieCI6NzYwLCJ5IjozNn0seyJ4Ijo3ODAsInkiOjM2fV0=" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M740,124L776,124" id="diagram-3-L_fft_ph_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_fft_ph_0" data-points="W3sieCI6NzQwLCJ5IjoxMjR9LHsieCI6NzgwLCJ5IjoxMjR9XQ==" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path><path d="M740,143L752.9289321881345,143Q760,143 760,150.07106781186548L760,216.92893218813452Q760,224 767.0710678118655,224L776,224" id="diagram-3-L_fft_ir_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 107.6717300415039 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_fft_ir_0" data-points="W3sieCI6NzQwLCJ5IjoxNDN9LHsieCI6NzYwLCJ5IjoxNDN9LHsieCI6NzYwLCJ5IjoyMjR9LHsieCI6NzgwLCJ5IjoyMjR9XQ==" data-look="neo" marker-end="url(#diagram-3_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"></g><g class="nodes"><g class="node default" id="diagram-3-flowchart-gen-0" data-look="neo" transform="translate(88, 124)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Test signal<br>sweep, noise or music</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-dut-1" data-look="neo" transform="translate(280, 82.83333333333333)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Device or system<br>under test</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-ref-3" data-look="neo" transform="translate(472, 194.83333333333331)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Reference channel</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-meas-5" data-look="neo" transform="translate(472, 82.83333333333333)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Measurement channel</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-fft-7" data-look="neo" transform="translate(664, 124)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>FFT analyser<br>H = output / input</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-mag-11" data-look="neo" transform="translate(856, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Magnitude</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-ph-13" data-look="neo" transform="translate(856, 124)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Phase</p></span></div></foreignObject></g></g><g class="node default" id="diagram-3-flowchart-ir-15" data-look="neo" transform="translate(856, 224)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Impulse response</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-3-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-3-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-3-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<p>Reading a magnitude plot needs three habits.</p>
+<ul>
+<li><strong>Look for the tolerance.</strong> &quot;30 Hz to 18 kHz&quot; says nothing until a tolerance such as ±3 dB is added, and nothing
+reliable until the measurement conditions are stated. Chapter 8 deals with reading specifications.</li>
+<li><strong>Look for the smoothing.</strong> A curve averaged over a third of an octave hides narrow peaks and dips that a 1/24
+octave curve shows. Both are honest, but they answer different questions.</li>
+<li><strong>Look at the axes.</strong> A vertical scale of 50 dB makes a ±3 dB ripple disappear. A scale of 10 dB makes it look
+dramatic.</li>
+</ul>
+<p>Electronic devices such as preamps, mixing busses and power amplifiers are flat across the audio band to within a
+fraction of a decibel, unless they are meant to shape it. Microphones and loudspeakers are not flat, and the room is
+the least flat element of all. The response of the whole chain is the product of the individual responses, which in
+decibels means the sum. A loudspeaker 3 dB down at 60 Hz in a room that adds 8 dB at 60 Hz produces a 5 dB peak at
+the listener.</p>
+<h2 id="octaves-decades-and-standard-bands">Octaves, decades and standard bands</h2>
+<p>Hearing judges frequency by ratio, not by difference. The step from 100 Hz to 200 Hz sounds like the same musical
+interval as the step from 1 kHz to 2 kHz, although the second spans ten times as many hertz. A ratio of 2:1 is an
+<strong>octave</strong>, a ratio of 10:1 a <strong>decade</strong>, and one decade holds about 3.32 octaves. Frequency axes in audio are
+therefore logarithmic, with each decade taking the same width.</p>
+<p>For measurement and for graphic equalisers, the audio band is divided into standard bands of one octave or one third
+of an octave. Their centre frequencies are defined in ISO 266 and the filters in IEC 61260-1. The exact centres
+follow the base-ten series <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>1000</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">f_m = 1000 \cdot 10^{n/10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/10</span></span></span></span></span></span></span></span></span></span></span></span></eq> Hz for third-octave bands, which gives 1000, 1259, 1585,
+1995, 2512 Hz and so on. The base-two series <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1000 \cdot 2^{n/3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/3</span></span></span></span></span></span></span></span></span></span></span></span></eq> gives almost the same values, because <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>0.1</mn></msup></mrow><annotation encoding="application/x-tex">10^{0.1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.1</span></span></span></span></span></span></span></span></span></span></span></span></eq>
+(1.2589) and <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{1/3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/3</span></span></span></span></span></span></span></span></span></span></span></span></eq> (1.2599) differ by less than 0.1 %. Both are rounded to the familiar nominal labels.</p>
+<table>
+<thead>
+<tr>
+<th>Nominal third-octave centres (Hz)</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>25</td>
+<td>31.5</td>
+<td>40</td>
+<td>50</td>
+<td>63</td>
+<td>80</td>
+<td>100</td>
+<td>125</td>
+<td>160</td>
+</tr>
+<tr>
+<td>200</td>
+<td>250</td>
+<td>315</td>
+<td>400</td>
+<td>500</td>
+<td>630</td>
+<td>800</td>
+<td>1 k</td>
+<td>1.25 k</td>
+<td>1.6 k</td>
+</tr>
+<tr>
+<td>2 k</td>
+<td>2.5 k</td>
+<td>3.15 k</td>
+<td>4 k</td>
+<td>5 k</td>
+<td>6.3 k</td>
+<td>8 k</td>
+<td>10 k</td>
+<td>12.5 k</td>
+<td>16 k</td>
+</tr>
+</tbody>
+</table>
+<p>The octave centres are every third entry, from 31.5 Hz to 16 kHz. An equaliser whose bands sit on these centres
+matches a real-time analyser that uses the same standard, which is the point of the standard.</p>
+<p>Before dual-channel analysers, band measurements with <strong>pink noise</strong> were the main tool. Pink noise has equal energy
+in every octave, so it shows a flat line on a band analyser when the system is flat. Its weakness is the same as its
+strength. A third-octave band averages everything inside it, so a deep notch 1/12 octave wide disappears, and in a
+reverberant room the result says more about the room than about the loudspeaker. Chapter 16 explains why
+dual-channel FFT measurements have largely replaced it.</p>
+<h2 id="phase-group-delay-and-minimum-phase">Phase, group delay and minimum phase</h2>
+<p>A <strong>phase response</strong> shows the phase shift at each frequency. On its own it is hard to read, because a pure time
+delay produces a phase that falls steadily with frequency and wraps around every 360°. Two derived views are more
+useful.</p>
+<p><strong>Group delay</strong> is the time by which each part of the spectrum is delayed. For a pure delay it is flat, the same for
+all frequencies. For a filter it peaks around the filter's corner frequency. A loudspeaker typically delays its low
+frequencies by several milliseconds more than its highs, which is one reason a kick drum through a large system can
+sound late against the hi-hat even when every box is aligned.</p>
+<p><strong>Minimum phase</strong> describes systems whose phase follows directly from their magnitude. Most analog filters, single
+loudspeaker drivers, and most acoustic effects that are not reflections behave this way. For such systems, an
+equaliser that corrects the magnitude also corrects the phase. A reflection, or the overlap of two drivers at
+different distances, is not minimum phase. Equalisation cannot fix it, because its cause is a time difference, and
+the cure is to change the time difference or the geometry (chapter 20).</p>
+<p><strong>Linear phase</strong> means the same delay at every frequency, which keeps the shape of a waveform intact. FIR filters
+(see below) can be designed to have linear phase. Analog and IIR filters cannot.</p>
+<h2 id="filters-and-slopes">Filters and slopes</h2>
+<p>Filters pass some frequencies and attenuate others. The basic types are the <strong>high-pass</strong> (low cut), the
+<strong>low-pass</strong> (high cut), the <strong>band-pass</strong> and the <strong>notch</strong> (band stop). Equalisers, crossovers and limiter side
+chains are all built from them.</p>
+<p>A filter is described by its corner frequency, its slope and its shape.</p>
+<ul>
+<li>The <strong>corner</strong> or turnover frequency of a high-pass or low-pass filter is usually the point where the level has
+dropped 3 dB from the pass band. Linkwitz-Riley crossovers are the exception, with the corner at −6 dB (see below).</li>
+<li>The <strong>slope</strong> is how fast the level falls beyond the corner, in dB per octave. Each order, called a pole in analog
+design, adds about 6 dB per octave. A second-order filter falls at 12 dB per octave, a fourth-order one at 24 dB
+per octave. Digital filters reach 48 dB per octave and more without effort.</li>
+<li>The <strong>shape</strong> near the corner is set by the filter alignment.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Butterworth high-pass order</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asymptotic slope (dB per octave)</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>Attenuation one octave below the corner</td>
+<td style="text-align:right">7.0 dB</td>
+<td style="text-align:right">12.3 dB</td>
+<td style="text-align:right">18.1 dB</td>
+<td style="text-align:right">24.1 dB</td>
+<td style="text-align:right">48.2 dB</td>
+</tr>
+<tr>
+<td>Attenuation two octaves below the corner</td>
+<td style="text-align:right">12.3 dB</td>
+<td style="text-align:right">24.1 dB</td>
+<td style="text-align:right">36.1 dB</td>
+<td style="text-align:right">48.2 dB</td>
+<td style="text-align:right">96.3 dB</td>
+</tr>
+</tbody>
+</table>
+<p>Near the corner the attenuation is a little more than the slope suggests, and from one octave on it settles to the
+slope. An 80 Hz third-order high-pass is 18 dB down at 40 Hz and 36 dB down at 20 Hz, which removes stage rumble,
+handling noise and wind without touching a voice. The exact numbers depend on the alignment, and other alignments
+than Butterworth reach several decibels more or less one octave out.</p>
+<p>Three alignments cover nearly all practical use.</p>
+<ul>
+<li><strong>Butterworth</strong> is as flat as possible in the pass band and −3 dB at the corner. It is the common choice for
+high-pass filters on input channels and for protecting subwoofers.</li>
+<li><strong>Linkwitz-Riley</strong> is two Butterworth filters in series and is −6 dB at its corner. Its purpose is crossovers. A
+Linkwitz-Riley low-pass and high-pass at the same frequency add to a flat magnitude, because both are −6 dB at the
+crossover and in phase with each other there. The fourth-order version (LR24) is the standard crossover in live
+sound.</li>
+<li><strong>Bessel</strong> has the gentlest corner and the most constant group delay of the three. It keeps transients cleanest
+and is used where that matters more than a sharp corner.</li>
+</ul>
+<p>For band-pass and peaking filters, the width is given as a <strong>Q</strong>, the centre frequency divided by the bandwidth
+between the −3 dB points, or as a bandwidth in octaves. A Q of 1.41 is about one octave wide, a Q of 4.3 about a
+third of an octave. Equalisers use the same idea for the width of a boost or cut (chapter 12).</p>
+<p><strong>IIR and FIR.</strong> Digital filters come in two families. IIR (infinite impulse response) filters copy the behaviour of
+analog filters, with the same slopes, the same phase shifts and almost no latency. FIR (finite impulse response)
+filters compute each output sample as a weighted sum of many past input samples, the taps. They can shape magnitude
+and phase independently, so a crossover can be steep and linear-phase at the same time. The price is latency and,
+for low frequencies, a large number of taps.</p>
+<table>
+<thead>
+<tr>
+<th>FIR length at 48 kHz</th>
+<th style="text-align:right">512 taps</th>
+<th style="text-align:right">1024 taps</th>
+<th style="text-align:right">2048 taps</th>
+<th style="text-align:right">4096 taps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency of a linear-phase design</td>
+<td style="text-align:right">5.3 ms</td>
+<td style="text-align:right">10.7 ms</td>
+<td style="text-align:right">21.3 ms</td>
+<td style="text-align:right">42.7 ms</td>
+</tr>
+<tr>
+<td>Frequency resolution, roughly</td>
+<td style="text-align:right">94 Hz</td>
+<td style="text-align:right">47 Hz</td>
+<td style="text-align:right">23 Hz</td>
+<td style="text-align:right">12 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>This is why FIR filters are common for the mid and high bands of loudspeaker processing, where a few hundred taps
+suffice, and rare in subwoofer crossovers, where a useful filter would delay the whole system by tens of
+milliseconds.</p>
+<h2 id="voices-instruments-and-harmonics">Voices, instruments and harmonics</h2>
+<p>The frequency range a system needs depends on what it reproduces.</p>
+<p><strong>Speech</strong> carries most of its energy below about 1 kHz, but its intelligibility lives in the consonants between
+about 1 and 8 kHz. Cutting the highs costs far more understanding than cutting the lows. Classic telephony passed
+only 300 Hz to 3.4 kHz and was understandable but tiring. Current wideband and super-wideband telephony passes much
+more, and a speech reinforcement system should be reasonably flat from about 100 Hz to 8 kHz. The octave bands from
+125 Hz to 8 kHz are the ones in which speech intelligibility is measured (chapter 7). A broad presence lift of a few
+decibels between 2 and 5 kHz can raise intelligibility, but it also brings the system closer to feedback at the
+frequencies where most vocal microphones and monitors are already strong.</p>
+<p><strong>Music</strong> has no fixed range. The fundamentals of most instruments lie between about 30 Hz and 4 kHz, but the
+character of a sound comes from its overtones, and electronic music can put energy anywhere from below 30 Hz to the
+top of hearing.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Approximate fundamental range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kick drum, body</td>
+<td>40–100 Hz</td>
+</tr>
+<tr>
+<td>Electric bass, four strings</td>
+<td>41–400 Hz</td>
+</tr>
+<tr>
+<td>Male speaking voice</td>
+<td>85–180 Hz</td>
+</tr>
+<tr>
+<td>Female speaking voice</td>
+<td>165–255 Hz</td>
+</tr>
+<tr>
+<td>Piano</td>
+<td>27.5 Hz–4.2 kHz</td>
+</tr>
+<tr>
+<td>Violin</td>
+<td>196 Hz–3.5 kHz</td>
+</tr>
+<tr>
+<td>Synthesiser, sub bass</td>
+<td>down to 20 Hz and below</td>
+</tr>
+</tbody>
+</table>
+<p>A pitched sound consists of a <strong>fundamental</strong> and <strong>harmonics</strong> at whole-number multiples of it. An A at 440 Hz has
+harmonics at 880, 1320, 1760, 2200 Hz and upward, and the relative strength of these components decides whether the
+note sounds like a flute, a violin or an oboe. Sounds whose components are not whole-number multiples, such as most
+drums and cymbals, lose a clear pitch and approach noise. Because timbre lives in the balance of components across
+many octaves, a system whose response is rough changes the character of every source it reproduces, even when its
+nominal range is wide.</p>
+<h2 id="the-comb-filter">The comb filter</h2>
+<p>When a signal is added to a copy of itself delayed by <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span></eq>, the two copies are in phase at some frequencies and
+opposite at others. They cancel where the delay equals half a period, one and a half periods, and so on, which is at
+odd multiples of <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(2\Delta t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">2Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></eq>. Between the notches they add up to +6 dB. The magnitude plot looks like the teeth of
+a comb, evenly spaced on a linear frequency axis and crowding together towards the top of a logarithmic one.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mtext>notch</mtext><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>k</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">f_{\text{notch},k} = \frac{2k + 1}{2\,\Delta t}, \quad k = 0, 1, 2, \dots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">notch</span></span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></span></eqn></section><table>
+<thead>
+<tr>
+<th>Delay</th>
+<th style="text-align:right">Path difference at 20 °C</th>
+<th>First notches</th>
+<th style="text-align:right">Notch spacing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5 ms</td>
+<td style="text-align:right">0.17 m</td>
+<td>1, 3, 5, 7 kHz</td>
+<td style="text-align:right">2 kHz</td>
+</tr>
+<tr>
+<td>1 ms</td>
+<td style="text-align:right">0.34 m</td>
+<td>500, 1500, 2500, 3500 Hz</td>
+<td style="text-align:right">1 kHz</td>
+</tr>
+<tr>
+<td>2 ms</td>
+<td style="text-align:right">0.69 m</td>
+<td>250, 750, 1250, 1750 Hz</td>
+<td style="text-align:right">500 Hz</td>
+</tr>
+<tr>
+<td>5 ms</td>
+<td style="text-align:right">1.72 m</td>
+<td>100, 300, 500, 700 Hz</td>
+<td style="text-align:right">200 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>Comb filters appear everywhere in sound reinforcement.</p>
+<ul>
+<li>Two microphones picking up the same source at different distances, mixed together.</li>
+<li>A microphone on a lectern picking up the voice directly and via the lectern surface.</li>
+<li>Two loudspeakers covering the same seats from different distances.</li>
+<li>A loudspeaker and its reflection from a nearby wall or floor.</li>
+<li>Two paths through a console or a network with different latency, mixed into the same bus.</li>
+</ul>
+<p>The cure depends on the cause. Mixing two microphones on one source is fixed by using one, by moving one so that its
+level is at least about 10 dB lower than the other, or by delaying one so the copies line up. Loudspeaker overlap is
+fixed by aiming, by splitting coverage, or by delaying the nearer box so that both arrive together at the seats that
+matter. No equaliser can fix a comb filter, because the notches move with the listening position.</p>
+<h2 id="square-waves-and-other-legacy-tests">Square waves and other legacy tests</h2>
+<p>Square-wave testing with an oscilloscope was once a standard bench method. A square wave contains a fundamental and
+all its odd harmonics in a fixed ratio, so a circuit that changes the magnitude or phase of any of them changes the
+shape of the square. A sloping top showed a low-frequency roll-off, rounded corners showed limited high-frequency
+response, and ripples after each edge showed ringing.</p>
+<p>The method still works and is quick with a USB oscilloscope (chapter 16), but it has lost its central role. An
+impulse response and transfer function from a dual-channel FFT analyser show the same information as numbers and
+curves, for the whole system including loudspeakers and room, and they do it with music as the test signal. Its
+limits still apply. A square wave is not a musical signal, no loudspeaker can reproduce one, and a
+circuit that rounds a square wave can sound excellent.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>ISO 266 and IEC 61260-1 as the references for preferred frequencies and fractional-octave filters, the current
+editions, and whether IEC 61260-1 prescribes base-ten or base-two band edges.</li>
+<li>The Q to bandwidth relations (Q 1.41 for one octave, Q 4.3 for a third octave); check against a filter design
+reference.</li>
+<li>The attenuation of an 80 Hz third-order high-pass at 40 Hz, 18.1 dB for the Butterworth alignment computed here
+against 21 dB in Davis and Jones; the difference presumably comes from the alignment and changes no advice.</li>
+<li>The fundamental ranges in the voice and instrument table; check against an acoustics of music reference.</li>
+<li>The speech energy and consonant band figures and the 300 Hz to 3.4 kHz telephony band; check against ITU-T
+recommendations and IEC 60268-16.</li>
+<li>The statement that loudspeakers typically delay their low frequencies by several milliseconds more than their highs;
+check against published group delay measurements.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>ISO 266, preferred frequencies for acoustical measurements.</li>
+<li>IEC 61260-1, octave-band and fractional-octave-band filters.</li>
+<li>IEC 60268-16, objective rating of speech intelligibility by speech transmission index.</li>
+<li>Linkwitz, S. H.: <em>Active crossover networks for noncoincident drivers</em>, Journal of the AES, 1976.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §2 (pp. 9–18),
+§8.9 (pp. 99–100), §8.10 (pp. 100–103).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="01-signals-and-systems.html" rel="prev">← 1. Signals and systems</a>
+<a href="03-decibels-levels-loudness.html" rel="next">3. Decibels, levels and loudness →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/02-frequency-phase-time.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

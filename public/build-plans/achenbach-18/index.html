@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achenbach 18 inch subwoofer: FreeCAD model and 3D view – SdWa5</title>
+<meta name="description" content="FreeCAD drawing, STL and 3D model of the Achenbach 18 inch subwoofer, 600 × 600 × 700 mm, with driver cut-out and corner braces.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/achenbach-18/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Achenbach 18 inch subwoofer: FreeCAD model and 3D view">
+<meta property="og:description" content="FreeCAD drawing, STL and 3D model of the Achenbach 18 inch subwoofer, 600 × 600 × 700 mm, with driver cut-out and corner braces.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/achenbach-18/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/achenbach-18/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="./" aria-current="page">Achenbach 18″ subwoofer</a>
+<ul>
+<li><a href="#files">Files</a></li>
+<li><a href="#cad">CAD</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../measuring/">Measuring a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="achenbach-18-subwoofer">Achenbach 18″ subwoofer</h1>
+<p><img class="dark-only" src="preview-closed.webp" alt="The Achenbach 18" loading="lazy"><img class="light-only" src="preview-closed-light.webp" alt="The Achenbach 18" loading="lazy"></p>
+<p>An 18″ subwoofer of the Achenbach design, 600 × 600 × 700 mm. SdWa5 drew the FreeCAD model, whose panel geometry
+matches the panel sizes Achenbach publishes.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td><a href="https://lsv-achenbach.de/images/lautsprecher/plaene/pdf/18-195l.pdf">Achenbach's plan</a> with a parts list, in German</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td><a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/published/achenbach-18/achenbach-18.glb">Turn it in the browser</a> · <a href="achenbach-18.glb" download="">GLB</a> · <a href="#cad">CAD</a></td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Design by <a href="https://lsv-achenbach.de/">Achenbach</a>, CAD by SdWa5</td>
+</tr>
+<tr>
+<td>At SdWa5</td>
+<td><a href="https://sdwa5.org/Hardware/">Number, drivers and power</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="achenbach-18.glb" download=""><code>achenbach-18.glb</code></a> is the SdWa5 build of the cabinet, with the driver behind a grille across the
+whole front.</li>
+</ul>
+<h2 id="cad">CAD</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="achenbach-18.FCStd" download=""><code>achenbach-18.FCStd</code></a></td>
+<td>The FreeCAD model, 600 × 700 × 600 mm with the driver cut-out and corner braces</td>
+<td>SdWa5</td>
+</tr>
+<tr>
+<td><a href="achenbach-18.stl" download=""><code>achenbach-18.stl</code></a></td>
+<td>Its solids meshed with <code>ddev mesh-convert</code>, in millimetres. The spec's <code>mesh_override</code></td>
+<td>SdWa5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measurements">Measurements</h2>
+<p>One cabinet, measured indoors on 2026-09-29 with the mic about 1 m in front of it and played full range, stays within
+about 4 dB of flat from 40 to 125 Hz and is 10 dB down at 31.5 Hz. One mic position in a room can move a band below
+300 Hz by several dB.</p>
+<p><img class="dark-only" src="../../dsp/speakers/achenbach-18-level.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"><img class="light-only" src="../../dsp/speakers/achenbach-18-level-light.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"></p>
+<p>0 dB is each curve's own mean from 40 to 125 Hz. The measurements page lists
+<a href="../../dsp/measurements.html#s2-subs">the numbers</a>.</p>
+<h2 id="licence">Licence</h2>
+<p>The design is Achenbach's. The FreeCAD model and the mesh derived from it are SdWa5's own drawings, published under
+CC BY-SA 4.0.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../skram/" rel="prev">← SKRAM</a>
+<a href="../eighteensound-2way-15/" rel="next">Eighteen Sound 15″ 2-way top →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/published/achenbach-18/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

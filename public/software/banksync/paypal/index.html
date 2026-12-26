@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal import and auto-posting in Dolibarr – SdWa5</title>
+<meta name="description" content="How BankSync fetches PayPal transactions every day, posts the unambiguous cases on its own and queues the rest for a person.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/banksync/paypal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PayPal import and auto-posting in Dolibarr">
+<meta property="og:description" content="How BankSync fetches PayPal transactions every day, posts the unambiguous cases on its own and queues the rest for a person.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/banksync/paypal/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../../">Contents</a></li>
+<li><a href="../../dsp-editor/">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../../dsp-editor/manual/">Browser editor</a></div></li>
+<li><div><a href="../../dsp-editor/auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="../../dsp-editor/api/">Device bridge and JSON API</a></div></li>
+<li><div><a href="../../dsp-editor/protocol/">Control protocol</a></div></li>
+<li><a href="../../xdj-rr/mods/">XDJ-RR modding</a></li>
+<li><a href="../../xdj-rr/">DJ gear service app</a></li>
+<li><div><a href="../../xdj-rr/device-files/">Device files</a></div></li>
+<li><a href="../">Dolibarr BankSync</a></li>
+<li><div><a href="./" aria-current="page">PayPal and auto-posting</a>
+<ul>
+<li><a href="#how-a-paypal-transaction-travels">How a PayPal transaction travels</a></li>
+<li><a href="#mapping">Mapping</a></li>
+<li><a href="#the-auto-post-policy">The auto-post policy</a></li>
+<li><a href="#transfers-to-the-books-own-accounts">Transfers to the books' own accounts</a></li>
+<li><a href="#the-queue">The queue</a></li>
+<li><a href="#rest-api">REST API</a></li>
+<li><a href="#rights">Rights</a></li>
+<li><a href="#setup">Setup</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul>
+</div></li>
+<li><a href="../../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../../">Docs</a> › <a href="../../">Software</a> › <a href="../">Dolibarr BankSync</a></nav>
+<h1 id="paypal-provider-auto-posting-and-the-queue">PayPal provider, auto-posting and the queue</h1>
+<p>This fork adds a PayPal source to BankSync, a scheduled job that fetches it every day, a narrow
+policy that posts the unambiguous cases on its own, and a queue where a person settles the rest
+together with its Belege.</p>
+<h2 id="how-a-paypal-transaction-travels">How a PayPal transaction travels</h2>
+<pre><code class="language-text">PayPal Transaction Search API
+  -&gt; PayPalApiClient          31-day windows, 500 rows per page, OAuth client credentials
+  -&gt; PayPalTransactionMapper  one entry for the gross amount, a second one for a fee
+  -&gt; BankSyncImporter         staging, duplicate check per entry
+  -&gt; BankSyncAutoPoster       matcher, then BankSyncAutoPostPolicy
+  -&gt; posted                   native PaiementFourn, PaymentVarious or transfer, PayPal ID in num_chq
+  -&gt; or queued                with a reason, mailed to the queue's recipients
+</code></pre>
+<p>The PayPal transaction ID is the key throughout. It is the staging entry's
+<code>external_transaction_id</code>, the fee entry carries it with the suffix <code>/fee</code>, and every bank line the
+module creates holds it in the cheque number field (<code>num_chq</code>). A bank line in Dolibarr can thus be
+looked up in PayPal's activity list and the other way round.</p>
+<h2 id="mapping">Mapping</h2>
+<table>
+<thead>
+<tr>
+<th>PayPal event code group</th>
+<th>BankSync event type</th>
+<th>Payment code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T00xx</code> payments</td>
+<td><code>transfer</code></td>
+<td><code>PPL</code></td>
+</tr>
+<tr>
+<td><code>T01xx</code> fees</td>
+<td><code>bank_fee</code></td>
+<td><code>PPL</code></td>
+</tr>
+<tr>
+<td><code>T03xx</code> bank deposits, <code>T04xx</code> bank withdrawals</td>
+<td><code>internal_transfer</code></td>
+<td><code>VIR</code></td>
+</tr>
+<tr>
+<td><code>T11xx</code> reversals and refunds</td>
+<td><code>refund</code></td>
+<td><code>PPL</code></td>
+</tr>
+<tr>
+<td><code>T15xx</code> account holds, <code>T1105</code> release of a hold</td>
+<td>never staged</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>T20xx</code> transfers between balances</td>
+<td><code>internal_transfer</code></td>
+<td><code>PPL</code></td>
+</tr>
+<tr>
+<td><code>T02xx</code> currency conversion of a foreign-currency payment</td>
+<td>that of the payment</td>
+<td>that of the payment</td>
+</tr>
+<tr>
+<td>anything else, including a conversion without its payment</td>
+<td><code>other</code></td>
+<td>none, never posted</td>
+</tr>
+</tbody>
+</table>
+<p>Only status <code>S</code> (completed) and <code>V</code> (reversed) is staged. A pending transaction (<code>P</code>) is staged by
+a later run once it completes, and a denied one (<code>D</code>) never moved money. Transactions in another
+currency than the configured one are skipped and counted.</p>
+<p>The booking date is the local date in Europe/Vienna of <code>transaction_initiation_date</code>. The
+reference is the first non-empty field of <code>transaction_note</code> (what the payer typed),
+<code>transaction_subject</code> and <code>invoice_id</code>, and failing all three the item names of <code>cart_info</code>, which is
+all a shop purchase usually carries. The counterparty is taken from <code>payer_info</code>, which for an
+outgoing payment is the recipient, as measured against the live API on 2026-10-05.</p>
+<h3 id="holds">Holds</h3>
+<p>A payment that a shop authorises first and captures later puts a hold on the balance. PayPal books it
+as a pending <code>T15xx</code> hold, and on capture as a <code>T1105</code> release of the hold plus the <code>T0006</code> payment, all
+three with their own amount. The capture of a shop order moved the balance by exactly the
+payment, so only the payment is staged and the hold and its release are skipped.</p>
+<h3 id="payments-in-another-currency">Payments in another currency</h3>
+<p>PayPal books a purchase in USD paid from the EUR balance as three transactions with one timestamp,
+measured on 2026-10-05.</p>
+<table>
+<thead>
+<tr>
+<th>Event code</th>
+<th>Amount</th>
+<th><code>paypal_reference_id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T0006</code> payment</td>
+<td>-20.00 USD</td>
+<td></td>
+</tr>
+<tr>
+<td><code>T0200</code> conversion</td>
+<td>-18.00 EUR</td>
+<td>the payment's ID</td>
+</tr>
+<tr>
+<td><code>T0200</code> conversion</td>
+<td>+20.00 USD</td>
+<td>the payment's ID</td>
+</tr>
+</tbody>
+</table>
+<p>Only the EUR conversion moves money the books see, but it carries neither counterparty nor
+reference. The provider therefore stages it as one entry with the conversion's amount and date and
+the payment's counterparty, reference and event type. Its entry ID is the conversion's ID, so it is
+recognised as a duplicate whether a run paired it or not, and its transaction ID, which ends up in
+<code>num_chq</code>, is the payment's, the one PayPal's activity list shows. The two USD transactions are
+skipped as another currency. A conversion whose payment is not among the fetched transactions, such
+as a manual conversion of the balance, is staged as <code>other</code> and waits in the queue.</p>
+<h2 id="the-auto-post-policy">The auto-post policy</h2>
+<table>
+<thead>
+<tr>
+<th>Transaction</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PayPal fee</td>
+<td>posted as <code>PaymentVarious</code></td>
+</tr>
+<tr>
+<td>outgoing, the matcher confirmed exactly one supplier invoice for the full amount</td>
+<td>posted as <code>PaiementFourn</code></td>
+</tr>
+<tr>
+<td>outgoing, a person confirmed a transfer to another bank account for the full amount</td>
+<td>posted as a transfer</td>
+</tr>
+<tr>
+<td>outgoing, the recipient's e-mail address is listed under &quot;Recipients paid by transfer&quot;</td>
+<td>posted as a transfer to the bank account listed for it</td>
+</tr>
+<tr>
+<td>outgoing, the reference names supplier invoices such as <code>SI2610-0003 SI2610-0007</code> that are validated, unpaid, belong to one thirdparty, whose remaining amounts add up exactly to the payment, and whose thirdparty is the recipient by e-mail or name</td>
+<td>posted as one <code>PaiementFourn</code> allocated across these invoices</td>
+</tr>
+<tr>
+<td>outgoing shop purchase (<code>T0006</code>, <code>T0007</code>) without any match or suggestion, supplier known by PayPal e-mail or exact name, or not known at all</td>
+<td>supplier invoice created (new supplier with name and e-mail if needed), then posted as <code>PaiementFourn</code>; the payment stays in the queue as &quot;Beleg missing&quot; until a Beleg exists</td>
+</tr>
+<tr>
+<td>the same purchase with a suggested match</td>
+<td>queued as &quot;A supplier invoice may match, confirm it&quot;</td>
+</tr>
+<tr>
+<td>the same purchase with several thirdparties for the e-mail or name, or without a name</td>
+<td>queued as &quot;The supplier is not unambiguous&quot;, the quick-create form waits for the choice</td>
+</tr>
+<tr>
+<td>incoming money, withdrawals, refunds, unknown codes, anything ambiguous</td>
+<td>queued with its reason</td>
+</tr>
+</tbody>
+</table>
+<p>A supplier invoice created for a purchase gets PayPal's <code>invoice_id</code> (the shop's order reference)
+as supplier reference, failing that <code>PayPal &lt;transaction ID&gt;</code>, the payment's reference as line
+label, the paid amount as gross and VAT 0, because SdWa5 is a Kleinunternehmer. The supplier's own
+invoice number is on the Beleg.</p>
+<p>The matcher confirms a single invoice only at confidence 100 with amount, reference and partner
+or account all matching. With dry-run on, which is the default, the job records <code>would_post</code>
+instead of posting, so a first run can be reviewed.</p>
+<p>Every decision lands in <code>llx_banksync_autopost</code>, one row per transaction holding the latest
+decision, its reason code and detail. For a posted transaction that row is the audit record of
+the automatic posting, next to the <code>llx_banksync_posting</code> record BankSync writes for every posting.</p>
+<p>A listed recipient wins over invoice references in the PayPal Mitteilung, and a confirmed match wins
+over the list.</p>
+<p>The reference pattern defaults to Dolibarr's supplier invoice numbering (<code>SI</code> + <code>yymm-nnnn</code>). The
+recipient check is deliberately strict, and it works because PayPal reports the recipient of an
+outgoing payment in <code>payer_info</code>.</p>
+<h2 id="transfers-to-the-books-own-accounts">Transfers to the books' own accounts</h2>
+<p>Some payments move money between two accounts the books keep, rather than paying a third party.
+The case this was built for is an association whose members advance purchases. Each member gets a
+bank account in Dolibarr that holds what the association owes them. A purchase the member paid is a
+supplier invoice of the shop, paid from that account, which goes negative. A reimbursement by PayPal
+moves money from the PayPal account into the member's account, back towards zero, and money the
+member collected for the association, such as donations, is booked into it as well. Its balance is
+therefore what is open between the association and that member at any time, and an advance can be
+set off against a claim without any money moving.</p>
+<p>&quot;Recipients paid by transfer&quot; in setup maps an e-mail address to a Dolibarr bank account ID, one
+entry per line, for example <code>member@example.org=3</code>. An outgoing PayPal payment to a listed address
+is posted as a transfer to that account. Incoming money from a listed address stays in the queue,
+because it may as well be a membership fee. A person settles it under reconciliation with the
+target &quot;Internal transfer&quot;, which lists the other open bank accounts.</p>
+<p>A transfer is booked like Dolibarr's own transfer screen does it, as one line on each account,
+linked to each other. Both lines carry the PayPal transaction ID in <code>num_chq</code>. A transfer to or from
+a cash account is booked as cash (<code>LIQ</code>), because Dolibarr's cash accounts accept nothing else.</p>
+<h2 id="the-queue">The queue</h2>
+<p>The transaction list has a status filter &quot;Queue (needs a person)&quot;, which shows every transaction
+the auto-poster left for a person and every outgoing payment with a supplier invoice but no Beleg,
+with the reason under its status. A home-page box lists the oldest ones and counts the Belege inbox.
+The list, the box, the mail and <code>GET banksync/queue</code> share one definition (<code>BankSyncQueue</code>).</p>
+<p><strong>Beleg missing.</strong> A Beleg counts once Dolibarr's file index (<code>llx_ecm_files</code>) holds a file of the
+transaction's Belege directory or an uploaded, not generated, file of its supplier invoice. An upload
+on the Belege page, on the supplier invoice card or through the core documents API therefore takes
+the payment out of the queue at once.</p>
+<p><strong>Belege of a transaction.</strong> Each transaction has a Belege page. Files uploaded there are served
+by Dolibarr's <code>document.php</code> with the BankSync read right. Once the transaction has a supplier
+invoice, an upload there is also copied into that invoice's own documents, and the quick-create
+form copies the Belege already there.</p>
+<p><strong>Create supplier invoice from transaction.</strong> For an outgoing payment without an invoice, the
+Belege page offers to create one, prefilled with the values above and the supplier found by e-mail
+or name. It takes an existing supplier or creates a new one, uses the supplier's invoice number or
+the prefilled reference, creates one line for the paid amount at the given VAT rate, validates the
+invoice, attaches the Belege and confirms the match. A user with the <code>post</code> right can post the
+payment in the same step. The REST API creates through the same code.</p>
+<p><strong>Belege inbox.</strong> A Beleg whose payment is not known yet, such as a cash receipt, goes into the
+inbox and is assigned to a transaction later.</p>
+<p><strong>Mail.</strong> When new items entered the queue, the job mails the configured recipients once. Items
+that stay open trigger a reminder after 3 days, then after 6, 12, 24 and from then on every 30
+days. A mail about new items resets that interval, and an empty queue sends nothing.</p>
+<h2 id="rest-api">REST API</h2>
+<p>All endpoints live under <code>/api/index.php/banksync/</code> and need an API key (<code>DOLAPIKEY</code> header). They
+answer 403 without the right, 404 for an unknown transaction, 409 when the transaction's state
+forbids the action and 400 for bad input.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Right</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET queue?limit=100</code></td>
+<td><code>read</code></td>
+<td>the queue, oldest first: <code>id</code>, <code>booking_date</code>, <code>counterparty_name</code>, <code>amount</code>, <code>currency</code>, <code>reason</code> (a translation key)</td>
+</tr>
+<tr>
+<td><code>GET transactions/{id}</code></td>
+<td><code>read</code></td>
+<td>the transaction with <code>decision</code>, <code>matches</code>, <code>belege</code>, <code>invoice</code> (<code>id</code>, <code>ref</code> or null), <code>invoice_defaults</code> and <code>supplier</code> (<code>found</code>, <code>new</code> or <code>unclear</code>)</td>
+</tr>
+<tr>
+<td><code>POST transactions/{id}/supplierinvoice</code></td>
+<td><code>import</code>, Dolibarr's create supplier invoices, and <code>post</code> with <code>&quot;post&quot;: true</code></td>
+<td>the quick-create form; body <code>socid</code>, <code>new_thirdparty</code>, <code>email</code>, <code>ref_supplier</code>, <code>label</code>, <code>vat_rate</code>, <code>post</code>, all optional; returns <code>invoice_id</code>, <code>invoice_ref</code>, <code>posted</code>, <code>bank_line_id</code></td>
+</tr>
+<tr>
+<td><code>POST transactions/{id}/autopost</code></td>
+<td><code>post</code></td>
+<td>runs the auto-post policy on this transaction now; body <code>{&quot;dry_run&quot;: true}</code> by default. <code>false</code> posts what the policy allows even while &quot;Post automatically&quot; is off, because a person asks for it</td>
+</tr>
+<tr>
+<td><code>POST transactions/{id}/ignore</code></td>
+<td><code>post</code></td>
+<td>ignores the transaction for good; body <code>{&quot;note&quot;: &quot;...&quot;}</code> required; <code>ignored</code>, or <code>unchanged</code> on a repeat; 409 when it is posted or has a bank line, a posting or confirmed matches</td>
+</tr>
+</tbody>
+</table>
+<p>A Beleg of a supplier invoice goes through Dolibarr's own documents API, which indexes it:</p>
+<pre><code class="language-bash">curl -X POST -H &quot;DOLAPIKEY: $KEY&quot; -H 'Content-Type: application/json' \
+    -d &quot;{\&quot;filename\&quot;: \&quot;thomann.pdf\&quot;, \&quot;modulepart\&quot;: \&quot;supplier_invoice\&quot;, \&quot;ref\&quot;: \&quot;SI2610-0001\&quot;, \&quot;filecontent\&quot;: \&quot;$(base64 -w0 thomann.pdf)\&quot;, \&quot;fileencoding\&quot;: \&quot;base64\&quot;}&quot; \
+    https://erp.sdwa5.org/api/index.php/documents/upload
+curl -X POST -H &quot;DOLAPIKEY: $KEY&quot; -H 'Content-Type: application/json' -d '{&quot;dry_run&quot;: true}' \
+    https://erp.sdwa5.org/api/index.php/banksync/transactions/1/autopost
+</code></pre>
+<p>Files of a transaction's Belege page download with <code>GET documents/download?modulepart=banksync&amp;original_file=transaction/&lt;id&gt;/&lt;file&gt;</code>.
+Uploading to the Belege page and the inbox has no endpoint yet.</p>
+<h2 id="rights">Rights</h2>
+<table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>the lists, the Belege and the queue box</td>
+</tr>
+<tr>
+<td><code>import</code></td>
+<td>uploading Belege, confirming matches, creating supplier invoices (also needs Dolibarr's own right to create supplier invoices)</td>
+</tr>
+<tr>
+<td><code>post</code></td>
+<td>posting, including the &quot;post now&quot; option of the quick-create form. Posting a transfer by hand also needs Dolibarr's own right to make transfers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setup">Setup</h2>
+<ol>
+<li>
+<p>Create a REST app in the PayPal developer dashboard under the account's business login, with
+the feature &quot;Transaction Search&quot; enabled.</p>
+</li>
+<li>
+<p>Put its credentials into a JSON file that only the web server can read, and mount it read-only
+into every Dolibarr container that runs the module, including the one running scheduled jobs.</p>
+<pre><code class="language-json">{&quot;client_id&quot;: &quot;...&quot;, &quot;client_secret&quot;: &quot;...&quot;, &quot;base_url&quot;: &quot;https://api-m.paypal.com&quot;}
+</code></pre>
+<p><code>base_url</code> is optional and defaults to the live API. The sandbox is
+<code>https://api-m.sandbox.paypal.com</code>.</p>
+</li>
+<li>
+<p>In BankSync setup, fill in the path of that file, the account key (for example the account's
+e-mail address), the cutover date, the look-back days and the mail recipients. Use
+&quot;Test PayPal connection&quot;, which shows the current balance on success.</p>
+</li>
+<li>
+<p>&quot;Run PayPal sync now&quot; stages everything since the cutover date, because the first run starts
+there. The new source account appears
+under BankSync accounts and has to be mapped to the Dolibarr bank account once. Run it again,
+then review the <code>would_post</code> decisions in the transaction list.</p>
+</li>
+<li>
+<p>Switch on &quot;Post automatically&quot;, and enable the job <code>BankSyncPayPalDailyJob</code> under Setup →
+Scheduled jobs. It is created disabled.</p>
+</li>
+</ol>
+<p>Nothing before the cutover date is ever fetched, and the provider drops anything outside the
+requested window even if the API returns it. Each run records the end of its window in
+<code>BANKSYNC_PAYPAL_SYNCED_UNTIL</code>, and the next run starts the look-back days (14 by default) before
+that point. PayPal makes transactions available within about three hours, so a late transaction is
+picked up by a later run, and a job that was down for weeks catches up rather than skipping the
+gap. Moving the cutover to an earlier day needs <code>BANKSYNC_PAYPAL_SYNCED_UNTIL</code> deleted as well, or
+the next run will not reach back that far.</p>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BANKSYNC_PAYPAL_CREDENTIALS_FILE</code></td>
+<td>path of the credentials JSON</td>
+<td><code>/run/secrets/paypal.json</code></td>
+</tr>
+<tr>
+<td><code>BANKSYNC_PAYPAL_ACCOUNT_NUMBER</code></td>
+<td>source account key</td>
+<td>none, required</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_PAYPAL_CUTOVER_DATE</code></td>
+<td>first day ever fetched, <code>Y-m-d</code></td>
+<td>none, required</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_PAYPAL_LOOKBACK_DAYS</code></td>
+<td>days before the end of the last run where the next run starts</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_PAYPAL_SYNCED_UNTIL</code></td>
+<td>end of the last staged window, written by the job</td>
+<td>none, the first run starts at the cutover</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_AUTOPOST_ENABLED</code></td>
+<td>post instead of recording <code>would_post</code></td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_NOTIFY_EMAIL</code></td>
+<td>comma-separated queue mail recipients</td>
+<td>none, no mail</td>
+</tr>
+<tr>
+<td><code>BANKSYNC_TRANSFER_ACCOUNTS</code></td>
+<td>recipients paid by transfer, <code>e-mail=bank account ID</code> per line</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One PayPal account and one currency per installation.</li>
+<li>Incoming money is never posted automatically in this version.</li>
+<li>The balance check against PayPal (<code>PayPalApiClient::balances()</code>) is used by the connection test
+only. A month-end comparison is done by hand.</li>
+<li>PayPal's Transaction Search reaches back three years.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../" rel="prev">← Dolibarr BankSync</a>
+<a href="../../pmtools/" rel="next">Dolibarr PmTools →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/banksync/blob/main/docs/paypal.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/banksync/blob/main/LICENSE">SdWa5, GPL-3.0-or-later</a></p>
+</div>
+</body>
+</html>

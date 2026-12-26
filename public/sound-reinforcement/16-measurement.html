@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Measurement – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers which instruments a sound system needs, what each of them can and cannot show, and how the measurement of a loudspeaker or a room is set…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/16-measurement.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="16. Measurement">
+<meta property="og:description" content="This chapter answers which instruments a sound system needs, what each of them can and cannot show, and how the measurement of a loudspeaker or a room is set…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/16-measurement.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html" aria-current="page">16. Measurement</a>
+<ul>
+<li><a href="#electrical-test-equipment">Electrical test equipment</a></li>
+<li><a href="#sound-level-meters">Sound level meters</a></li>
+<li><a href="#analyzers">Analyzers</a></li>
+<li><a href="#measurement-microphones">Measurement microphones</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="16-measurement">16. Measurement</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers which instruments a sound system needs, what each of them can and cannot show, and how the
+measurement of a loudspeaker or a room is set up so that its result can be trusted. Tuning a system with these
+measurements is the subject of chapter 20, and the transfer function behind most of them is explained in <a href="02-frequency-phase-time.html#the-transfer-function">chapter
+2</a>.</p>
+<p>The classic test bench held a volt-ohm meter, a sine wave oscillator, an oscilloscope, a phase tester, a sound level
+meter, a real-time analyzer and a loudness monitor. Most of them still exist, but a laptop with an audio
+interface, a measurement microphone and free software now does the work of the larger part of that list, and does
+some of it far better.</p>
+<h2 id="electrical-test-equipment">Electrical test equipment</h2>
+<h3 id="the-multimeter">The multimeter</h3>
+<p>A digital multimeter that reads true RMS, rather than an average scaled for sine waves, measures AC voltages
+correctly on any waveform. It checks mains voltage, battery voltage, the DC on a microphone line that carries phantom
+power, and the continuity of a cable.</p>
+<p>Its resistance range also checks a loudspeaker line before the amplifier is connected. It reads the DC resistance of
+the voice coils, which is lower than the nominal impedance, typically by 20 % to 30 %, so a nominal 8 Ω box reads
+around 6 Ω.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Nominal</th>
+<th>What the meter shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One 8 Ω box</td>
+<td>8 Ω</td>
+<td>About 6 Ω</td>
+</tr>
+<tr>
+<td>Two 8 Ω boxes in parallel</td>
+<td>4 Ω</td>
+<td>About 3 Ω</td>
+</tr>
+<tr>
+<td>Four 8 Ω boxes in parallel</td>
+<td>2 Ω</td>
+<td>About 1.5 Ω</td>
+</tr>
+<tr>
+<td>Four boxes, one not connected</td>
+<td>2.67 Ω</td>
+<td>About 2 Ω, a third higher than expected</td>
+</tr>
+<tr>
+<td>Short circuit</td>
+<td>—</td>
+<td>Near 0 Ω</td>
+</tr>
+</tbody>
+</table>
+<p>A reading that differs from the sibling lines finds a missing box, a short or a burnt voice coil before power is
+applied. A constant-voltage line (chapter 13) cannot be checked this way, because its transformers read almost as a
+short at DC. It needs an impedance meter that measures at 1 kHz, and its reading should match <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msup><mi>U</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">Z = U^2 / P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></eq> for the
+connected taps, so 100 Ω for ten loudspeakers at 10 W on a 100 V line.</p>
+<h3 id="cable-and-polarity-testers">Cable and polarity testers</h3>
+<p>A cable tester checks every pin of XLR, jack, speakON and network cables for continuity, shorts and swapped
+conductors in seconds. It is the most useful instrument on a stage per euro spent.</p>
+<p>A polarity tester, often called a phase tester, sends a pulse of known polarity into a device or a
+loudspeaker and reports whether it comes back with the same sign. It has its traps.
+It is sensitive to level, and it fails on anything that changes phase with frequency. A multi-way box with a
+crossover reverses the polarity of one way on purpose in some designs, and the phase shift of the crossover filters
+makes the pulse arrive smeared, so the tester's answer for the whole box is close to meaningless. It is reliable for
+cables, for single drivers and for checking that all boxes of one type agree with each other. The polarity of a
+multi-way system is settled by a transfer-function measurement, described below.</p>
+<h3 id="generators-and-the-oscilloscope">Generators and the oscilloscope</h3>
+<p>A signal generator is now an app or a function of the measurement software, and the console and the processor
+often contain one. Sine tones find rattles and buzzes, sweeps measure responses, and pink noise is the standard
+signal for listening and for real-time analysis, because it carries equal energy per octave like music does.</p>
+<p>The oscilloscope, once the central bench instrument, has become a specialist tool. A USB oscilloscope or the scope
+view of the measurement software shows clipping, oscillation and DC offset, which is mostly what a sound system
+needs. Square-wave tests are covered in <a href="02-frequency-phase-time.html#square-waves-and-other-legacy-tests">chapter 2</a>.</p>
+<h2 id="sound-level-meters">Sound level meters</h2>
+<p>A sound level meter measures the sound pressure level with a defined frequency weighting and time weighting, as
+chapter 3 explains. IEC 61672-1 defines two accuracy classes. Class 1 meets tighter tolerances and is required where
+the measurement has legal consequences, such as noise limits at the neighbours or audience exposure. Class 2 is
+adequate for setting up a system. An acoustic calibrator per IEC 60942, which produces 94 dB or 114 dB at 1 kHz,
+checks the meter before and after each measurement.</p>
+<p>The meter must read the quantity the limit refers to. Exposure limits refer to an equivalent continuous level such as
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> over a stated period, and peak limits to <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>C</mi><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Cpeak}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ak</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq>, so a meter that shows only a momentary level with
+fast time weighting cannot prove compliance. Event limits and their logging are in
+<a href="05-hearing.html#audience">chapter 5</a>. Phone apps with a calibrated external microphone can come close to class 2, but
+phone apps on the internal microphone vary by several dB and stop working at high levels.</p>
+<h2 id="analyzers">Analyzers</h2>
+<h3 id="the-real-time-analyzer">The real-time analyzer</h3>
+<p>A real-time analyzer (RTA) shows the level in each band, usually in 31 third-octave bands, of whatever the microphone
+picks up. Fed with pink noise, a flat system shows a flat line. It was long the tool for setting a
+graphic equalizer band by band.</p>
+<p>An RTA shows only the magnitude and only of the sum of everything at the microphone. It cannot separate the direct
+sound of the loudspeaker from the reflections of the room, it shows nothing of phase or timing, and it needs pink
+noise rather than music. These limits led to the dual-channel analyzer.</p>
+<h3 id="the-dual-channel-fft-analyzer">The dual-channel FFT analyzer</h3>
+<p>A dual-channel analyzer compares the signal sent to the system, the reference, with the signal the microphone
+picks up, the measurement, and computes the transfer function between them, magnitude and phase over frequency.
+Because it compares, it works with any broadband signal, including music during a show. Smaart, Open Sound Meter and
+Room EQ Wizard (REW) are common programs, the first commercial and the other two free.</p>
+<p>The analyzer shows four things.</p>
+<ul>
+<li><strong>Magnitude.</strong> The response of the system in dB, like an RTA but independent of the signal's spectrum.</li>
+<li><strong>Phase.</strong> The phase difference over frequency, which shows the alignment of drivers and boxes and their polarity.</li>
+<li><strong>Coherence.</strong> A value between 0 and 1 per frequency that states how much of the measured signal is explained by
+the reference. Low coherence means noise, late reflections or a distorting system, and a data point with low
+coherence is not trusted.</li>
+<li><strong>Impulse response.</strong> The response to a single click, computed from the same data. Its first peak gives the delay
+from the reference to the microphone, which sets the delay of fills and subwoofers, and its later peaks show
+reflections.</li>
+</ul>
+<p>The reference must be taken from the signal as close as possible to the system input, usually from a spare output of
+the console or the processor, or by a loopback in the audio interface. The delay between reference and measurement is
+found with the delay finder, and 1 ms equals 0.34 m of sound travel.</p>
+<p>Swept sine measurements, as in REW, measure the transfer function as well. They reach a higher signal-to-noise ratio
+in a given time and separate harmonic distortion from the response, but they need the system to play the sweep and
+cannot run during a show.</p>
+<h3 id="resolution-and-windows">Resolution and windows</h3>
+<p>An FFT analyzer divides the spectrum into bins of equal width, the sample rate divided by the FFT length. A long FFT
+resolves fine detail at low frequencies, but it also takes in more of the room's reflections.</p>
+<table>
+<thead>
+<tr>
+<th>FFT length at 48 kHz</th>
+<th>Bin width</th>
+<th>Time window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024</td>
+<td>46.9 Hz</td>
+<td>21 ms</td>
+</tr>
+<tr>
+<td>8192</td>
+<td>5.9 Hz</td>
+<td>171 ms</td>
+</tr>
+<tr>
+<td>65536</td>
+<td>0.73 Hz</td>
+<td>1.37 s</td>
+</tr>
+</tbody>
+</table>
+<p>Analyzers for sound systems therefore combine several FFT lengths, a long one for the bass and short ones for the
+treble, which gives an approximately constant resolution per octave. A short time window, either by the FFT length or
+by gating the impulse response, shows the loudspeaker almost without the room, while a long window shows what the
+audience hears including the room. Both views are needed.</p>
+<h3 id="averaging">Averaging</h3>
+<p>Measurements in a room fluctuate, and averaging several reduces the random part. Averaging <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></eq> uncorrelated
+measurements improves the signal-to-noise ratio by <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>lg</mi><mo>⁡</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">10 \lg n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span></eq>, so 4 averages gain 6 dB and 16 gain 12 dB. Averaging
+over several microphone positions, rather than over time at one position, is what removes the comb filtering and
+room modes that differ from seat to seat, and it gives a response that represents the area, not one seat.</p>
+<h2 id="measurement-microphones">Measurement microphones</h2>
+<p>A measurement microphone is a small omnidirectional condenser microphone with a flat response, usually supplied with
+an individual calibration file that the software applies. An omnidirectional capsule avoids the proximity effect and
+the off-axis colouration of a cardioid, so its reading does not depend on the exact angle.</p>
+<ul>
+<li><strong>Placement for a loudspeaker.</strong> On axis, at a distance of several times the size of the box, so that all drivers
+have merged into one source. Close distances overstate the driver nearest to the microphone.</li>
+<li><strong>Ground plane.</strong> A microphone lying on the floor, pointed at the box, avoids the floor reflection that would
+otherwise cause a comb filter. The pressure at the boundary is doubled, which reads 6 dB higher, and that offset is
+constant over frequency.</li>
+<li><strong>Placement in the audience.</strong> At ear height, at several representative positions per zone, never on the centre
+line only, and away from walls and other reflecting surfaces close to the microphone.</li>
+<li><strong>Level.</strong> High enough above the background noise for a coherent measurement, and not so high that the system
+compresses or the audience in the room is annoyed.</li>
+</ul>
+<p>Two microphones of the same model can differ by a decibel or more. When several are used at once, they are compared
+at the same position first, and the difference is corrected or noted.</p>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p>The rig measures with an audio interface, two measurement microphones and the command <code>sdwa5-dsp:measure</code>, which
+records reference and microphone channels and computes the transfer function
+(<a href="../software/dsp-editor/auto-eq/#transfer-function">automation</a>). The bench results show the methods of this
+chapter on real equipment.</p>
+<ul>
+<li><a href="../dsp/measurements.html#s1-noise-floor-and-hum">S1, noise floor and hum</a> separates the noise of the
+amplifiers' fans from the room by switching them on one at a time.</li>
+<li><a href="../dsp/measurements.html#c3-spl-offset">C3, SPL offset</a> ties the microphone's digital level to SPL
+with a simple sound level meter, and states how far that offset can be trusted.</li>
+<li><a href="../dsp/measurements.html#transfer-function">Transfer function</a> reads the delay, polarity and coherent
+range of each cabinet from its impulse response and phase.</li>
+</ul>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The ratio of DC resistance to nominal impedance of typical voice coils (20 % to 30 % lower).</li>
+<li>IEC 61672-1 class tolerances and the IEC 60942 calibrator classes and levels.</li>
+<li>Whether phone apps with external microphones reach class 2 performance, and the AES or NIOSH study on apps.</li>
+<li>The licensing of Smaart, Open Sound Meter and REW, and REW's dual-channel mode.</li>
+<li>Polarity-tester behaviour on multi-way boxes with inverted ways.</li>
+<li>Typical sensitivity spread between measurement microphones of one model.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>IEC 61672-1, IEC 60942.</li>
+<li>McCarthy, B.: <em>Sound Systems: Design and Optimization</em>, Focal Press, 3rd ed. 2016.</li>
+<li>SdWa5: <a href="../dsp/measurements.html">measurements</a>, <a href="../software/dsp-editor/auto-eq/">automation</a>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §16 (pp. 303–312),
+§8.10 (pp. 101–103).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="15-cables-connectors-networks.html" rel="prev">← 15. Cables, connectors and networks</a>
+<a href="17-power-grounding-safety.html" rel="next">17. Power, grounding and safety →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/16-measurement.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

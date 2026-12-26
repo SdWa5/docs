@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound reinforcement: a free handbook on live sound – SdWa5</title>
+<meta name="description" content="Twenty chapters on live sound, from microphones and mixers to amplifiers, speakers, power, measurement and tuning. Free as web pages and as PDF.">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sound reinforcement: a free handbook on live sound">
+<meta property="og:description" content="Twenty chapters on live sound, from microphones and mixers to amplifiers, speakers, power, measurement and tuning. Free as web pages and as PDF.">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./" aria-current="page">Contents</a>
+<ul>
+<li><a href="#conventions">Conventions</a></li>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a></nav>
+<h1 id="sdwa5--sound-reinforcement">SdWa5 — Sound reinforcement</h1>
+<p>This handbook is about live sound. It is written for crews who set up, run and plan their own events on their own
+sound systems, and anyone else may use it as well. It follows the signal from the sources, such as microphones on
+voices and instruments, drum machines, synthesizers, sequencers, turntables and DJ controllers, through mixers and
+processors to the loudspeakers. It also covers the physics of sound, hearing and the limits that protect it, and the
+design and tuning of a system for a real event. It describes today's practice, in which consoles, processors and
+amplifiers are digital, loudspeakers are designed and aligned with measurement and prediction software, signals
+travel over networks, and hearing protection is a matter of regulation. Its chapters, their order and their figures
+are its own, and each chapter names the literature it draws on in its <em>Sources</em>.</p>
+<p><strong>Status.</strong> This is pass 1, a full draft written quickly so that the whole book can be read. Every chapter carries
+a draft banner and ends with a list <em>To verify in pass 2</em>, which names each claim that has not yet been checked
+against its primary source. Pass 2 works through those lists chapter by chapter, adds generated figures and removes
+the banners. Until then, treat named standards, editions and limit values as pointers to check, not as quotations.</p>
+<p>The book is online as <a href="./">web pages</a> and as one
+<a href="sdwa5-sound-reinforcement.pdf">PDF</a>, both rebuilt whenever a chapter
+changes.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li><strong>Units</strong> are SI. Distances are in metres, pressures in pascals, and electrical supply is 230/400 V at 50 Hz.
+The speed of sound is 343 m/s (20 °C) unless a section states a temperature.</li>
+<li><strong>Levels</strong> always carry their reference, as in dBu, dBV, dBFS or dB SPL. A level written as plain dB is a
+difference or a gain. Weighted sound levels are written as dB(A) and dB(C). Chapter 3 defines all of them, and
+the appendix lists them with the units, formula symbols and abbreviations.</li>
+<li><strong>Gain</strong> means voltage gain unless a section says otherwise.</li>
+<li><strong>Standards</strong> are cited by number. International (IEC, ISO) and AES standards come first, then European
+directives and EN standards, then Austrian (ÖVE, ÖNORM) ones. German DIN standards are named where they serve as
+a reference. Laws and regulations are European or Austrian, so readers elsewhere check their own national rules.</li>
+<li><strong>Numbers</strong> in tables and worked examples are computed, not copied, and rounded as the text states.</li>
+<li><strong>Diagrams</strong> are Mermaid diagrams rendered from the page source. A signal chain flows from left to
+right, and a loop such as a measurement rig gets one column per device type. A box is a device or a function, a
+solid arrow carries audio and a dotted arrow carries control or clock. Chapter 1 explains the conventions.</li>
+<li><strong>Formulas</strong> are written in LaTeX, so they read as formulas in the browser and as plain LaTeX in the source.</li>
+<li><strong>The SdWa5 rig</strong> appears as a worked example where its own documentation exists. Those links point into the
+sibling repositories <code>sdwa5-3d</code> and <code>sdwa5-dsp</code>. In the web pages they lead to the page of sdwa5.org/docs that
+shows the text, or to GitHub where there is none. In the PDF they lead to GitHub, and in the Markdown source they
+resolve in a local checkout with the siblings next to this repository.</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Chapter</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Part I. Foundations</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="01-signals-and-systems.html">Signals and systems</a></td>
+<td>Sound waves, phase and polarity, the signal chain, digital audio, block diagrams</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="02-frequency-phase-time.html">Frequency, phase and time</a></td>
+<td>Transfer function, standard bands, filters and slopes, voices and instruments, comb filters</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="03-decibels-levels-loudness.html">Decibels, levels and loudness</a></td>
+<td>dB units, analog and digital levels, SPL, weighting, loudness, LUFS</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="04-dynamic-range-gain-structure.html">Dynamic range, headroom and gain structure</a></td>
+<td>Headroom, S/N, preamp gain, matching processor and amplifier, compression as range management</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Part II. Hearing and acoustics</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="05-hearing.html">Hearing</a></td>
+<td>Thresholds, masking, precedence, exposure limits, hearing protection</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="06-sound-outdoors.html">Sound outdoors</a></td>
+<td>Distance loss, air absorption, weather, barriers, neighbours, feedback</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="07-sound-indoors.html">Sound indoors</a></td>
+<td>Reflection and absorption, room modes, reverberation, critical distance, intelligibility</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Part III. Equipment</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="08-specifications.html">Specifications</a></td>
+<td>Reading data sheets, noise, distortion, digital specifications</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="09-sources.html">Microphones, instruments and other sources</a></td>
+<td>Kinds of source, microphones, phantom power, instrument miking, stereo pairs, DI boxes, drum machines and synthesizers, turntables and phono, DJ mixers, laptops, gain into the mixer</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-wireless.html">Wireless</a></td>
+<td>Frequencies in the EU, analog and digital systems, intermodulation, antennas, in-ear transmitters, intercom</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="11-mixing-consoles.html">Mixing consoles</a></td>
+<td>Channel strip, busses, digital consoles and stageboxes, splits, front-of-house placement</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="12-signal-processing.html">Signal processing</a></td>
+<td>Equalisers, delay, reverb, dynamics, loudspeaker processors, feedback suppression</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="13-power-amplifiers.html">Power amplifiers</a></td>
+<td>Amplifier classes, ratings, mains supply, matching to loudspeakers, 100 V systems</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="14-loudspeakers.html">Loudspeakers</a></td>
+<td>Kinds of box, drivers and phase plugs, directivity, enclosures from the closed box to tapped horns and hybrids, W-bin, scoop and Paraflex, crossovers, active and passive, ways and channels, line arrays, subwoofer arrays, stereo and mono</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15-cables-connectors-networks.html">Cables, connectors and networks</a></td>
+<td>Balanced lines, connectors, speaker cable loss, digital audio and networks</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="16-measurement.html">Measurement</a></td>
+<td>Meters and testers, SPL meters, FFT analysis, measurement practice</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Part IV. Systems</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17-power-grounding-safety.html">Power, grounding and safety</a></td>
+<td>Protective earth, RCDs, distribution, ground loops, switch-on order</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18-stage-monitoring.html">Stage monitoring</a></td>
+<td>Wedges, fills, in-ear monitors, monitor mixing, ringing out</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="19-control-and-sync.html">Control and sync</a></td>
+<td>MIDI, OSC, show control, timecode, clock synchronisation, playback</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="20-system-design-and-tuning.html">System design and tuning</a></td>
+<td>Brief, prediction, coverage, subwoofer design, alignment, tuning, a worked event</td>
+</tr>
+<tr>
+<td>A</td>
+<td><a href="appendix-units-abbreviations-symbols.html">Units, abbreviations and symbols</a></td>
+<td>SI and metric units, prefixes, levels and their references, formula symbols, every abbreviation with its chapter</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../acoustics/">Acoustics</a> is a companion page with reflection, absorption and transmission data for common
+materials. Chapter 7 uses it as its reference table.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Each chapter lists the standards, papers, books and SdWa5 documents it relies on in its own <em>Sources</em> section.</li>
+<li>General references are McCarthy, B.: <em>Sound Systems: Design and Optimization</em>,
+Focal Press, 3rd ed. 2016, and Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal
+Leonard 1989, ISBN 0-88188-900-8.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<span></span>
+<a href="01-signals-and-systems.html" rel="next">1. Signals and systems →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

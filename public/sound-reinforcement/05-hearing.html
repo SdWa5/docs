@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Hearing – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers what the ear can hear, how it hides one sound behind another, how it decides where a sound comes from, why a measurement and a listener…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/05-hearing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5. Hearing">
+<meta property="og:description" content="This chapter answers what the ear can hear, how it hides one sound behind another, how it decides where a sound comes from, why a measurement and a listener…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/05-hearing.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html" aria-current="page">5. Hearing</a>
+<ul>
+<li><a href="#range-and-sensitivity">Range and sensitivity</a></li>
+<li><a href="#masking-and-critical-bands">Masking and critical bands</a></li>
+<li><a href="#localisation-and-the-precedence-effect">Localisation and the precedence effect</a></li>
+<li><a href="#measurement-and-listening">Measurement and listening</a></li>
+<li><a href="#how-hearing-is-damaged">How hearing is damaged</a></li>
+<li><a href="#limits-for-crew-and-audience">Limits for crew and audience</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="5-hearing">5. Hearing</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers what the ear can hear, how it hides one sound behind another, how it decides where a sound
+comes from, why a measurement and a listener can disagree about the same system, and how loud an event may be before
+it harms the people in it. The answer to the last question has changed most in recent decades. Older sound
+reinforcement literature advised caution above about 95 dB(C) and left the danger levels to others, while today an
+EU directive protects the crew and a WHO standard and national norms address the audience. The numbers behind
+decibels, weighting and loudness are in <a href="03-decibels-levels-loudness.html">chapter 3</a>.</p>
+<h2 id="range-and-sensitivity">Range and sensitivity</h2>
+<p>A healthy young ear hears from about 20 Hz to about 20 kHz. The upper limit falls with age, and by fifty it often
+lies between 12 and 16 kHz. Noise exposure takes away the range above 3 kHz first, with a typical notch near 4 kHz.
+Below 20 Hz, sound is felt in the body rather than heard as a tone, which matters for subwoofers at high level.</p>
+<p>The reference for sound pressure level, 20 µPa, sits close to the threshold of hearing at 1 kHz. The ear is most
+sensitive between about 2 and 5 kHz, where the threshold drops a few decibels below 0 dB SPL. Two reasons are
+mechanical. The ear canal is a tube of about 25 mm that is closed at the eardrum, and a quarter-wave resonance of such
+a tube lies near <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>343</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mo>×</mo><mn>0.025</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>3.4</mn></mrow><annotation encoding="application/x-tex">343 / (4 \times 0.025) \approx 3.4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">343/</span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.025</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3.4</span></span></span></span></eq> kHz. The eardrum and the middle ear are small and light, so they
+couple poorly to long wavelengths at the bottom of the range and lose motion at the top.</p>
+<p>Sensitivity also depends on level. The equal-loudness contours of ISO 226:2023 show that the ear needs much more
+pressure at 50 Hz than at 1 kHz to hear the same loudness at a quiet level, and that the contours flatten as the
+level rises. A mix balanced loud sounds thin when it is played quietly, and a mix balanced quietly sounds boomy when
+it is played loud. Chapter 3 explains the phon, the sone and the A- and C-weightings that follow from this.</p>
+<table>
+<thead>
+<tr>
+<th>Pressure</th>
+<th>Level</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 µPa</td>
+<td>0 dB SPL</td>
+<td>Reference, close to the threshold at 1 kHz</td>
+</tr>
+<tr>
+<td>0.36 Pa</td>
+<td>85 dB SPL</td>
+<td>Upper action value for an 8-hour working day (A-weighted)</td>
+</tr>
+<tr>
+<td>1 Pa</td>
+<td>94 dB SPL</td>
+<td>Calibrator level</td>
+</tr>
+<tr>
+<td>2 Pa</td>
+<td>100 dB SPL</td>
+<td>WHO limit for an audience over 15 minutes (A-weighted)</td>
+</tr>
+<tr>
+<td>20 Pa</td>
+<td>120 dB SPL</td>
+<td>Discomfort for most listeners</td>
+</tr>
+<tr>
+<td>112 Pa</td>
+<td>135 dB SPL</td>
+<td>Lower action value for peaks (C-weighted)</td>
+</tr>
+<tr>
+<td>200 Pa</td>
+<td>140 dB SPL</td>
+<td>Exposure limit for peaks (C-weighted), threshold of pain</td>
+</tr>
+</tbody>
+</table>
+<p>The smallest level change a listener notices in a direct comparison is about 1 dB for broadband sound. Over minutes,
+without a direct comparison, a few decibels go unnoticed, which is why levels creep upwards during a show.</p>
+<h2 id="masking-and-critical-bands">Masking and critical bands</h2>
+<p>A loud sound makes a quieter one inaudible when the two are close in frequency or in time. This is masking, and it
+explains much of what a mix engineer does with an equalizer.</p>
+<p>The inner ear analyses sound in overlapping bands, the critical bands. Two components inside one band compete, and
+the louder one masks the quieter. Components in different bands are heard separately. One common model of the band
+width is the equivalent rectangular bandwidth of Glasberg and Moore, <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">B</mi></mrow><mo>=</mo><mn>24.7</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>4.37</mn><mi>f</mi><mi mathvariant="normal">/</mi><mn>1000</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{ERB} = 24.7\,(4.37 f / 1000 + 1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">ERB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">24.7</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">4.37</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/1000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></eq> Hz.</p>
+<table>
+<thead>
+<tr>
+<th>Centre</th>
+<th>ERB</th>
+<th>Relative width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 Hz</td>
+<td>35.5 Hz</td>
+<td>35.5 %</td>
+</tr>
+<tr>
+<td>500 Hz</td>
+<td>78.7 Hz</td>
+<td>15.7 %</td>
+</tr>
+<tr>
+<td>1 kHz</td>
+<td>132.6 Hz</td>
+<td>13.3 %</td>
+</tr>
+<tr>
+<td>4 kHz</td>
+<td>456.5 Hz</td>
+<td>11.4 %</td>
+</tr>
+<tr>
+<td>10 kHz</td>
+<td>1104.1 Hz</td>
+<td>11.0 %</td>
+</tr>
+</tbody>
+</table>
+<p>A third-octave band is 23.2 % wide, so above a few hundred hertz the ear's bands are about half as wide as the bands of
+a third-octave equalizer. Below a few hundred hertz they are wider in relative terms.</p>
+<p>Masking spreads further upwards in frequency than downwards, and the spread grows with level. A loud bass line
+therefore masks the lower midrange of a vocal more than a loud vocal masks the bass. Masking also works in time. A
+loud sound hides quieter sounds that follow it for some tens of milliseconds, and it hides sounds just before it for a
+few milliseconds.</p>
+<p>Three examples show where masking fails.</p>
+<ul>
+<li><strong>Distortion is not masked by other distortion of a different kind.</strong> A loudspeaker with 1 % of mostly second and
+third harmonics does not hide an amplifier's much smaller share of high odd harmonics. Higher and odd harmonics
+are more audible than low and even ones, so a total figure such as THD says little about what is heard.</li>
+<li><strong>Structured noise is heard below random noise.</strong> The quantization noise of an early digital delay, for example, was
+audible through the hiss of an analog equalizer. Today the remedy is dither, which turns the
+structured error into a smooth noise, and converters with enough bits that the error lies far below any analog noise.</li>
+<li><strong>Noise that rises with the signal is hidden only near the signal.</strong> Modulation noise accompanies a note and is
+masked within about an octave of it, but a strong low note can let higher noise sidebands through.</li>
+</ul>
+<p>Perceptual audio codecs such as MP3, AAC and Opus remove what masking hides, and they are the best-known application
+of masking today. The same principle sets a limit for live work. An instrument that is masked by another in the same
+band cannot be made audible by raising its fader alone without raising the whole band. A cut in the masking
+instrument, or a different arrangement, usually works better.</p>
+<h2 id="localisation-and-the-precedence-effect">Localisation and the precedence effect</h2>
+<p>Two ears give the brain two cues for direction. The interaural time difference is the delay between the ears, which
+reaches about 0.66 ms for a source at the side of a head with a radius of 87.5 mm. The interaural level difference
+comes from the shadow of the head and matters above about 1.5 kHz, where the head is large compared with the
+wavelength. The outer ear filters sound differently for each direction, which gives the brain cues for elevation and
+for front and back.</p>
+<p>When the same sound arrives twice from two directions, the brain does not hear two sources if the second arrival is
+close enough in time. This is the precedence effect, also called the law of the first wavefront or the Haas effect.</p>
+<table>
+<thead>
+<tr>
+<th>Delay of the second arrival</th>
+<th>What a listener hears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below about 1 ms</td>
+<td>One source between the two, shifted towards the earlier one (summing localisation, as in stereo)</td>
+</tr>
+<tr>
+<td>About 1 to 30 ms</td>
+<td>One source at the first arrival. The second adds loudness and colour but no direction, even if it is somewhat louder</td>
+</tr>
+<tr>
+<td>Above about 30 to 50 ms</td>
+<td>The second arrival is heard as an echo</td>
+</tr>
+</tbody>
+</table>
+<p>The window depends on the signal. For clicks it closes after a few milliseconds, and for speech and music it stays
+open for tens of milliseconds. A delayed arrival of 10 ms corresponds to 3.43 m of path difference, and 30 ms to
+10.3 m.</p>
+<p>Sound reinforcement uses the effect to keep the image on the stage. A delay loudspeaker halfway down a hall is
+delayed so that its sound arrives a little after the sound from the main system, and listeners near it then localise
+the source at the stage while hearing the level of the delay. Chapter 20 sets the delay times. The same effect also
+explains why a reflection from a wall does not shift the image, and why one at 60 ms or more is heard as an echo.</p>
+<h2 id="measurement-and-listening">Measurement and listening</h2>
+<p>Every engineer meets the question why a system that measures well can sound wrong and the reverse. There are
+several reasons, and the tools have answered some of them.</p>
+<ul>
+<li><strong>A microphone is one point, and a listener is two moving ones.</strong> At one fixed point, reflections add and cancel
+into a comb of peaks and notches. A shift of a few centimetres changes the comb at high frequencies. Two ears and a
+head that moves let the brain form an average of the field around the head, and that average is what the listener
+calls the sound of the room.</li>
+<li><strong>An amplitude-only analyser misses time.</strong> The real-time analysers of the 1980s showed level per third-octave
+band from pink noise and nothing else. A correction made from it could match two loudspeakers in level and leave
+them sounding different, because the equalizers changed phase as well. Today's dual-channel FFT analysers, such as
+Smaart, REW and Open Sound Meter, measure the transfer function with magnitude, phase and coherence, which answers
+much of this objection. Chapter 16 covers them.</li>
+<li><strong>One test examines one property, the ear all at once.</strong> A sine sweep shows response, a THD test shows harmonics,
+and the ear judges both together with the time behaviour of the system.</li>
+<li><strong>Static signals hide dynamic faults.</strong> A circuit can ring on a fast transient, and an amplifier can misbehave into
+a reactive loudspeaker load that a resistor on the bench does not present. Bursts and music-like test signals reveal
+what steady tones do not. Chapters 8 and 13 return to this.</li>
+<li><strong>Analysers once had less range than the ear.</strong> Analysers of that time showed 30 to 60 dB on screen against about
+120 dB for the ear. A current FFT analyser behind a 24-bit interface shows over 100 dB, so this reason has mostly
+gone.</li>
+</ul>
+<p>Two practices follow. A measurement for equalization is taken at several positions across the audience and averaged
+by power, never by adding microphones electrically, because an electrical sum makes its own comb. A spatial average
+of five to eight positions shows the trend that the audience hears, while a single position shows that seat only.
+The second practice is a listening test after every correction, with known programme material, because the analyser
+answers only the question it was asked.</p>
+<h3 id="listening-tests-that-mean-something">Listening tests that mean something</h3>
+<p>A listener can be trained, and an experienced engineer does hear faults that others miss. Such a listener deserves
+the benefit of the doubt, and what sounds good is partly a matter of taste. One more finding has to be added. A
+listener who knows which device is playing is influenced by that knowledge, and a louder version of the same sound
+is usually judged better.</p>
+<p>A fair comparison therefore has three properties.</p>
+<ol>
+<li><strong>Matched levels.</strong> The two versions are matched within about 0.1 dB, measured with a meter, because a difference
+of a fraction of a decibel is heard as a difference in quality rather than in level.</li>
+<li><strong>Blind.</strong> The listener does not know which version plays, and in an ABX test has to identify an unknown X as A or
+B often enough that chance is unlikely.</li>
+<li><strong>Same conditions.</strong> The same seat, the same programme and quick switching, because auditory memory for detail
+fades within seconds.</li>
+</ol>
+<p>ITU-R BS.1116 describes formal tests for small impairments, and ITU-R BS.1534 (MUSHRA) for intermediate ones. A
+sound check cannot follow either, but the three properties above can be kept with a level meter and a helper.</p>
+<h2 id="how-hearing-is-damaged">How hearing is damaged</h2>
+<p>Sound damages the hair cells of the inner ear. A loud exposure first causes a temporary threshold shift. Sounds are
+duller and quieter after the event, often with ringing in the ears, and hearing returns over hours to days. Repeated
+exposure turns the shift into a permanent one, and the hair cells do not grow back. Tinnitus, a sound heard without a
+source, can stay after a single exposure or develop over years. Research since about 2009 suggests that an exposure
+whose threshold shift recovers fully can still damage the nerve connections of the inner ear, which impairs hearing in
+noise. The damage therefore starts before a hearing test shows it.</p>
+<p>The risk depends on level and time together. Most limits use the equal-energy rule, under which 3 dB more level halves
+the allowed time. The rule turns any exposure into a daily dose, so that 15 minutes at 100 dB(A) carry the same energy
+as 8 hours at 85 dB(A).</p>
+<table>
+<thead>
+<tr>
+<th>Level, A-weighted</th>
+<th>Time with the same dose as 85 dB(A) for 8 h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>85 dB</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>88 dB</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>91 dB</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>94 dB</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td>97 dB</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>100 dB</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>103 dB</td>
+<td>7.5 min</td>
+</tr>
+<tr>
+<td>106 dB</td>
+<td>3.8 min</td>
+</tr>
+</tbody>
+</table>
+<p>A two-hour show at 100 dB(A) gives a daily exposure level of 94 dB(A), which is eight times the dose of the upper
+action value. A crew member who stands near the stage for the sound check, the support act and the headliner has a
+larger dose than anyone in the audience.</p>
+<h2 id="limits-for-crew-and-audience">Limits for crew and audience</h2>
+<h3 id="crew">Crew</h3>
+<p>The EU noise directive 2003/10/EC protects workers, and it covers everyone employed at an event, including sound
+engineers, bar staff and security. It sets three values for the daily exposure level <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>E</mi><mi>X</mi><mo separator="true">,</mo><mn>8</mn><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{EX,8h}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mpunct mtight">,</span><span class="mord mtight">8</span><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> and for the
+C-weighted peak.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>E</mi><mi>X</mi><mo separator="true">,</mo><mn>8</mn><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{EX,8h}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mpunct mtight">,</span><span class="mord mtight">8</span><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq></th>
+<th>Peak <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>C</mi><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Cpeak}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ak</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq></th>
+<th>What it requires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower action value</td>
+<td>80 dB(A)</td>
+<td>135 dB(C)</td>
+<td>Information, training, hearing protection made available</td>
+</tr>
+<tr>
+<td>Upper action value</td>
+<td>85 dB(A)</td>
+<td>137 dB(C)</td>
+<td>Hearing protection worn, a programme to reduce exposure, marked areas</td>
+</tr>
+<tr>
+<td>Exposure limit</td>
+<td>87 dB(A)</td>
+<td>140 dB(C)</td>
+<td>Must not be exceeded at the ear, hearing protection included</td>
+</tr>
+</tbody>
+</table>
+<p>The directive asked for a code of conduct for the music and entertainment sector, and the EU later published
+non-binding guidance for it. Austria transposed the directive with the ordinance on noise and vibration (VOLV), and
+Germany with the LärmVibrationsArbSchV. Volunteers who are not employed may fall outside the directive's letter,
+but its values are a sound measure for anyone who works near a PA.</p>
+<h3 id="audience">Audience</h3>
+<p>No EU law limits the level for an audience. The references in use are these.</p>
+<ul>
+<li><strong>WHO Global Standard for Safe Listening Venues and Events (2022).</strong> It sets a limit of 100 dB <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi><mo separator="true">,</mo><mn>15</mn><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq,15min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mpunct mtight">,</span><span class="mord mtight">15</span><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq>,
+measured continuously, together with live monitoring, free hearing protection, quiet zones, information for the
+audience and trained staff. It is a recommendation, and its value of 100 dB for 15 minutes equals the daily dose of
+the workers' upper action value.</li>
+<li><strong>DIN 15905-5 (Germany).</strong> The norm for event technology rates the level over 30 minutes at the loudest audience
+position. The 2007 edition sets 99 dB(A) for the rating level and 135 dB(C) for peaks, with information and hearing
+protection required from lower levels. German courts and authorities use it as the state of the art, which makes it
+the DACH reference.</li>
+<li><strong>Austria.</strong> No federal norm for audience levels is known to the author. Event permits under the event laws of the
+federal states can set conditions, and authorities often refer to the WHO standard or to DIN 15905-5.</li>
+<li><strong>Switzerland.</strong> The ordinance on sound and laser (V-NISSG) sets binding limits for events, graded by level.</li>
+</ul>
+<p>A practical policy for an SdWa5 event combines these. The level is logged at the mix position as <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi><mo separator="true">,</mo><mn>15</mn><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq,15min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mpunct mtight">,</span><span class="mord mtight">15</span><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> and
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>C</mi><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Cpeak}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ak</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq>, the offset to the loudest audience position is measured once during the setup, the target stays below
+100 dB(A) over 15 minutes at that position, and earplugs are free at the bar.</p>
+<h3 id="hearing-protection">Hearing protection</h3>
+<p>Foam earplugs attenuate a lot, but more at high than at low frequencies, so music through them sounds muffled and
+many people take them out. Earplugs with a flatter attenuation, sold as musician's earplugs, keep the balance and
+lower the level by about 10 to 25 dB depending on the filter. Custom-moulded plugs with interchangeable filters fit
+best and are the usual choice for crew. A filter of 15 dB brings 105 dB(A) at the mix position down to 90 dB(A) at
+the ear, and one of 25 dB to 80 dB(A). The rated attenuation is a laboratory value per EN 352-2 and the SNR of
+ISO 4869-2, and a plug worn badly gives much less.</p>
+<p>In-ear monitors can protect or harm. A well-sealed earpiece blocks the stage sound, so the monitor mix can be quieter
+than a wedge mix for the same clarity. The risk is that a performer raises the mix until it masks the remaining
+leakage and the crowd, and that a feedback squeal or a dropped wireless link reaches the ear at full level. A limiter
+on every in-ear mix, a seal checked by the performer, ambient microphones instead of one earpiece taken out, and a
+level that is measured rather than guessed make in-ear monitoring the quieter option.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The upper frequency limit by age (12 to 16 kHz at fifty); check ISO 7029.</li>
+<li>The just noticeable level difference of about 1 dB; check psychoacoustics literature (Zwicker and Fastl, Moore).</li>
+<li>The ERB formula and constants; check Glasberg and Moore 1990.</li>
+<li>The temporal masking durations (tens of ms forward, a few ms backward).</li>
+<li>The precedence windows (1 ms, 30 to 50 ms) and the level a second arrival may have without shifting the image;
+check Blauert, <em>Spatial Hearing</em>, and Haas 1951.</li>
+<li>The ITD model with a head radius of 87.5 mm (Woodworth).</li>
+<li>The level-matching tolerance of 0.1 dB for comparisons; check ITU-R BS.1116 and AES literature.</li>
+<li>The editions and scope of ITU-R BS.1116 and BS.1534.</li>
+<li>The synaptopathy findings since 2009; check Kujawa and Liberman 2009 and later human studies.</li>
+<li>The values and duties of Directive 2003/10/EC (80/85/87 dB(A), 135/137/140 dB(C)), and the EU code of conduct for
+music and entertainment.</li>
+<li>The Austrian VOLV (title, BGBl. number) and the German LärmVibrationsArbSchV as transpositions.</li>
+<li>Whether unpaid volunteers of an association fall under the directive or the Austrian ASchG.</li>
+<li>The WHO Global Standard for Safe Listening Venues and Events (2022), its 100 dB <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi><mo separator="true">,</mo><mn>15</mn><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq,15min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span><span class="mpunct mtight">,</span><span class="mord mtight">15</span><span class="mord mathnormal mtight">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> and its features.</li>
+<li>DIN 15905-5, the current edition, its 99 dB(A) over 30 minutes and 135 dB(C), and its graded duties.</li>
+<li>The Austrian situation for audience levels, including the Salzburg event law and any ÖNORM.</li>
+<li>The Swiss V-NISSG values.</li>
+<li>The attenuation of musician's earplug filters and the standards EN 352-2 and ISO 4869-2.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>ISO 226:2023, normal equal-loudness-level contours.</li>
+<li>ISO 7029, statistical distribution of hearing thresholds related to age.</li>
+<li>Glasberg, B. R., Moore, B. C. J.: Derivation of auditory filter shapes from notched-noise data, <em>Hearing Research</em>
+47, 1990.</li>
+<li>Blauert, J.: <em>Spatial Hearing</em>, MIT Press.</li>
+<li>ITU-R BS.1116 and ITU-R BS.1534.</li>
+<li>Directive 2003/10/EC on the minimum health and safety requirements regarding the exposure of workers to noise.</li>
+<li>WHO: <em>Global Standard for Safe Listening Venues and Events</em>, 2022.</li>
+<li>DIN 15905-5, event technology, sound exposure of the audience.</li>
+<li>EN 352-2 and ISO 4869-2, hearing protectors.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §9 (pp. 105–112) and
+§3.6 (pp. 29–32).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="04-dynamic-range-gain-structure.html" rel="prev">← 4. Dynamic range, headroom and gain structure</a>
+<a href="06-sound-outdoors.html" rel="next">6. Sound outdoors →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/05-hearing.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

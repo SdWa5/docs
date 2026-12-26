@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Mixing consoles – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers what a mixing console does with its inputs, how its channels, busses and outputs are organised, how a digital console with a stagebox…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/11-mixing-consoles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="11. Mixing consoles">
+<meta property="og:description" content="This chapter answers what a mixing console does with its inputs, how its channels, busses and outputs are organised, how a digital console with a stagebox…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/11-mixing-consoles.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html" aria-current="page">11. Mixing consoles</a>
+<ul>
+<li><a href="#what-a-console-does">What a console does</a></li>
+<li><a href="#the-channel-strip">The channel strip</a></li>
+<li><a href="#busses-groups-matrices-and-dcas">Busses, groups, matrices and DCAs</a></li>
+<li><a href="#meters">Meters</a></li>
+<li><a href="#digital-consoles-and-stageboxes">Digital consoles and stageboxes</a></li>
+<li><a href="#balancing-with-transformers-or-electronic-inputs">Balancing with transformers or electronic inputs</a></li>
+<li><a href="#splitting-microphone-signals">Splitting microphone signals</a></li>
+<li><a href="#sub-mixers-feeds-and-cascades">Sub-mixers, feeds and cascades</a></li>
+<li><a href="#where-the-consoles-go">Where the consoles go</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="11-mixing-consoles">11. Mixing consoles</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers what a mixing console does with its inputs, how its channels, busses and outputs are organised,
+how a digital console with a stagebox differs from an analog desk, how one set of microphones feeds several
+consoles, and where the front-of-house console belongs. Gain structure is in
+<a href="04-dynamic-range-gain-structure.html">chapter 4</a>, microphone preamplifiers and DI boxes are in
+<a href="09-sources.html">chapter 9</a>, and monitor mixing is in chapter 18.</p>
+<h2 id="what-a-console-does">What a console does</h2>
+<p>A console takes many inputs, adjusts each one in level, tone and dynamics, and combines them into a smaller number of
+mixes. The same inputs usually feed several mixes at once. The main mix for the audience, a monitor mix for each
+performer, a recording or a stream, and a feed for a broadcaster all want different balances of the same sources.</p>
+<p>Consoles used to be distinguished by the mix they make, such as house, monitor, recording and broadcast consoles.
+The distinction remains in how the console is used, but a digital console of moderate size can make all of these
+mixes at once, and at small events one console and one engineer often do.</p>
+<h2 id="the-channel-strip">The channel strip</h2>
+<p>Each input passes through a chain of processing in a fixed order. The order matters, because a change early in the
+chain affects everything after it. A typical modern channel looks like this.</p>
+<figure class="diagram"><svg id="diagram-6" width="1896" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="194.3333282470703" viewBox="4 4 1896 194.3333282470703" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-6{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-6 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-6 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-6 .error-icon{fill:#552222;}#diagram-6 .error-text{fill:#552222;stroke:#552222;}#diagram-6 .edge-thickness-normal{stroke-width:1px;}#diagram-6 .edge-thickness-thick{stroke-width:3.5px;}#diagram-6 .edge-pattern-solid{stroke-dasharray:0;}#diagram-6 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-6 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-6 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-6 .marker{fill:#666;stroke:#666;}#diagram-6 .marker.cross{stroke:#666;}#diagram-6 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-6 p{margin:0;}#diagram-6 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-6 .cluster-label text{fill:#333;}#diagram-6 .cluster-label span{color:#333;}#diagram-6 .cluster-label span p{background-color:transparent;}#diagram-6 .label text,#diagram-6 span{fill:#000000;color:#000000;}#diagram-6 .node rect,#diagram-6 .node circle,#diagram-6 .node ellipse,#diagram-6 .node polygon,#diagram-6 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-6 .rough-node .label text,#diagram-6 .node .label text,#diagram-6 .image-shape .label,#diagram-6 .icon-shape .label{text-anchor:middle;}#diagram-6 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-6 .rough-node .label,#diagram-6 .node .label,#diagram-6 .image-shape .label,#diagram-6 .icon-shape .label{text-align:center;}#diagram-6 .node.clickable{cursor:pointer;}#diagram-6 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-6 .arrowheadPath{fill:#333333;}#diagram-6 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-6 .flowchart-link{stroke:#666;fill:none;}#diagram-6 .edgeLabel{background-color:white;text-align:center;}#diagram-6 .edgeLabel p{background-color:white;}#diagram-6 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-6 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-6 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-6 .cluster text{fill:#333;}#diagram-6 .cluster span{color:#333;}#diagram-6 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-6 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-6 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-6 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-6 rect.text{fill:none;stroke-width:0;}#diagram-6 .icon-shape,#diagram-6 .image-shape{background-color:white;text-align:center;}#diagram-6 .icon-shape p,#diagram-6 .image-shape p{background-color:white;padding:2px;}#diagram-6 .icon-shape .label rect,#diagram-6 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-6 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-6 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-6 .node .neo-node{stroke:#999;}#diagram-6 [data-look="neo"].node rect,#diagram-6 [data-look="neo"].cluster rect,#diagram-6 [data-look="neo"].node polygon{stroke:url(#diagram-6-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-6 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-6 [data-look="neo"].node path{stroke:url(#diagram-6-gradient);stroke-width:1px;}#diagram-6 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-6 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-6 [data-look="neo"].node circle{stroke:url(#diagram-6-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-6 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-6 [data-look="neo"].icon-shape .icon{fill:url(#diagram-6-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-6 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-6-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-6 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-6_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-6_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-6_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-6_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-6_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-6_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-6_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-6_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-6_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-6_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-6_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-6_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M164,111L200,111" id="diagram-6-L_pre_hpf_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_pre_hpf_0" data-points="W3sieCI6MTY0LCJ5IjoxMTF9LHsieCI6MjA0LCJ5IjoxMTF9XQ==" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M356,111L392,111" id="diagram-6-L_hpf_gate_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_hpf_gate_0" data-points="W3sieCI6MzU2LCJ5IjoxMTF9LHsieCI6Mzk2LCJ5IjoxMTF9XQ==" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M548,111L584,111" id="diagram-6-L_gate_eq_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_gate_eq_0" data-points="W3sieCI6NTQ4LCJ5IjoxMTF9LHsieCI6NTg4LCJ5IjoxMTF9XQ==" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M740,106.33333333333334L752.9289321881345,106.33333333333334Q760,106.33333333333334 760,99.26226552146787L760,80.57106781186548Q760,73.5 767.0710678118655,73.5L776,73.5" id="diagram-6-L_eq_comp_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 59.505062103271484 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_eq_comp_0" data-points="W3sieCI6NzQwLCJ5IjoxMDYuMzMzMzMzMzMzMzMzMzR9LHsieCI6NzYwLCJ5IjoxMDYuMzMzMzMzMzMzMzMzMzR9LHsieCI6NzYwLCJ5Ijo3My41fSx7IngiOjc4MCwieSI6NzMuNX1d" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M932,73.5L968,73.5" id="diagram-6-L_comp_ins_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_comp_ins_0" data-points="W3sieCI6OTMyLCJ5Ijo3My41fSx7IngiOjk3MiwieSI6NzMuNX1d" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M1124,73.5L1160,73.5" id="diagram-6-L_ins_dly_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_ins_dly_0" data-points="W3sieCI6MTEyNCwieSI6NzMuNX0seyJ4IjoxMTY0LCJ5Ijo3My41fV0=" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M1316,73.5L1352,73.5" id="diagram-6-L_dly_fader_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_dly_fader_0" data-points="W3sieCI6MTMxNiwieSI6NzMuNX0seyJ4IjoxMzU2LCJ5Ijo3My41fV0=" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M1508,68.83333333333334L1520.9289321881345,68.83333333333334Q1528,68.83333333333334 1528,61.76226552146787L1528,43.071067811865476Q1528,36 1535.0710678118655,36L1544,36" id="diagram-6-L_fader_pan_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 59.50508499145508 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_fader_pan_0" data-points="W3sieCI6MTUwOCwieSI6NjguODMzMzMzMzMzMzMzMzR9LHsieCI6MTUyOCwieSI6NjguODMzMzMzMzMzMzMzMzR9LHsieCI6MTUyOCwieSI6MzZ9LHsieCI6MTU0OCwieSI6MzZ9XQ==" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M1700,36L1736,36" id="diagram-6-L_pan_bus_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_pan_bus_0" data-points="W3sieCI6MTcwMCwieSI6MzZ9LHsieCI6MTc0MCwieSI6MzZ9XQ==" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M740,115.66666666666666L752.9289321881345,115.66666666666666Q760,115.66666666666666 760,122.73773447853213L760,155.92893218813452Q760,163 767.0710678118655,163L856,163L1048,163L1432,163L1624,163L1736,163" id="diagram-6-L_eq_aux_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_eq_aux_0" data-points="W3sieCI6NzQwLCJ5IjoxMTUuNjY2NjY2NjY2NjY2NjZ9LHsieCI6NzYwLCJ5IjoxMTUuNjY2NjY2NjY2NjY2NjZ9LHsieCI6NzYwLCJ5IjoxNjN9LHsieCI6ODU2LCJ5IjoxNjN9LHsieCI6MTA0OCwieSI6MTYzfSx7IngiOjE0MzIsInkiOjE2M30seyJ4IjoxNjI0LCJ5IjoxNjN9LHsieCI6MTc0MCwieSI6MTYzfV0=" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path><path d="M1508,78.16666666666666L1520.9289321881345,78.16666666666666Q1528,78.16666666666666 1528,85.23773447853213L1528,112.09559885480118Q1528,119.16666666666666 1535.0710678118655,119.16666666666666L1712.9289321881345,119.16666666666666Q1720,119.16666666666666 1720,126.23773447853213L1720,138.59559885480118Q1720,145.66666666666666 1727.0710678118655,145.66666666666666L1736,145.66666666666666" id="diagram-6-L_fader_aux_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_fader_aux_0" data-points="W3sieCI6MTUwOCwieSI6NzguMTY2NjY2NjY2NjY2NjZ9LHsieCI6MTUyOCwieSI6NzguMTY2NjY2NjY2NjY2NjZ9LHsieCI6MTUyOCwieSI6MTE5LjE2NjY2NjY2NjY2NjY2fSx7IngiOjE3MjAsInkiOjExOS4xNjY2NjY2NjY2NjY2Nn0seyJ4IjoxNzIwLCJ5IjoxNDUuNjY2NjY2NjY2NjY2NjZ9LHsieCI6MTc0MCwieSI6MTQ1LjY2NjY2NjY2NjY2NjY2fV0=" data-look="neo" marker-end="url(#diagram-6_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(1240, 163)"><g class="label" data-id="L_eq_aux_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-58.03125" y="0" width="116.0625" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">pre-fader</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sends</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(1624, 118.66666666666666)"><g class="label" data-id="L_fader_aux_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-61.59375" y="0" width="123.1875" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">post-fader</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sends</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="diagram-6-flowchart-pre-0" data-look="neo" transform="translate(88, 111)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Preamp, pad, phantom, polarity</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-hpf-1" data-look="neo" transform="translate(280, 111)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>High-pass filter</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-gate-3" data-look="neo" transform="translate(472, 111)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Gate</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-eq-5" data-look="neo" transform="translate(664, 111)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Equalizer</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-comp-7" data-look="neo" transform="translate(856, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Compressor</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-ins-9" data-look="neo" transform="translate(1048, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Insert</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-dly-11" data-look="neo" transform="translate(1240, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Delay</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-fader-13" data-look="neo" transform="translate(1432, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Fader and mute</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-pan-15" data-look="neo" transform="translate(1624, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Pan</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-bus-17" data-look="neo" transform="translate(1816, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Busses</p></span></div></foreignObject></g></g><g class="node default" id="diagram-6-flowchart-aux-19" data-look="neo" transform="translate(1816, 154.33333333333334)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Monitor and effect sends</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-6-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-6-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-6-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<ul>
+<li><strong>Preamp section.</strong> Gain, pad, phantom power and a polarity switch, followed by the converter in a digital console.
+The gain is set here and nowhere else, as chapter 4 explains.</li>
+<li><strong>High-pass filter.</strong> Removes rumble, handling noise and proximity effect below the source's range. It is the most
+useful single control on a vocal channel.</li>
+<li><strong>Gate and compressor.</strong> Dynamics processing per channel, which chapter 12 covers. On many digital consoles the
+order of gate, equalizer and compressor can be changed.</li>
+<li><strong>Insert.</strong> A send and return point for external processing.</li>
+<li><strong>Delay.</strong> Aligns a source in time with others, for example a close microphone on a guitar amplifier with the
+microphones further away, or a source on stage with its own direct sound in the hall.</li>
+<li><strong>Fader, mute and pan.</strong> The fader sets the channel's contribution to the main mix, and the pan places it between
+left and right.</li>
+</ul>
+<h3 id="sends">Sends</h3>
+<p>Sends feed the auxiliary busses that make monitor mixes and effect returns. A pre-fader send takes the signal before
+the fader, so a monitor mix does not change when the engineer moves the channel fader for the audience. A post-fader
+send follows the fader, which is right for reverb and other effects that should keep their proportion to the dry
+signal. On most consoles each send can be switched between the two, and the tap point of the pre-fader send can be set
+before or after the equalizer and dynamics.</p>
+<h3 id="panning">Panning</h3>
+<p>Pan places a mono source between two outputs. A pan pot that only turned one side down would make a centred source
+louder in the room than a source panned hard to one side, because both loudspeakers would play it at full level. The
+pan law reduces both sides at the centre to compensate.</p>
+<table>
+<thead>
+<tr>
+<th>Pan law at the centre</th>
+<th>Level of a centred source in a mono sum, relative to a hard-panned one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−3 dB</td>
+<td>+3.0 dB</td>
+</tr>
+<tr>
+<td>−4.5 dB</td>
+<td>+1.5 dB</td>
+</tr>
+<tr>
+<td>−6 dB</td>
+<td>0 dB</td>
+</tr>
+</tbody>
+</table>
+<p>A −3 dB law keeps the acoustic power constant across the stereo field, which suits a room where both loudspeakers are
+heard. A −6 dB law keeps the electrical sum constant, which suits a mono sum or a broadcast. Many consoles use −3 dB,
+some allow a choice. In a live system that covers most of the audience from one side, the pan law matters less than
+the coverage, and many engineers mix vocals and bass in mono and use the stereo field only for effects.</p>
+<h2 id="busses-groups-matrices-and-dcas">Busses, groups, matrices and DCAs</h2>
+<p>The outputs of the channels are combined on busses. A console offers several kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Bus</th>
+<th>What it carries</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main or master</td>
+<td>The main mix, left and right, often with a mono or centre bus</td>
+<td>The PA</td>
+</tr>
+<tr>
+<td>Aux</td>
+<td>Individual mixes from the sends</td>
+<td>Monitors, effects, recording feeds</td>
+</tr>
+<tr>
+<td>Group or subgroup</td>
+<td>A summed group of channels, with its own processing and fader</td>
+<td>Drums, vocals, a choir, compressed together</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>Mixes of busses rather than channels</td>
+<td>Delay loudspeakers, front fills, broadcast and recording feeds, each with its own level and delay</td>
+</tr>
+<tr>
+<td>DCA or VCA</td>
+<td>No audio, only control</td>
+<td>One fader that moves the level of several channels without summing them</td>
+</tr>
+</tbody>
+</table>
+<p>A DCA (digitally controlled amplifier) group, the successor of the VCA groups of analog consoles, lets one fader ride
+a set of channels while each keeps its own sends, processing and routing. It is the usual way to give an engineer
+eight faders for the whole show.</p>
+<p>The noise of a summed bus rises with the number of channels routed to it, by <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>lg</mi><mo>⁡</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">10 \lg N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq> when their noise is
+independent. Sixteen channels add 12 dB and 48 channels 16.8 dB to the noise of one. Analog consoles therefore offered
+switches to unassign unused channels, and what is not used is not routed. In a digital console
+the summing is noiseless, and only the analog inputs contribute.</p>
+<h2 id="meters">Meters</h2>
+<p>Analog consoles showed levels on a VU meter, which reads an average, or a peak meter. A digital console replaces
+both with a meter in dBFS that shows the sample peak and often a slower average, and it adds a gain reduction meter for
+every dynamics processor. Two more meters have become common. A true-peak meter shows the level between the samples,
+which matters at the output to a converter or a stream, and a loudness meter in LUFS shows the perceived loudness of a
+mix, which broadcasters and streaming platforms specify. Chapter 3 explains all three.</p>
+<h2 id="digital-consoles-and-stageboxes">Digital consoles and stageboxes</h2>
+<p>The largest change in recent decades is that the console no longer processes analog audio. A digital console
+consists of a control surface, a processing engine and input and output units, which may be in one box or spread
+out.</p>
+<figure class="diagram"><svg id="diagram-7" width="1133.078125" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="275" viewBox="4 4 1133.078125 275" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-7{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-7 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-7 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-7 .error-icon{fill:#552222;}#diagram-7 .error-text{fill:#552222;stroke:#552222;}#diagram-7 .edge-thickness-normal{stroke-width:1px;}#diagram-7 .edge-thickness-thick{stroke-width:3.5px;}#diagram-7 .edge-pattern-solid{stroke-dasharray:0;}#diagram-7 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-7 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-7 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-7 .marker{fill:#666;stroke:#666;}#diagram-7 .marker.cross{stroke:#666;}#diagram-7 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-7 p{margin:0;}#diagram-7 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-7 .cluster-label text{fill:#333;}#diagram-7 .cluster-label span{color:#333;}#diagram-7 .cluster-label span p{background-color:transparent;}#diagram-7 .label text,#diagram-7 span{fill:#000000;color:#000000;}#diagram-7 .node rect,#diagram-7 .node circle,#diagram-7 .node ellipse,#diagram-7 .node polygon,#diagram-7 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-7 .rough-node .label text,#diagram-7 .node .label text,#diagram-7 .image-shape .label,#diagram-7 .icon-shape .label{text-anchor:middle;}#diagram-7 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-7 .rough-node .label,#diagram-7 .node .label,#diagram-7 .image-shape .label,#diagram-7 .icon-shape .label{text-align:center;}#diagram-7 .node.clickable{cursor:pointer;}#diagram-7 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-7 .arrowheadPath{fill:#333333;}#diagram-7 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-7 .flowchart-link{stroke:#666;fill:none;}#diagram-7 .edgeLabel{background-color:white;text-align:center;}#diagram-7 .edgeLabel p{background-color:white;}#diagram-7 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-7 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-7 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-7 .cluster text{fill:#333;}#diagram-7 .cluster span{color:#333;}#diagram-7 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-7 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-7 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-7 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-7 rect.text{fill:none;stroke-width:0;}#diagram-7 .icon-shape,#diagram-7 .image-shape{background-color:white;text-align:center;}#diagram-7 .icon-shape p,#diagram-7 .image-shape p{background-color:white;padding:2px;}#diagram-7 .icon-shape .label rect,#diagram-7 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-7 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-7 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-7 .node .neo-node{stroke:#999;}#diagram-7 [data-look="neo"].node rect,#diagram-7 [data-look="neo"].cluster rect,#diagram-7 [data-look="neo"].node polygon{stroke:url(#diagram-7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-7 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-7 [data-look="neo"].node path{stroke:url(#diagram-7-gradient);stroke-width:1px;}#diagram-7 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-7 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-7 [data-look="neo"].node circle{stroke:url(#diagram-7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-7 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-7 [data-look="neo"].icon-shape .icon{fill:url(#diagram-7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-7 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-7 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-7_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-7_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-7_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-7_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-7_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-7_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-7_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-7_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-7_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-7_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-7_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-7_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M164,135L401.078125,135" id="diagram-7-L_stage_engine_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 237.078125 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_stage_engine_0" data-points="W3sieCI6MTY0LCJ5IjoxMzV9LHsieCI6NDAxLjA3ODEyNSwieSI6MTM1fV0=" data-look="neo"></path><path d="M553.078125,122L566.0070571881345,122Q573.078125,122 573.078125,114.92893218813452L573.078125,55.071067811865476Q573.078125,48 580.1491928118655,48L593.078125,48" id="diagram-7-L_engine_surface_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 108.67171478271484 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_engine_surface_0" data-points="W3sieCI6NTUzLjA3ODEyNSwieSI6MTIyfSx7IngiOjU3My4wNzgxMjUsInkiOjEyMn0seyJ4Ijo1NzMuMDc4MTI1LCJ5Ijo0OH0seyJ4Ijo1OTMuMDc4MTI1LCJ5Ijo0OH1d" data-look="neo"></path><path d="M553.078125,135L785.078125,135" id="diagram-7-L_engine_mon_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 232 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_engine_mon_0" data-points="W3sieCI6NTUzLjA3ODEyNSwieSI6MTM1fSx7IngiOjc4NS4wNzgxMjUsInkiOjEzNX1d" data-look="neo"></path><path d="M553.078125,148L566.0070571881345,148Q573.078125,148 573.078125,155.07106781186548L573.078125,227.92893218813452Q573.078125,235 580.1491928118655,235L785.078125,235" id="diagram-7-L_engine_rec_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 313.6717224121094 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_engine_rec_0" data-points="W3sieCI6NTUzLjA3ODEyNSwieSI6MTQ4fSx7IngiOjU3My4wNzgxMjUsInkiOjE0OH0seyJ4Ijo1NzMuMDc4MTI1LCJ5IjoyMzV9LHsieCI6Nzg1LjA3ODEyNSwieSI6MjM1fV0=" data-look="neo"></path><path d="M745.078125,48L973.078125,48" id="diagram-7-L_surface_tablet_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_surface_tablet_0" data-points="W3sieCI6NzQ1LjA3ODEyNSwieSI6NDh9LHsieCI6OTc3LjA3ODEyNSwieSI6NDh9XQ==" data-look="neo" marker-end="url(#diagram-7_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(282.5390625, 134.5)"><g class="label" data-id="L_stage_engine_0" transform="translate(-0.046875, -10.5)"><g><rect class="background" style="" x="-78.4921875" y="0" width="157.078125" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">network</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cable</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> fibre</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(669.078125, 134.5)"><g class="label" data-id="L_engine_mon_0" transform="translate(-0.49609375, -10.5)"><g><rect class="background" style="" x="-30.015625" y="0" width="61.0234375" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">network</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(669.078125, 234.5)"><g class="label" data-id="L_engine_rec_0" transform="translate(-0.49609375, -10.5)"><g><rect class="background" style="" x="-30.015625" y="0" width="61.0234375" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">network</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(861.078125, 47.5)"><g class="label" data-id="L_surface_tablet_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-20.65625" y="0" width="41.3125" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Wi-Fi</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="diagram-7-flowchart-stage-0" data-look="neo" transform="translate(88, 135)"><rect class="basic label-container" style="" x="-76" y="-60" width="152" height="120"></rect><g class="label" style="" transform="translate(-60, -48)"><rect></rect><foreignObject width="120" height="96"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Stagebox on stage<br>preamps, converters</p></span></div></foreignObject></g></g><g class="node default" id="diagram-7-flowchart-engine-1" data-look="neo" transform="translate(477.078125, 135)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Processing engine</p></span></div></foreignObject></g></g><g class="node default" id="diagram-7-flowchart-surface-3" data-look="neo" transform="translate(669.078125, 48)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Control surface at front of house</p></span></div></foreignObject></g></g><g class="node default" id="diagram-7-flowchart-mon-5" data-look="neo" transform="translate(861.078125, 135)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Monitor console</p></span></div></foreignObject></g></g><g class="node default" id="diagram-7-flowchart-rec-7" data-look="neo" transform="translate(861.078125, 235)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Recorder or computer</p></span></div></foreignObject></g></g><g class="node default" id="diagram-7-flowchart-tablet-9" data-look="neo" transform="translate(1053.078125, 48)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Tablet</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-7-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-7-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-7-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<p>The stagebox sits on the stage with the microphone preamplifiers and converters, and a single network or fibre cable
+replaces the analog multicore. The preamplifiers are controlled remotely from the console. Chapter 15 covers the
+networks.</p>
+<p>Features that analog consoles lacked change how a show is run.</p>
+<ul>
+<li><strong>Scenes and snapshots.</strong> The console stores the complete state, or a chosen part of it, and recalls it at a button
+press, for each song, each act or each scene of a play.</li>
+<li><strong>Recall safe and scope.</strong> Channels or parameters marked as safe are not changed by a scene recall, so that a
+scene for a song does not reset the preamplifier gain or the main equalization.</li>
+<li><strong>Remote control.</strong> A tablet controls the console over Wi-Fi, which lets the engineer walk the room or stand at the
+monitor position, and lets performers set their own monitor mixes.</li>
+<li><strong>Virtual sound check.</strong> The console records every input to a computer over the network, and plays the recording
+back through the channels later, so the mix can be refined without the band.</li>
+<li><strong>Latency compensation.</strong> Each path through a digital console takes a little time, and an insert or a plug-in
+adds more. The console delays the other paths to match, so that sources that are mixed together stay aligned.
+Typical latency from analog input to analog output is 1 to 3 ms, which chapter 15 discusses together with networks.</li>
+</ul>
+<h3 id="choosing-a-consoles-size">Choosing a console's size</h3>
+<p>Counting inputs, mixes and outputs is the first step in choosing a console. A
+practical count includes every microphone and DI on the input list, the returns from effects and playback, a few
+spares, and every monitor mix, matrix output and recording feed. Digital consoles often have more mixing channels than
+local inputs, and the stagebox decides how many sources can be connected.</p>
+<h2 id="balancing-with-transformers-or-electronic-inputs">Balancing with transformers or electronic inputs</h2>
+<p>A balanced input can use a transformer or an electronic differential amplifier. Both reject the noise that is common
+to the two wires of a balanced line. The arguments are now mostly settled.</p>
+<ul>
+<li><strong>Electronic inputs</strong> are cheap, small, flat in frequency and free of the low-frequency saturation of a small
+transformer. They are standard on every console and stagebox.</li>
+<li><strong>Transformers</strong> provide galvanic isolation, which breaks ground loops and protects against fault voltages between
+two systems, and they have a high common-mode rejection that does not depend on the balance of the source. They are
+used where isolation matters, in splitters, DI boxes and broadcast feeds.</li>
+</ul>
+<p>Transformers have one safety advantage. A transformer between two systems that are fed from different mains supplies
+prevents a fault current from flowing along the audio cable. Chapter 17 covers earthing and electrical safety.</p>
+<h2 id="splitting-microphone-signals">Splitting microphone signals</h2>
+<p>When several consoles need the same microphones, typically front of house, monitors and a recording or broadcast,
+the signals are split. Four methods are in use.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y-split (direct)</td>
+<td>Parallel wiring of the inputs</td>
+<td>Cheap</td>
+<td>Phantom power and ground from both consoles, hum, risk</td>
+</tr>
+<tr>
+<td>Transformer split</td>
+<td>A transformer with one primary and two or three secondaries</td>
+<td>Isolation, no power needed</td>
+<td>Weight, cost, each extra secondary slightly loads the microphone</td>
+</tr>
+<tr>
+<td>Active split</td>
+<td>A splitter amplifier with several isolated outputs</td>
+<td>Many outputs, gain for long lines</td>
+<td>Needs power, adds noise and a point of failure</td>
+</tr>
+<tr>
+<td>Digital split</td>
+<td>One stagebox feeds several consoles over a network</td>
+<td>No extra hardware, any number of consoles</td>
+<td>One console must own the preamp gain, or gain compensation is needed</td>
+</tr>
+</tbody>
+</table>
+<p>With a transformer split, the direct output goes to the console that supplies phantom power, usually monitors, and the
+isolated outputs go to the others, whose phantom power is switched off. With a digital split, the console that owns
+the preamplifier gain changes the level for everyone. Gain compensation, or a fixed gain agreed before the show, keeps
+one engineer's change from upsetting the other's mix, which chapter 4 explains in
+<a href="04-dynamic-range-gain-structure.html#split-systems-and-gain-sharing">Split systems and gain sharing</a>.</p>
+<h2 id="sub-mixers-feeds-and-cascades">Sub-mixers, feeds and cascades</h2>
+<p>A sub-mixer combines a group of sources, such as a keyboard rig or a drum kit, and sends a few outputs to the main
+console. Each stage should take part of any level reduction needed, so that faders keep a useful
+range of travel and nothing runs at a level where its noise dominates. In a digital system, the same idea applies to
+cascading two consoles over a network, and to playback computers that send a stereo mix.</p>
+<p>Feeds in the other direction also need care. A broadcaster or a stream needs a mix that is balanced differently from
+the room, because the room adds the acoustic sound of the drums and amplifiers that the PA leaves out. A separate
+matrix or aux with its own processing and a loudness meter is the usual source. A mix-minus feed sends a remote
+participant everything except their own voice, so that they do not hear themselves with a delay, which matters for
+remote guests and for hybrid events.</p>
+<h2 id="where-the-consoles-go">Where the consoles go</h2>
+<h3 id="front-of-house">Front of house</h3>
+<p>The engineer mixes what they hear. The house console therefore belongs where the sound represents what most of
+the audience hears. In practice this means the following.</p>
+<ul>
+<li><strong>In the audience, on the axis of the system.</strong> Between the left and right systems, at about two thirds of the depth
+of the audience. Off-centre positions shift the image and the balance between the sides.</li>
+<li><strong>Not under a balcony, not at the back wall and not in a booth.</strong> Under a balcony, the high frequencies of the main
+system are shadowed. At the back wall, the reflection adds bass. In a booth with a window, the engineer hears the
+booth.</li>
+<li><strong>Not too far.</strong> At 30 m the sound of the stage arrives about 87 ms after it is played, and at 40 m about 117 ms,
+which makes it harder to cue and to judge timing. Much beyond 30 to 35 m, a position closer to the stage with a
+check at the back is preferable.</li>
+<li><strong>With a clear sight line to the stage</strong> and a cable route that does not cross escape routes or is covered where it
+does.</li>
+</ul>
+<p>At events where the production cannot give up a central position, a position off-axis is used with care. The engineer
+then walks the room and checks the mix, which a tablet makes easy.</p>
+<h3 id="monitors">Monitors</h3>
+<p>The monitor console sits at the side of the stage, where the engineer can see the performers and their signals and
+can hear the wedges at roughly the performers' level. With in-ear monitors, the engineer listens on the same type of
+earpiece. Chapter 18 covers monitor mixing.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The pan laws used by current consoles and whether −3 dB is the most common default.</li>
+<li>Typical analog-to-analog latency of current digital consoles (1 to 3 ms).</li>
+<li>The recommended maximum distance of front of house from the stage (about 30 to 35 m); check rider practice and
+AES or manufacturer guidance.</li>
+<li>The loading effect of extra secondaries in transformer splitters; check splitter data sheets.</li>
+<li>The term DCA and its relation to VCA groups across manufacturers.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>AES67, for network audio between stageboxes, consoles and recorders.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §11.1 to §11.6
+(pp. 149–171), §11.8 (pp. 175–177), §11.10 (pp. 182–185) and §11.12 (pp. 189–192).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="10-wireless.html" rel="prev">← 10. Wireless microphones, in-ear monitors and intercom</a>
+<a href="12-signal-processing.html" rel="next">12. Signal processing →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/11-mixing-consoles.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

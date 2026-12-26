@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON API for the t.racks DSP 8x8 – SdWa5</title>
+<meta name="description" content="Control the t.racks 8x8 Matrix DSP from your own software through a unix socket or an HTTP JSON API.">
+<link rel="canonical" href="https://sdwa5.org/docs/software/dsp-editor/api/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSON API for the t.racks DSP 8x8">
+<meta property="og:description" content="Control the t.racks 8x8 Matrix DSP from your own software through a unix socket or an HTTP JSON API.">
+<meta property="og:url" content="https://sdwa5.org/docs/software/dsp-editor/api/">
+<link rel="stylesheet" href="../../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Software" data-pagefind-ignore>
+<details>
+<summary>Software</summary>
+<ul>
+<li><a href="../../">Contents</a></li>
+<li><a href="../">DSP editor for the t.racks 8x8</a></li>
+<li><div><a href="../manual/">Browser editor</a></div></li>
+<li><div><a href="../auto-eq/">Auto EQ and measurements</a></div></li>
+<li><div><a href="./" aria-current="page">Device bridge and JSON API</a>
+<ul>
+<li><a href="#running-it">Running it</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#socket-protocol">Socket protocol</a></li>
+<li><a href="#http-api">HTTP API</a></li>
+</ul>
+</div></li>
+<li><div><a href="../protocol/">Control protocol</a></div></li>
+<li><a href="../../xdj-rr/mods/">XDJ-RR modding</a></li>
+<li><a href="../../xdj-rr/">DJ gear service app</a></li>
+<li><div><a href="../../xdj-rr/device-files/">Device files</a></div></li>
+<li><a href="../../banksync/">Dolibarr BankSync</a></li>
+<li><div><a href="../../banksync/paypal/">PayPal and auto-posting</a></div></li>
+<li><a href="../../pmtools/">Dolibarr PmTools</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../../">Docs</a> › <a href="../../">Software</a> › <a href="../">DSP editor for the t.racks 8x8</a></nav>
+<h1 id="device-bridge-and-json-api">Device bridge and JSON API</h1>
+<p>The device accepts one controller at a time. It needs a session start (<code>10</code>), meters that are polled, and
+writes that arrive no faster than it acknowledges them. A hidraw handle cannot be shared either.
+<code>sdwa5-dsp:bridge</code> therefore owns the one connection and serves it to the web editor, which reaches it
+through the JSON API.</p>
+<pre><code>browser ──HTTP JSON──▶ ApiController ──┐
+browser ◀──SSE──────── EventsController ┤ unix socket, JSON lines
+                                        ▼
+                               sdwa5-dsp:bridge ──▶ TCP 9761 | /dev/hidrawN | demo
+</code></pre>
+<h2 id="running-it">Running it</h2>
+<pre><code class="language-bash">bin/console sdwa5-dsp:bridge -t 192.168.68.10     # or usb, usb:/dev/hidrawN, demo
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t</code>, <code>--target</code></td>
+<td>the target of the last <code>connect</code> or <code>disconnect</code>, else <code>$SDWA5_DSP_TARGET</code></td>
+<td>device to connect to</td>
+</tr>
+<tr>
+<td><code>-s</code>, <code>--socket</code></td>
+<td><code>$SDWA5_DSP_BRIDGE_SOCKET</code>, else <code>var/bridge.sock</code></td>
+<td>unix socket</td>
+</tr>
+<tr>
+<td><code>--meter-interval</code></td>
+<td><code>0.3</code></td>
+<td>seconds between meter polls while a client listens</td>
+</tr>
+<tr>
+<td><code>--resync-interval</code></td>
+<td><code>60</code></td>
+<td>seconds between full re-reads of the device</td>
+</tr>
+<tr>
+<td><code>--riders-file</code></td>
+<td>the socket path with <code>.riders.json</code></td>
+<td>where the gain riders are kept across restarts</td>
+</tr>
+<tr>
+<td><code>--target-file</code></td>
+<td>the socket path with <code>.target.json</code></td>
+<td>where the last <code>connect</code> or <code>disconnect</code> is kept across restarts</td>
+</tr>
+</tbody>
+</table>
+<p>In ddev the bridge runs as a daemon of the web container (<code>.ddev/config.bridge.yaml</code>), the first time on the
+simulated device. <code>POST /api/connect</code> switches it to the real one, over USB (see the README) or the network.
+Every later start, also after <code>ddev restart</code>, is on the device it was last switched to. The daemon sets
+<code>SDWA5_DSP_TARGET=demo</code> rather than <code>--target=demo</code> for that reason. Its log is in <code>ddev logs -s web</code>, and <code>-v</code>
+shows the info messages.</p>
+<p>The USB search reads the hidraw class in <code>SDWA5_DSP_HIDRAW_SYSFS</code> (default <code>/sys/class/hidraw</code>) and opens the
+nodes in <code>SDWA5_DSP_HIDRAW_DEV</code> (default <code>/dev</code>). ddev sets the second one to <code>/run/host-dev</code>, where the host's
+<code>/dev</code> is mounted. The tests set the first one to a missing directory, so they never find a real device.</p>
+<p>The bridge stops on SIGINT and SIGTERM and removes its socket. It refuses to start while another bridge
+answers on the same socket. A socket file without a bridge behind it is removed.</p>
+<h2 id="behaviour">Behaviour</h2>
+<ul>
+<li><strong>Connect:</strong> init, device string, the 26 configuration pages, group control, the 21 preset names and the
+active preset. The IP comes from <code>B0</code> over USB. Over TCP it is the connected address.</li>
+<li><strong>Writes</strong> change the cached state at once and wait in a queue. A write replaces a queued write to the
+same target (command plus channel, plus band for PEQ, and command alone for device-wide settings).
+Copy, link, preset and PIN commands are barriers: they are never merged, and no later write merges
+past them. The queue is flushed for at most 50 ms per loop pass, so the socket stays responsive. A preset
+recall or store waits up to 3 s for its ACK, since the device answers only after its flash work (0.7 to
+1.3 s over USB).</li>
+<li><strong>Re-read:</strong> after a preset recall or store, on <code>refresh</code> and every resync interval. It runs in 50
+steps of one request each (the 26 pages, group control, the 21 preset names, the active preset, the
+preset occupancy), one
+step per loop pass while the queue is empty, so client requests and writes go on in between. It takes
+about 1 s over USB. Writes that reach the device during the re-read are applied again to the result, so
+a page read before a write cannot undo it. A preset recall or store starts it over, and a <code>refresh</code>
+during a re-read gets one of its own afterwards. <code>resync</code> in the status shows the progress. The re-read
+keeps the values the configuration does not carry (+48V, working status, test tone frequency, device
+ID). They are taken from the writes the bridge has seen. Only the read after a connect is done in one go.</li>
+<li><strong>Meters</strong> are polled only while at least one client is subscribed or a gain rider runs.</li>
+<li><strong>Gain riders</strong> run in the bridge loop. Each meter reading goes to every rider, and the gains they change
+are queued like any other write. Their settings are saved on every change and loaded at start, so the
+riders survive a restart. See <a href="../auto-eq/">automation.md</a> for what a rider does.</li>
+<li><strong>USB timing:</strong> the 8x8 answers within about 10 ms, but it loses about one request per 0.2 to 0.3 s of
+continuous traffic. Over USB every attempt therefore waits 0.15 s and a request is tried up to 5 times
+(<code>TransportFactory::USB_TIMEOUT</code>, <code>USB_RETRIES</code>). Over TCP an attempt waits 1 s, with 3 attempts.</li>
+<li><strong>Target:</strong> every <code>connect</code> and <code>disconnect</code> saves the target and whether the bridge should be connected to the
+target file. A start without <code>--target</code> takes both from there, so a restart keeps the editor's choice, also
+a deliberate disconnect that leaves the device free for the vendor editor. <code>--target</code> wins over the file,
+which is why the VIM3 unit keeps starting on USB. A file without a target and a connect flag is ignored
+with a warning. <code>demo</code> in the status is true while the target is the simulated device, where no write
+reaches an 8x8.</li>
+<li><strong>Errors:</strong> a device error drops the connection and clears the queue. The bridge reconnects after
+1, 2, 4, 8 and then every 15 seconds. <code>disconnect</code> stops that until the next <code>connect</code>.</li>
+</ul>
+<h2 id="socket-protocol">Socket protocol</h2>
+<p>One JSON object per line in each direction.</p>
+<pre><code>→ {&quot;id&quot;: 1, &quot;op&quot;: &quot;write&quot;, &quot;frames&quot;: [&quot;3508 01&quot;]}
+← {&quot;id&quot;: 1, &quot;ok&quot;: true, &quot;result&quot;: {&quot;queued&quot;: 1}}
+← {&quot;id&quot;: 2, &quot;ok&quot;: false, &quot;error&quot;: &quot;Device not connected.&quot;, &quot;code&quot;: &quot;offline&quot;}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>op</th>
+<th>Parameters</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping</code></td>
+<td>–</td>
+<td><code>&quot;pong&quot;</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>–</td>
+<td><code>connected</code>, <code>target</code>, <code>demo</code> (the target is the simulated device), <code>transport</code>, <code>info</code>, <code>error</code>, <code>queued</code>, <code>resync</code> (progress 0..1 of a running re-read, else <code>null</code>), <code>clients</code>, <code>riders</code> (list of rider settings)</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>–</td>
+<td>the device as <code>Device::toArray()</code>, the <code>device</code> object of a preset file plus <code>preset_stored</code> (20 × bool, which user slots hold a stored preset, <code>null</code> before the first read)</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>–</td>
+<td>the raw configuration (1277 bytes) as hex, as the last read and the writes since left it; after <code>refresh</code> it is what <code>dump</code> reads</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td><code>frames</code>: list of hex strings, command byte followed by the data</td>
+<td><code>{&quot;queued&quot;: n}</code></td>
+</tr>
+<tr>
+<td><code>connect</code></td>
+<td><code>target</code> (optional, the current one otherwise)</td>
+<td>status</td>
+</tr>
+<tr>
+<td><code>disconnect</code></td>
+<td>–</td>
+<td>status</td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>–</td>
+<td>status</td>
+</tr>
+<tr>
+<td><code>subscribe</code></td>
+<td>–</td>
+<td><code>true</code>, then events</td>
+</tr>
+<tr>
+<td><code>ride</code></td>
+<td><code>channel</code> (input 0..7), <code>settings</code> (<code>target</code>, <code>min</code>, <code>max</code>, <code>slew</code>, <code>average</code>, <code>silence</code>, <code>deadband</code>, <code>hold</code>, <code>boost</code>, missing keys take the defaults)</td>
+<td>status. Starts the rider, or replaces the settings of a running one</td>
+</tr>
+<tr>
+<td><code>unride</code></td>
+<td><code>channel</code></td>
+<td>status. The gain stays where it is</td>
+</tr>
+<tr>
+<td><code>riders</code></td>
+<td><code>riders</code>: list of rider settings, each with its <code>channel</code></td>
+<td>status. Replaces every running rider, as opening a preset file does. An empty list stops them all</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td><code>changes</code>: list of <code>{path, before, after, mask?}</code>, <code>guards</code>: list of <code>{path, value, membership}</code>, <code>riders</code> (optional): <code>{channels, before, after}</code></td>
+<td><code>{&quot;queued&quot;: n}</code>. Guarded undo/redo replay, see below</td>
+</tr>
+</tbody>
+</table>
+<p>Error codes are <code>invalid</code> (bad request) and <code>offline</code> (no device connection).
+A subscribed client receives <code>{&quot;event&quot;: &quot;status&quot;|&quot;state&quot;|&quot;meters&quot;, &quot;data&quot;: ...}</code>. Right after <code>subscribe</code>
+it gets the current status and state. <code>meters</code> data is <code>{&quot;levels&quot;: [17 × dB], &quot;raw&quot;: &quot;hex&quot;, &quot;riders&quot;: [...]}</code>,
+where every rider reports <code>{&quot;channel&quot;, &quot;gain&quot;, &quot;average&quot;, &quot;status&quot;}</code>. The status is <code>waiting</code>, <code>silent</code>,
+<code>steady</code>, <code>riding</code>, <code>limit</code> or <code>paused</code>.</p>
+<h2 id="http-api">HTTP API</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Body</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/status</code></td>
+<td>–</td>
+<td>bridge status</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/state</code></td>
+<td>–</td>
+<td>device state</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/write</code></td>
+<td><code>{&quot;command&quot;: &quot;mute&quot;, &quot;args&quot;: {&quot;channel&quot;: 8, &quot;on&quot;: true}}</code> or <code>{&quot;commands&quot;: [...]}</code></td>
+<td><code>{&quot;queued&quot;: n}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/connect</code></td>
+<td><code>{&quot;target&quot;: &quot;192.168.68.10&quot;}</code></td>
+<td>status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/disconnect</code></td>
+<td>–</td>
+<td>status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/refresh</code></td>
+<td>–</td>
+<td>status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/preset</code></td>
+<td>a JSON or vendor preset file</td>
+<td>parsed <code>device</code> and normalized <code>riders</code>, with no bridge call</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/upload</code></td>
+<td>a preset file</td>
+<td><code>{&quot;queued&quot;: n}</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/download</code></td>
+<td>–</td>
+<td>the live state as a preset file</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/events</code></td>
+<td>–</td>
+<td>server-sent events <code>status</code>, <code>state</code>, <code>meters</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/discover</code></td>
+<td>–</td>
+<td><code>{&quot;networks&quot;: [...], &quot;devices&quot;: [{&quot;target&quot;, &quot;kind&quot;, &quot;info&quot;, &quot;busy&quot;, &quot;connected&quot;}]}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/ride</code></td>
+<td><code>{&quot;channel&quot;: 0, &quot;settings&quot;: {&quot;target&quot;: -18, &quot;min&quot;: -20, &quot;max&quot;: 0}}</code></td>
+<td>status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/unride</code></td>
+<td><code>{&quot;channel&quot;: 0}</code></td>
+<td>status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/history</code></td>
+<td>the <code>history</code> op's parameters</td>
+<td><code>{&quot;queued&quot;: n}</code>, 409 on a conflict</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/api/autoeq/*</code></td>
+<td></td>
+<td>the auto EQ steps, listed in <a href="../auto-eq/#in-the-browser">automation.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>history</code> op replays one undo or redo step of the editor. <code>path</code> names an editable field of the state, as
+listed by <code>App\Bridge\HistoryPatch::units()</code>; raw bytes, slot metadata and unknown values are rejected with 400.
+Every field must still hold <code>before</code>, or only the bits in <code>mask</code> must for routing and selection masks, every
+guarded link group must have the recorded membership, and the current settings of the listed rider channels must
+equal <code>riders.before</code>. If any check fails, nothing is queued and the answer names the setting. While writes are queued or a re-read runs, it answers &quot;History is waiting for device writes.&quot; instead. HTTP answers 409;
+the socket reports code <code>offline</code>, as it does for every 409. The bridge then rebuilds each affected command from
+its current state, so the untouched arguments of compound commands keep their live values, and queues per-channel
+settings before link flags. Rider settings in <code>riders.after</code> replace those channels only. Rider ticks wait until
+the replayed frames are written. Retrying with a stale <code>before</code> is a conflict, not a partial write.</p>
+<p><code>command</code> is the name of a builder in <code>App\Protocol\Commands</code> and <code>args</code> are its parameters by name, for
+example <code>gainDb {channel, db}</code> or <code>peq {channel, band, gainRaw, freqIndex, qIndex, type, bypass}</code>.
+The allowed builders are listed in <code>App\Bridge\CommandMap::COMMANDS</code>. Reads, the session commands and the
+PIN commands (<code>unlock</code>, <code>setPin</code>) are not among them. Integers must fit their field. A value that the
+builder would cut to one byte, or anything outside 0..65535, is rejected. Channel arguments must be a
+channel index (<code>00</code>–<code>0F</code>, <code>12</code>, <code>13</code>).</p>
+<p>Every write (any method except GET, HEAD and OPTIONS) needs the header <code>X-Sdwa5-Dsp</code> with any value, or it
+is refused with 403. A custom header forces a CORS preflight, which the app never allows, so another website
+open in the same browser cannot write to the device. <code>SDWA5_DSP_TRUSTED_HOSTS</code> limits the host names the app
+answers to, which guards against DNS rebinding.</p>
+<p><code>/api/discover</code> searches USB and the networks in <code>SDWA5_DSP_DISCOVERY_NETWORKS</code> (empty: the networks of the
+local interfaces) for devices on TCP 9761. The device the bridge is connected to is listed without being
+contacted again. A device whose connections are all in use, for example by the vendor editor, answers ping
+but no TCP connect. It is listed as <code>busy</code> when the ARP table shows a host with its MAC prefix <code>00:04:a3</code>.</p>
+<p>Errors are <code>{&quot;error&quot;: &quot;...&quot;}</code> with status 400 (bad request), 409 (device not connected), 503 (bridge not
+running) or 504 (no answer from the bridge in time).</p>
+<h3 id="preset-files">Preset files</h3>
+<p><code>/api/download</code> returns the live state as a preset file, <code>{&quot;format&quot;: &quot;sdwa5-dsp-8x8&quot;, &quot;version&quot;: 1, &quot;device&quot;: {...}, &quot;riders&quot;: [...]}</code>, where <code>device.raw</code> is the 1277 byte configuration in hex, <code>device.groups</code> the group control
+and <code>riders</code> the running gain riders with their settings.
+<code>/api/preset</code> validates and returns a file for read-only inspection without a bridge or device connection.
+It constructs commands only to validate their ranges and uses the same parser as upload. Opening a file does
+not queue commands or replace riders. Its POST request requires the same <code>X-Sdwa5-Dsp</code> header as upload.</p>
+<p><code>/api/upload</code> turns a preset file into write frames (<code>Device::allFrames()</code>) and queues them like any write. An
+upload writes every setting a command can write:</p>
+<ul>
+<li>per input: name, gain, mute, phase, gate, HPF, LPF, PEQ bands with their bypass, link, input mode, FBQ,
+EQ bypass and +48V, the last four when the file knows them</li>
+<li>per output: name, routing, gain, mute, phase, delay, HPF, LPF, compressor, PEQ bands with their bypass, link
+and EQ bypass</li>
+<li>the Aux: name, source, gain, mute, compressor, PEQ bands, AutoMix with its slope, Camera, echo, reverb, effect
+and EQ bypass</li>
+<li>Sub control, Group control (only when the file has <code>groups</code>) and the delay unit</li>
+<li>one final activate</li>
+</ul>
+<p>After the frames, an upload replaces the running gain riders with the ones in the file (<code>riders</code> op). A file
+without riders, a vendor <code>.prs</code> file or one saved before 0.43.0, stops them. A rider with a bad setting is
+refused with 400 before anything is written.</p>
+<p>An upload leaves out the test tone, because it can start noise, the working status and the device ID, which
+belong to the unit rather than the preset, and the preset name in the header, which only storing a preset
+writes. The bytes no command writes are listed in <a href="../protocol/#configuration-1277-bytes-via-27">protocol.md</a>. A same-state
+upload over USB is about 300 frames and settles in about 7 s. A file with a value outside the device's range
+(for example a crafted <code>raw</code>) is refused with 400 before anything is written.</p>
+<p><code>/api/events</code> starts with <code>retry: 1000</code> and sends a <code>: ping</code> comment when nothing happened for 15 seconds.
+A stream ends after 300 seconds (<code>sdwa5_dsp.events_lifetime</code>), and <code>EventSource</code> reconnects by itself.
+Without a bridge it sends one <code>status</code> event with <code>&quot;bridge&quot;: false</code> and ends. The events are relayed from
+the bridge socket rather than through a Mercure hub, so the same setup works in ddev and in the
+FrankenPHP binary.</p>
+<h3 id="test-bridge-readiness">Test bridge readiness</h3>
+<p><code>tests/Support/ScriptedBridge.php</code> waits for the subprocess to announce readiness after its listener opens.
+Socket-file existence alone allowed a refused connection in one of 300 measured starts. The same probe found
+no refusals in 300 starts with the readiness signal. The acknowledgement consumes no scripted status response
+and creates no request log entry. This changes test infrastructure only; production bridge behavior is unchanged.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../auto-eq/" rel="prev">← Auto EQ and measurements</a>
+<a href="../protocol/" rel="next">Control protocol →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/dsp/blob/main/docs/bridge.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/dsp/blob/main/LICENSE">SdWa5, MIT</a></p>
+</div>
+</body>
+</html>
