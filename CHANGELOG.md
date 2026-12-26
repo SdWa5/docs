@@ -6,9 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-26
+
 ### Added
 
+- Index and Software: "XDJ-RR modding" has a card of its own
+- `scripts/site/catalog.mjs`: `card` gives a page below another a card of its own
 - TODO: links from the speakers' pages to the list of what SdWa5 has
+
+### Changed
+
+- Search: the German sentence on the software names the mods, too
 
 ### Removed
 

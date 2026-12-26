@@ -7,6 +7,7 @@
 // title        what search engines and browser tabs show, followed by " – SdWa5", with sizes as people type them: 2x12
 // description  what search engines and cards show, 50 to 160 characters
 // drawings     true where the pictures are dark lines on white, which dark mode turns around
+// card         true where a page below another has a card of its own
 
 export const origin = 'https://sdwa5.org/docs';
 
@@ -38,8 +39,8 @@ export const german = {
   '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Trennfrequenz, Filter, EQ und Limiter '
     + 'für jede Lautsprechergruppe.',
   '/dsp/measurements.html': 'Hier stehen die Messungen an Lautsprechern, Prozessor und Anlage.',
-  '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, dazu ein Werkzeug für bootfähige '
-    + 'USB-Sticks und Playlists.',
+  '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, dazu Mods für den Pioneer XDJ-RR und '
+    + 'ein Werkzeug für bootfähige USB-Sticks und Playlists.',
   '/association/': 'Hier stehen die Statuten des Vereins und der Weg zur Mitgliedschaft.',
 };
 
@@ -154,8 +155,8 @@ export const groups = [
     path: '/software/',
     name: 'Software',
     title: 'Free software for sound systems and associations',
-    description: 'An editor for the t.racks DSP 8x8, a service app for DJ gear, two Dolibarr modules and a tool for '
-      + 'bootable USB sticks and playlists, all free to use.',
+    description: 'An editor for the t.racks DSP 8x8, mods and a service app for the Pioneer XDJ-RR, two Dolibarr '
+      + 'modules and a tool for USB sticks and playlists, all free.',
     pages: [
       {
         path: '/software/dsp-editor/',
@@ -198,6 +199,15 @@ export const groups = [
           + 'its official RS232 and RS485 commands.',
       },
       {
+        path: '/software/xdj-rr/mods/',
+        file: 'sdwa5-xdj-rr/docs/mods.md',
+        name: 'XDJ-RR modding',
+        title: 'Pioneer XDJ-RR modding with RRMODS on firmware 1.08',
+        description: 'What the free mod RRMODS adds to a Pioneer XDJ-RR, such as all 8 Beat FX, 12 more Color FX, slip '
+          + 'and stems. It runs from a USB stick and installs nothing.',
+        card: true,
+      },
+      {
         path: '/software/xdj-rr/',
         file: 'sdwa5-xdj-rr/README.md',
         name: 'DJ gear service app',
@@ -212,14 +222,6 @@ export const groups = [
         title: 'Device files of the DJ gear service app',
         description: 'The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the '
           + 'complete example.',
-      },
-      {
-        path: '/software/xdj-rr/mods/',
-        file: 'sdwa5-xdj-rr/docs/mods.md',
-        name: 'XDJ-RR firmware and mods',
-        title: 'Pioneer XDJ-RR firmware 1.08 and RRMODS',
-        description: 'How to update a Pioneer XDJ-RR to firmware 1.08 and what the RAM-only mod RRMODS adds, such as '
-          + 'more Beat FX and Color FX.',
       },
       {
         path: '/software/banksync/',

@@ -97,7 +97,7 @@ function sideMenu({ shelf, path: address, body, lang }) {
     .map(([, id, title]) => link(`#${id}`, title.replace(/<\/?a\b[^>]*>/g, '')));
   const items = shelf.pages.map(page => {
     const name = page.path === shelf.path ? 'Contents' : page.name;
-    const isBelow = shelf.pages.some(other => other !== page && other.path !== shelf.path
+    const isBelow = !page.card && shelf.pages.some(other => other !== page && other.path !== shelf.path
       && page.path.startsWith(other.path));
     const entry = page.path === address
       ? link(page.path, name, ' aria-current="page"') + (sections.length ? `\n${list(sections, lang)}\n` : '')
@@ -175,9 +175,10 @@ ${list([link(`https://github.com/SdWa5/${name}`, `Repository SdWa5/${name}`), ..
   }).join('\n');
 }
 
-/** The way from the index to a page, over the pages whose address its own starts with. */
-function trail(address, names) {
-  const above = [...names].filter(([other]) => address !== other && address.startsWith(other))
+/** The way from the index to a page, over the pages whose address its own starts with, or only its group. */
+function trail({ path: address, card, shelf }, names) {
+  const above = [...names]
+    .filter(([other]) => address !== other && (card ? shelf.path : address).startsWith(other))
     .sort(([a], [b]) => a.length - b.length);
   if (!above.length) return '';
 
@@ -220,7 +221,7 @@ ${head.join('\n')}
 </head>
 <body class="sdwa5-docs" lang="${lang}">
 ${side}<div class="text${side ? '' : ' wide'}">
-${trail(address, names)}${main}<p class="notes" lang="en" data-pagefind-ignore>${notes.join(' · ')}</p>
+${trail(page, names)}${main}<p class="notes" lang="en" data-pagefind-ignore>${notes.join(' · ')}</p>
 </div>
 </body>
 </html>
@@ -317,7 +318,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
   const sections = groups.map(group => {
     const { path: address, name, description } = entryOf(group);
     const own = sources.filter(page => group.pages?.some(entry => entry.path === page.path));
-    const below = page => own.filter(other => other !== page && other.path.startsWith(page.path));
+    const below = page => own.filter(other => other !== page && !other.card && other.path.startsWith(page.path));
     const top = own.filter(page => !own.some(other => below(other).includes(page)));
     const entries = [...top, ...(group.rig ?? []).map(page => rig.get(page)), ...(group.links ?? []).map(entryOf)];
     const others = [...rig.values()].filter(page => !entries.includes(page)).sort((a, b) => b.listed - a.listed);
