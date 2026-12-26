@@ -41,10 +41,16 @@ export const german = {
 };
 
 /**
- * The sections of the index. A group with a path is a page of its own too. `chapters` marks the handbook, whose
- * chapters follow from its files. `rig` names the main pages of SdWa5/dsp, which come ready made from that repository.
+ * The sections of the index, the first two side by side where there is room. A group with a path is a page of its own
+ * too. `chapters` marks the handbook, whose chapters follow from its files. `rig` names the main pages of SdWa5/dsp,
+ * which come ready made from that repository and stand on the index as links without cards.
  */
 export const groups = [
+  {
+    name: 'Our sound system',
+    rig: ['overview', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
+    links: [{ path: 'https://sdwa5.org/Hardware/', name: 'Hardware list' }],
+  },
   {
     name: 'Learn',
     pages: [
@@ -137,17 +143,6 @@ export const groups = [
         title: '3D-print speaker cabinets as scale models',
         description: 'How the 3D model of a speaker cabinet becomes a printable STL at any scale, with the published '
           + 'Flexy folded horn as example.',
-      },
-    ],
-  },
-  {
-    name: 'Our sound system',
-    rig: ['overview', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
-    links: [
-      {
-        path: 'https://sdwa5.org/Hardware/',
-        name: 'Hardware list',
-        description: 'Every speaker, amplifier and processor with its frequency range and power, on sdwa5.org.',
       },
     ],
   },

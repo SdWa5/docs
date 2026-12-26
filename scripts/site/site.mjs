@@ -79,7 +79,6 @@ function rigPages(repo) {
       path: `/dsp/${name}.html`,
       html,
       name: html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1],
-      description: html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
       listed: !html.includes('<meta name="robots" content="noindex"'),
     }];
   }));
@@ -137,6 +136,15 @@ ${page.picture ? `<img src="${page.picture}" alt="" loading="lazy">\n` : ''}<${h
 <p>${page.description}</p>
 ${page.below?.length ? `${list(page.below.map(child => link(child.path, child.name)))}\n` : ''}</li>`)
     .join('\n')}\n</ul>\n`;
+}
+
+/** The pages of the sound system: links to the main ones, and one line for the rest. */
+function rigLinks(main, others) {
+  const links = pages => pages.map(page => link(page.path, page.name));
+
+  return `${list(links(main)).replace('<ul>', '<ul class="links">')}
+<p>Rigs and sessions: ${links(others).join(' · ')}</p>
+`;
 }
 
 /** Per repository every README.md and docs/ text that has no page here. */
@@ -295,8 +303,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
     const below = page => own.filter(other => other !== page && other.path.startsWith(page.path));
     const top = own.filter(page => !own.some(other => below(other).includes(page)));
     const entries = [...top, ...(group.rig ?? []).map(page => rig.get(page)), ...(group.links ?? []).map(entryOf)];
-    const others = group.rig ? [...rig.values()].filter(page => !entries.includes(page))
-      .sort((a, b) => b.listed - a.listed) : [];
+    const others = [...rig.values()].filter(page => !entries.includes(page)).sort((a, b) => b.listed - a.listed);
 
     if (address) {
       pages.set(address, layout({ ...entryOf(group), picture: top.find(page => page.picture)?.picture }, {
@@ -308,8 +315,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
     }
     return `<section>
 <h2>${address ? link(address, name) : name}</h2>
-${cards(entries, 'h3')}${others.length
-    ? `<p>Rigs and sessions: ${others.map(page => link(page.path, page.name)).join(' · ')}</p>\n` : ''}</section>
+${group.rig ? rigLinks(entries, others) : cards(entries, 'h3')}</section>
 `;
   });
 
@@ -318,7 +324,9 @@ ${cards(entries, 'h3')}${others.length
     main: `<h1>${name}</h1>
 <p class="lead">${lead}</p>
 <pagefind-modal-trigger></pagefind-modal-trigger>
-${sections.join('')}<section>
+<div class="first">
+${sections.slice(0, 2).join('')}</div>
+${sections.slice(2).join('')}<section>
 <h2>More on GitHub</h2>
 <p>How our servers, tools and models work inside stays in the repositories.</p>
 ${moreOnGitHub(repo, addressOf)}
