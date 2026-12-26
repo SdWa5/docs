@@ -6,8 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-12-26
+
 ### Added
 
+- `scripts/site/catalog.mjs`: the page Our scientific method among the main pages of the sound system, also for the
+  German search
 - `TODO.md`: the docs among the first items on the homepage of sdwa5.org
 
 ### Changed
