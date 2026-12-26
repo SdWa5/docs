@@ -295,9 +295,10 @@ class GraphTest(unittest.TestCase):
                 "collections": len(ax.collections),
                 "labels": [{"gid": t.get_gid(), "text": t.get_text(), "position": t.get_position(),
                             "box": tuple(t.get_window_extent(renderer).bounds)} for t in ax.texts],
-                "leaders": [artist.get_gid() for artist in fig.artists
-                            if (artist.get_gid() or "").startswith("material-leader-")],
-                "label_tolerance": fig.dpi / (160 * ax.bbox.height),
+                "colors": {artist.get_gid(): artist.get_color() for artist in [*ax.lines, *fig.artists]},
+                "names": [{"gid": t.get_gid(), "text": t.get_text(), "top": t.get_position()[1],
+                           "box": tuple(t.get_window_extent(renderer).bounds)} for t in fig.texts if t.get_gid()],
+                "label_tolerance": fig.dpi / (plots.OUTPUT_DPI * ax.bbox.height),
                 "figure_size": (fig.bbox.width, fig.bbox.height),
                 "ycolor": ax.yaxis.label.get_color(),
                 "texts": [t.get_text() for t in fig.texts],
@@ -325,6 +326,8 @@ class GraphTest(unittest.TestCase):
         return {i: curve for members, curve in zip(self.members(fig), fig["lines"]) for i in members}
 
     def test_figures_and_axes(self):
+        import plots
+
         self.assertEqual([f["name"] for f in self.figures], list(GRAPHS))
         for fig in self.figures:
             transmitted = fig["name"].startswith("transmitted")
@@ -334,29 +337,24 @@ class GraphTest(unittest.TestCase):
             expected_ylim = (1e-7, 2.5) if log else (0, 2.5) if transmitted else (-2, 102)
             self.assertEqual(fig["ylim"], expected_ylim)
             self.assertEqual(fig["xticks"], list(split.FREQS))
-            self.assertEqual(fig["xticklabels"], list(split.LABELS))
+            self.assertEqual(fig["xticklabels"], "31.5 63 125 250 500 1k 2k 4k 8k 16k".split())
             members = self.members(fig)
             self.assertEqual(len(fig["lines"]), 5 if transmitted else 20)
             self.assertEqual(fig["gids"], [f"material-{group[0] + 1:02d}" for group in members])
-            suffixes = ["-".join(f"{i + 1:02d}" for i in group) for group in members]
+            for group in members:
+                number = f"{group[0] + 1:02d}"
+                # The curve, the line to its number and the key beside its name have one colour.
+                self.assertEqual(fig["colors"][f"material-leader-{number}"], fig["colors"][f"material-{number}"])
+                self.assertEqual(fig["colors"][f"material-key-{number}"], fig["colors"][f"material-{number}"])
             self.assertEqual({label["gid"] for label in fig["labels"]},
-                             {f"material-label-{suffix}" for suffix in suffixes})
-            self.assertEqual(set(fig["leaders"]), {f"material-leader-{suffix}" for suffix in suffixes})
+                             {f"material-number-{group[0] + 1:02d}" for group in members})
             self.assertEqual(fig["collections"], 0, "Curves must have no sample dots")
             for style, marker in fig["line_styles"]:
                 self.assertEqual(style, "-")
                 self.assertIn(marker, (None, "None", "", " "))
-            axis = "Logarithmic percentage axis" if log else "Linear percentage axis"
-            self.assertTrue(any(axis in t for t in fig["texts"]), fig["name"])
-            if log:
-                self.assertIn("Transmitted sound — logarithmic energy scale", fig["texts"])
-                self.assertIn("Logarithmic scale", fig["ylabel"])
-            if transmitted:
-                self.assertTrue(any("2.5%" in t for t in [fig["ylabel"], *fig["texts"]]), fig["name"])
-                self.assertTrue(any("Open window omitted" in t for t in fig["texts"]), fig["name"])
-                self.assertFalse(any("Open window" in label["text"] for label in fig["labels"]))
-                self.assertNotEqual(fig["ycolor"], "black")
-                self.assertTrue(any("ENERGY AXIS:" in text and "2.5%" in text for text in fig["texts"]))
+            self.assertEqual("Transmitted sound, logarithmic" in fig["texts"], log)
+            self.assertEqual("Axis ends at 2.5%. The open window (100%) is left out." in fig["texts"], transmitted)
+            self.assertEqual(fig["ycolor"], plots.NOTICE if transmitted else plots.INK)
             for _x, y in fig["lines"]:
                 self.assertGreaterEqual(min(y), fig["ylim"][0] - 1e-10)
                 self.assertLessEqual(max(y), fig["ylim"][1] + 1e-10)
@@ -399,8 +397,8 @@ class GraphTest(unittest.TestCase):
                         self.assertEqual(shown, round(expected), where)
         self.assertEqual(samples, 780)
 
-    def test_direct_labels_show_averages_and_order_without_overlap(self):
-        transmitted_labels = []
+    def test_numbers_lead_to_names_and_averages_in_the_order_of_the_endpoints(self):
+        transmitted_averages = []
         for fig in self.figures:
             metrics = {}
             for members, (x, y) in zip(self.members(fig), fig["lines"]):
@@ -409,27 +407,49 @@ class GraphTest(unittest.TestCase):
                 low, high = fig["ylim"]
                 endpoint = ((math.log(y[-1] / low) / math.log(high / low)) if fig["yscale"] == "log"
                             else (y[-1] - low) / (high - low))
-                gid = "material-label-" + "-".join(f"{i + 1:02d}" for i in members)
-                metrics[gid] = endpoint, average
-            for label in fig["labels"]:
-                endpoint, average = metrics[label["gid"]]
-                self.assertIn(f"pink noise average ≈{average:.2g}%", label["text"])
-                x, y, width, height = label["box"]
-                self.assertGreaterEqual(min(x, y), 0)
-                self.assertLessEqual(x + width, fig["figure_size"][0])
-                self.assertLessEqual(y + height, fig["figure_size"][1])
+                metrics[f"{members[0] + 1:02d}"] = endpoint, average, members
             top_down = sorted(fig["labels"], key=lambda label: -label["position"][1])
-            for high_label, low_label in zip(top_down, top_down[1:]):
-                high_end, high_average = metrics[high_label["gid"]]
-                low_end, low_average = metrics[low_label["gid"]]
+            order = [label["text"] for label in top_down]
+            self.assertEqual([label["gid"] for label in top_down], [f"material-number-{number}" for number in order])
+            for high_number, low_number in zip(order, order[1:]):
+                high_end, high_average, _members = metrics[high_number]
+                low_end, low_average, _members = metrics[low_number]
                 if abs(high_end - low_end) <= fig["label_tolerance"]:
                     self.assertGreaterEqual(high_average + 1e-12, low_average)
                 else:
                     self.assertGreater(high_end, low_end)
-                self.assertGreaterEqual(high_label["box"][1], low_label["box"][1] + low_label["box"][3] + 2)
+
+            lines = sorted((text for text in fig["names"] if text["gid"].startswith("material-name-")),
+                           key=lambda text: -text["top"])
+            names = {}
+            for line in lines:
+                names.setdefault(line["gid"].removeprefix("material-name-"), []).append(line["text"].strip())
+            averages = {text["gid"].removeprefix("material-average-"): text for text in fig["names"]
+                        if text["gid"].startswith("material-average-")}
+            self.assertEqual(list(names), order)
+            for number, (_endpoint, average, members) in metrics.items():
+                name = " ".join(names[number])
+                self.assertTrue(name.startswith(number), name)
+                if len(members) == 1:
+                    material = ROWS_BUILT[members[0]]["name"].replace("\\*", "")
+                    self.assertEqual(name, f"{number}  {material}")
+                self.assertEqual(averages[number]["text"], f"≈{average:.2g}%")
+                first_line = next(line for line in lines if line["gid"] == f"material-name-{number}")
+                self.assertEqual(averages[number]["top"], first_line["top"])
+
+            for texts in (top_down, lines, sorted(averages.values(), key=lambda text: -text["top"])):
+                for text in texts:
+                    x, y, width, height = text["box"]
+                    self.assertGreaterEqual(min(x, y), 0)
+                    self.assertLessEqual(x + width, fig["figure_size"][0])
+                    self.assertLessEqual(y + height, fig["figure_size"][1])
+                for upper, lower in zip(texts, texts[1:]):
+                    self.assertGreaterEqual(upper["box"][1], lower["box"][1] + lower["box"][3])
             if fig["name"].startswith("transmitted"):
-                transmitted_labels.append({label["gid"]: label["text"] for label in fig["labels"]})
-        self.assertEqual(transmitted_labels[0], transmitted_labels[1],
+                self.assertEqual(names["01"], ["01/02  Brick wall (46 cm, unpainted/painted)"])
+                self.assertIn("04/06–18  Concrete + finishes (14 materials):", names["04"])
+                transmitted_averages.append({number: text["text"] for number, text in averages.items()})
+        self.assertEqual(transmitted_averages[0], transmitted_averages[1],
                          "Energy averages must not depend on whether the vertical axis is linear or logarithmic")
 
     def test_curves_pass_through_extra_source_frequencies(self):

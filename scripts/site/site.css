@@ -11,6 +11,10 @@
     --green: var(--sdwa5-green-text-immutable, #1fe51f);
     --link: var(--sdwa5-red-text-immutable, #ff4f4a);
     --display: "Space Grotesk", system-ui, sans-serif;
+    --dark-only: block;
+    --light-only: none;
+    --graph-filter: invert(1) hue-rotate(180deg);
+    --graph-blend: screen;
 
     margin: 0;
     background: var(--bg);
@@ -19,6 +23,23 @@
     overflow-wrap: break-word;
 
     * { box-sizing: border-box; }
+
+    /* Light mode is there in the shop only, where its switch or, untouched, the computer asks for it. */
+    :root[data-theme="light"] div& {
+        --dark-only: none;
+        --light-only: block;
+        --graph-filter: none;
+        --graph-blend: multiply;
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) div& {
+            --dark-only: none;
+            --light-only: block;
+            --graph-filter: none;
+            --graph-blend: multiply;
+        }
+    }
 
     a { color: var(--link); text-underline-offset: .15em; }
     a:hover { color: var(--green); }
@@ -135,7 +156,6 @@
     .cards > li:hover, .cards > li:focus-within { border-color: var(--green); }
     .cards:has(img) > li:not(:has(img)) { align-self: start; }
 
-    /* The dark pictures fill the frame, the cutaways have a white ground. */
     .cards img {
         display: block;
         width: calc(100% + 2rem);
@@ -143,7 +163,6 @@
         aspect-ratio: 4 / 3;
         margin: -1rem -1rem 1rem;
         object-fit: contain;
-        background: #fff;
     }
 
     .cards :is(h2, h3) { margin: 0; font-size: 1.1rem; }
@@ -152,6 +171,17 @@
     .cards p { margin: .4rem 0 0; color: var(--mute); font-size: .92rem; line-height: 1.45; }
     .cards ul { margin: .6rem 0 0; padding: 0; list-style: none; font-size: .92rem; }
     .cards ul a { position: relative; }
+
+    /* A picture that comes on two grounds, and a graph, whose ground becomes that of the page. */
+    img.dark-only { display: var(--dark-only); }
+    img.light-only { display: var(--light-only); }
+
+    img.graph {
+        display: block;
+        max-width: min(100%, 36rem);
+        filter: var(--graph-filter);
+        mix-blend-mode: var(--graph-blend);
+    }
 
     .links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0; padding: 0; list-style: none; }
     .links + p { margin: .8rem 0 0; color: var(--mute); }

@@ -128,6 +128,12 @@ ${next ? link(next.path, `${next.name} →`, ' rel="next"') : ''}
 `;
 }
 
+/** Puts a picture that has a twin on a light ground there twice. site.css shows the one that fits. */
+const withTwins = (html, copies) => html.replace(/<img (src="([^"]+)\.webp"[^>]*)>/g, (image, attributes, name) =>
+  copies.has(`${decodeURI(name)}-light.webp`)
+    ? `<img class="dark-only" ${attributes}><img class="light-only" ${attributes.replace('.webp', '-light.webp')}>`
+    : image);
+
 /** Cards for pages, each with its picture when it has one and with links to the pages below it. */
 function cards(pages, heading) {
   return `<ul class="cards">\n${pages.map(page => `<li>
@@ -222,8 +228,8 @@ ${trail(address, names)}${main}<p class="notes" lang="en" data-pagefind-ignore>$
 
 /**
  * Returns the function that maps a link or picture of a page to its target: the page that shows the file, a copy next
- * to the page, or GitHub. `addressOf` knows the pages, `copies` collects the files to copy. A link to a file that does
- * not exist ends the build.
+ * to the page, or GitHub. `addressOf` knows the pages, `copies` collects the files to copy, with a picture also its
+ * twin on a light ground, `<name>-light`. A link to a file that does not exist ends the build.
  */
 export function linkResolver({ repo, addressOf, copies }) {
   const copy = (page, file, name) => {
@@ -243,7 +249,12 @@ export function linkResolver({ repo, addressOf, copies }) {
     const { name, base, ext } = path.parse(file);
     const extension = ext.toLowerCase();
     if (addressOf(file)) return addressOf(file) + hash;
-    if (pictures.includes(extension)) return copy(page, file, `${name}.webp`);
+    if (pictures.includes(extension)) {
+      const twin = path.join(path.dirname(file), `${name}-light${ext}`);
+      if (fs.existsSync(twin)) copy(page, twin, `${name}-light.webp`);
+      else if (page.drawings) token.attrSet('class', 'graph');
+      return copy(page, file, `${name}.webp`);
+    }
     if (!downloads.includes(extension)) return github(repo, file) + hash;
     if (extension !== '.pdf') token.attrSet('download', '');
     return copy(page, file, base);
@@ -269,6 +280,8 @@ export function buildSite({ repo = repoRoot, diagram }) {
     ? rig.get(path.parse(file).name)?.path : undefined);
 
   const resolve = linkResolver({ repo, addressOf, copies });
+  const add = (page, { main, ...parts }) =>
+    pages.set(page.path, layout(page, { ...parts, main: withTwins(main, copies), names }));
 
   for (const page of sources) {
     const html = renderFile(page.file, {
@@ -283,16 +296,15 @@ export function buildSite({ repo = repoRoot, diagram }) {
     page.picture = html.split('<h2')[0].match(/<img src="([^"]+)"/)?.[1];
 
     const { repository } = origins(repo, page.file);
-    pages.set(page.path, layout(page, {
+    add(page, {
       side: sideMenu(page),
       main: page.body + pager(page),
-      names,
       notes: [
         link(github(repo, page.file), 'Source on GitHub'),
         link(`https://github.com/SdWa5/${repository.name}/blob/main/${repository.licenceFile}`,
           `SdWa5, ${repository.licence}`),
       ],
-    }));
+    });
   }
 
   // The index shows the pages directly below a group, and the page of the group also the ones below those.
@@ -306,12 +318,11 @@ export function buildSite({ repo = repoRoot, diagram }) {
     const others = [...rig.values()].filter(page => !entries.includes(page)).sort((a, b) => b.listed - a.listed);
 
     if (address) {
-      pages.set(address, layout({ ...entryOf(group), picture: top.find(page => page.picture)?.picture }, {
+      add({ ...entryOf(group), picture: top.find(page => page.picture)?.picture }, {
         main: `<h1>${name}</h1>\n<p class="lead">${description}</p>\n`
           + cards(entries.map(page => ({ ...page, below: page.file ? below(page) : [] })), 'h2'),
         notes,
-        names,
-      }));
+      });
     }
     return `<section>
 <h2>${address ? link(address, name) : name}</h2>
@@ -320,7 +331,7 @@ ${group.rig ? rigLinks(entries, others) : cards(entries, 'h3')}</section>
   });
 
   const { name, lead } = entryOf(home);
-  pages.set(home.path, layout(entryOf(home), {
+  add(entryOf(home), {
     main: `<h1>${name}</h1>
 <p class="lead">${lead}</p>
 <pagefind-modal-trigger></pagefind-modal-trigger>
@@ -333,8 +344,7 @@ ${moreOnGitHub(repo, addressOf)}
 </section>
 `,
     notes,
-    names,
-  }));
+  });
 
   const addresses = [...pages.keys(), ...[...rig.values()].filter(page => page.listed).map(page => page.path)];
   const searchable = [...pages, ...[...rig.values()].map(page => [page.path, page.html])];

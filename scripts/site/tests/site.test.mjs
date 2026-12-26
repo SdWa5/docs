@@ -111,15 +111,34 @@ test('the index lists the texts that stay on GitHub', () => {
   assert.deepEqual(leftOut.filter(name => list.includes(name)), []);
 });
 
+test('a cabinet comes on a dark and on a light ground, and a graph once', () => {
+  const cabinets = [...copies.keys()].filter(address => address.startsWith('/build-plans/')
+    && address.endsWith('.webp') && !address.endsWith('-light.webp'));
+  assert.equal(cabinets.length, 6);
+  for (const address of cabinets) {
+    const own = path.posix.dirname(address) + '/';
+    for (const page of [own, '/build-plans/', '/']) {
+      const [dark, light] = [address, address.replace('.webp', '-light.webp')].map(name => relative(page, name));
+      assert.match(pages.get(page), new RegExp(`<img class="dark-only" src="${dark}" alt="([^"]*)" loading="lazy">`
+        + `<img class="light-only" src="${light}" alt="\\1" loading="lazy">`), `${page}: ${address}`);
+    }
+    assert.ok(pages.get(own).includes(`<meta property="og:image" content="${origin}${address}">`), own);
+  }
+  assert.equal(count(all, /<img /g), 2 * 3 * cabinets.length + 4);
+  assert.equal(count(pages.get('/acoustics/'), /<img src="[^"]+\.webp" alt="[^"]+" class="graph" loading="lazy">/g),
+    4);
+});
+
 test('a link becomes a page, a copy next to the page or an address on GitHub', t => {
-  const repo = folderWith(t, ['docs/a.md', 'docs/b.md', 'docs/c.md', 'docs/own.png', 'docs/cut list.csv',
-    'docs/plan.pdf', 'docs/cad/own.png', 'sdwa5-pmtools/README.md', 'sdwa5-3d/docs/print.md']);
+  const repo = folderWith(t, ['docs/a.md', 'docs/b.md', 'docs/c.md', 'docs/own.png', 'docs/box.png',
+    'docs/box-light.png', 'docs/cut list.csv', 'docs/plan.pdf', 'docs/cad/own.png', 'sdwa5-pmtools/README.md',
+    'sdwa5-3d/docs/print.md']);
   const copies = new Map();
   const addressOf = file => file === path.join(repo, 'docs/b.md') ? '/b/' : undefined;
   const resolve = linkResolver({ repo, addressOf, copies });
   const attributes = [];
-  const follow = href => resolve({ path: '/a/', file: path.join(repo, 'docs/a.md') }, href, {
-    attrSet: name => attributes.push(`${name} ${href}`),
+  const follow = (href, page) => resolve({ path: '/a/', file: path.join(repo, 'docs/a.md'), ...page }, href, {
+    attrSet: (name, value) => attributes.push(`${name} ${value || href}`),
   });
 
   assert.equal(follow('#here'), '#here');
@@ -127,14 +146,17 @@ test('a link becomes a page, a copy next to the page or an address on GitHub', t
   assert.equal(follow(`${origin}/b/#there`), '/b/#there');
   assert.equal(follow('b.md#there'), '/b/#there');
   assert.equal(follow('own.png'), '/a/own.webp');
+  assert.equal(follow('box.png', { drawings: true }), '/a/box.webp');
+  assert.equal(follow('own.png', { path: '/graphs/', drawings: true }), '/graphs/own.webp');
   assert.equal(follow('cut%20list.csv'), '/a/cut%20list.csv');
   assert.equal(follow('plan.pdf'), '/a/plan.pdf');
   assert.equal(follow('c.md#x'), 'https://github.com/SdWa5/docs/blob/main/docs/c.md#x');
   assert.equal(follow('../sdwa5-3d/docs/print.md'), 'https://github.com/SdWa5/3d/blob/main/docs/print.md');
   assert.equal(follow('../sdwa5-pmtools/README.md'), 'https://github.com/SdWa5/dolibarr-pmtools/blob/main/README.md');
   assert.equal(follow('cad/'), 'https://github.com/SdWa5/docs/tree/main/docs/cad');
-  assert.deepEqual(attributes, ['download cut%20list.csv']);
-  assert.deepEqual([...copies.keys()], ['/a/own.webp', '/a/cut list.csv', '/a/plan.pdf']);
+  assert.deepEqual(attributes, ['class graph', 'download cut%20list.csv']);
+  assert.deepEqual([...copies.keys()], ['/a/own.webp', '/a/box-light.webp', '/a/box.webp', '/graphs/own.webp',
+    '/a/cut list.csv', '/a/plan.pdf']);
   assert.throws(() => follow('gone.md'), /docs\/a\.md: gone\.md leads nowhere/);
   assert.throws(() => follow('cad/own.png'), /\/a\/own\.webp would come from two files/);
 });
