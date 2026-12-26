@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: item 17.7 asks for darker grounds and brighter lines in the dark theme
 - `TODO.md`: item 11 asks for questions per chapter and an ear training
 - `TODO.md`: item 17.3 notes that the plots on the speaker pages were requested again
+- `TODO.md`: items 17.8 to 17.12 ask for an overview of the enclosure types with side cuts and later simulations, for
+  the acoustic measuring of a cabinet and for a page of the SKRAM
 
 ### Changed
 
