@@ -30,15 +30,10 @@ Technical/ops detail: [`sdwa5-vps/docs/dolibarr.md`](../sdwa5-vps/docs/dolibarr.
 Self-hosted Bitwarden-compatible password manager for org credentials.
 Instance: https://vault.sdwa5.org
 
-Some accounts are on PBKDF2 rather than Argon2id, and only an account holder can change their own KDF,
-so that is a message to them rather than an action here. Emergency access is being set up. Both are
-tracked in [`sdwa5-vps/TODO.md`](../sdwa5-vps/TODO.md).
-
 **The account table and the recovery posture came out on 2026-09-15**, decided with the rest of that
 day's audit. The thinning of 2026-09-12 had taken the per-account figures out and left the conclusions
 standing, and a reachable host read next to a named owner, a count of weaker accounts and a stated
-single point of failure is a targeting statement whatever the figures say. What is left is the part
-somebody has to act on.
+single point of failure is a targeting statement whatever the figures say.
 
 **Which accounts are in use is not written down either**, for Dolibarr and Vaultwarden alike, decided
 2026-10-12. A login nobody uses is one where a stranger's sign-in goes unnoticed, so naming the

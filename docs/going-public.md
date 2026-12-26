@@ -194,10 +194,7 @@ reachable `vault.sdwa5.org` points at which account is worth attacking, and an a
 against the size of the board is thinner anonymisation than it looks. Nothing in it was ever a
 credential.
 
-**Done on 2026-09-12 and finished on 2026-09-13.** The per-account figures are out of the table and
-one sentence is left, that some accounts are on PBKDF2 and only their holders can change that.
-Upgrading them to Argon2id would be the real remedy, but it depends on the account holders, so
-nothing here waits on it.
+**Done on 2026-09-12 and finished on 2026-09-13.** The per-account figures are out of the table.
 
 **The first pass removed the values and left the sentences that quoted them.** This file and
 `CHANGELOG.md` each still carried a figure while describing its removal, and `sdwa5-vps`'s `TODO.md`
