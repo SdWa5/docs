@@ -118,22 +118,16 @@ Items marked `(internal)` are tracked outside this repository.
     3. Show the plots on the speaker pages: the single cabinet, the other measurements and the filter settings. The
        pages only link the measurements today, and the numbers come from sdwa5-dsp. Requested again on
        2026-12-26
-    4. Make the dark theme darker with brighter lines, as the browser extension Dark Reader shows it on top of our
-       own dark theme. Calculated with the rules of Dark Reader 4.9.138 in its default settings, the page goes from
-       `#0a0a0f` to `#08080c`, cards and side menu from `#12121b` to `#0e0e16`, and lines from `#252532` to `#7e7567`,
-       so a line stands out from the page at 4.4:1 instead of 1.3:1. Inline code needs a ground of its own, because it
-       uses the colour of the lines today. `scripts/site/site.css` takes these colours from the shop's theme, so the
-       shop gets them first
-    5. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
+    4. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
        folded horn, folded horn hybrid, tapped horn, W-bin, scoop, Super Scooper and so on (2026-12-26).
        [Chapter 14](docs/sound-reinforcement/14-loudspeakers.md) describes most of them in text, without a drawing or
        a table that compares them, and neither the index nor the build plans link it
-    6. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
+    5. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
        chambers and the driver (2026-12-26)
-    7. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
+    6. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
        simulation can read them. The tools and the inputs are in "Simulation baseline" of the
        [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
-    8. Cover the acoustic measuring of a cabinet, too. The page
+    7. Cover the acoustic measuring of a cabinet, too. The page
        [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
-    9. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
+    8. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
        (2026-12-26, SPEC-19 in the TODO of sdwa5-3d)
