@@ -122,24 +122,22 @@ Items marked `(internal)` are tracked outside this repository.
        Fighter horn and the Community RS660, whose pictures have a white ground (TOOL-28 in the
        [TODO of sdwa5-3d](https://github.com/SdWa5/3d/blob/main/TODO.md))
     5. Show every section of the docs index in the menu. Some are missing there
-    6. Close the gap between "Our sound system" and the rest of the docs, and put the section earlier on the index.
-       Its pages come from sdwa5-dsp with their own tabs and styles
-    7. Make the dark theme darker with brighter lines, as the browser extension Dark Reader shows it on top of our
+    6. Make the dark theme darker with brighter lines, as the browser extension Dark Reader shows it on top of our
        own dark theme. Calculated with the rules of Dark Reader 4.9.138 in its default settings, the page goes from
        `#0a0a0f` to `#08080c`, cards and side menu from `#12121b` to `#0e0e16`, and lines from `#252532` to `#7e7567`,
        so a line stands out from the page at 4.4:1 instead of 1.3:1. Inline code needs a ground of its own, because it
        uses the colour of the lines today. `scripts/site/site.css` takes these colours from the shop's theme, so decide
        whether the shop gets them as well
-    8. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
+    7. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
        folded horn, folded horn hybrid, tapped horn, W-bin, scoop, Super Scooper and so on (2026-12-26).
        [Chapter 14](docs/sound-reinforcement/14-loudspeakers.md) describes most of them in text, without a drawing or
        a table that compares them, and neither the index nor the build plans link it
-    9. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
+    8. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
        chambers and the driver (2026-12-26)
-    10. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
-        simulation can read them. The tools and the inputs are in "Simulation baseline" of the
-        [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
-    11. Cover the acoustic measuring of a cabinet, too. The page
+    9. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
+       simulation can read them. The tools and the inputs are in "Simulation baseline" of the
+       [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
+    10. Cover the acoustic measuring of a cabinet, too. The page
         [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
-    12. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
+    11. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
         (2026-12-26, SPEC-19 in the TODO of sdwa5-3d)

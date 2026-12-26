@@ -96,6 +96,13 @@ test('every German sentence belongs to a page of the search', () => {
   for (const address of Object.keys(german)) assert.ok(addresses.has(address), address);
 });
 
+test('the index begins with every page of the sound system', () => {
+  const [, first] = pages.get('/').split('<section>');
+  const rig = searchable.map(([address]) => address).filter(address => address.startsWith('/dsp/'));
+  assert.ok(first.includes('<h2>Our sound system</h2>') && rig.length);
+  for (const address of rig) assert.ok(first.includes(`href="${relative('/', address)}"`), address);
+});
+
 test('the index lists the texts that stay on GitHub', () => {
   const list = pages.get('/').split('<h2>More on GitHub</h2>')[1];
   assert.ok(list.includes('href="https://github.com/SdWa5/vps/blob/main/docs/caddy.md"'));

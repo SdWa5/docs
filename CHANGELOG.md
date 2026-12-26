@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-26
+
 ### Added
 
 - `TODO.md`: item 17 lists the owner's wishes for the docs site and its build plan pages
@@ -17,6 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `scripts/site/catalog.mjs`, `scripts/site/site.mjs`: the index begins with "Our sound system", as links beside
+  Learn
+- `docs/services.md`: the parts of the docs site in the order of the index
 - [Organization](docs/organization.md): the Bezirkshauptmannschaft Braunau confirmed the new Zustellanschrift on
   2026-10-22, and the ZVR extract of 2026-12-24 shows it. That extract is now the source of the register data.
 - [Organization](docs/organization.md): the second Rechnungsprüfer is given by role, because the ZVR register lists
@@ -32,6 +37,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `README.md`, [Google Workspace](docs/google-workspace.md): info@sdwa5.org is the main contact, and
   shop@sdwa5.org is only for the shop
 - [Google Workspace](docs/google-workspace.md): four users, all in the group
+
+### Removed
+
+- `TODO.md`: the item on the gap between "Our sound system" and the other docs
+
+### Fixed
+
+- `scripts/site/site.css`: the side menu has no ground of its own from 992 to 1199 pixels, where it ended before the
+  edge of the page
 
 ## [0.45.2] - 2026-12-25
 

@@ -153,10 +153,23 @@
     .cards ul { margin: .6rem 0 0; padding: 0; list-style: none; font-size: .92rem; }
     .cards ul a { position: relative; }
 
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+    .links + p { margin: .8rem 0 0; color: var(--mute); }
+
+    /* Side by side, the first two sections leave the pictures of the build plans on the first screen. */
+    @media (min-width: 62rem) {
+        .first { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    }
+
     section > details { border-top: 1px solid var(--line); }
     section > details summary { padding: .5rem 0; cursor: pointer; }
     section > details span { margin-left: .5rem; color: var(--mute); }
     section > details ul { margin: 0 0 1rem; }
+
+    /* The shop keeps the right edge free for its share bar, so the ground of the menu would end before it. */
+    @media (min-width: 62rem) and (max-width: 74.99rem) {
+        .side { background: none; }
+    }
 
     /* With room for it, the menu stands open beside the text. */
     @media (min-width: 75rem) {

@@ -88,9 +88,9 @@ https://sdwa5.org/docs/
 
 | Part | Shows | Written in |
 |---|---|---|
+| Our sound system | how the sound system is set, wired and measured | [dsp](https://github.com/SdWa5/dsp) |
 | Learn | [Sound reinforcement](sound-reinforcement.md) as web pages and one PDF, [Acoustics](acoustics.md) | this repository |
 | Build plans | speaker cabinets with plans, cut lists, CAD files and 3D models | [3d](https://github.com/SdWa5/3d) |
-| Our sound system | how the sound system is set, wired and measured | [dsp](https://github.com/SdWa5/dsp) |
 | Software | manuals of the DSP editor, the DJ gear service app and the two Dolibarr modules | [dsp](https://github.com/SdWa5/dsp), [xdj-rr](https://github.com/SdWa5/xdj-rr), [banksync](https://github.com/SdWa5/banksync), [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
 | Association | [Statutes](statuten.md) | this repository |
 
