@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- `scripts/site/tests/site.test.mjs`: a speaker's page may show further pictures below the one that opens it
+
 ## [0.53.0] - 2026-12-26
 
 ### Added

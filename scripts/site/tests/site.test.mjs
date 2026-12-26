@@ -135,19 +135,21 @@ test('the index lists the texts that stay on GitHub', () => {
 });
 
 test('a cabinet comes on a dark and on a light ground, and a graph once', () => {
-  const cabinets = [...copies.keys()].filter(address => address.startsWith('/build-plans/')
+  const pictures = [...copies.keys()].filter(address => address.startsWith('/build-plans/')
     && address.endsWith('.webp') && !address.endsWith('-light.webp'));
-  assert.equal(cabinets.length, 7);
-  for (const address of cabinets) {
+  // The picture that opens a page also stands on both lists and in the preview of a link, any other only on its page.
+  const opening = new Set(pictures.filter(address => pages.get(path.posix.dirname(address) + '/')
+    .includes(`<meta property="og:image" content="${origin}${address}">`)));
+  assert.equal(opening.size, 7);
+  for (const address of pictures) {
     const own = path.posix.dirname(address) + '/';
-    for (const page of [own, '/build-plans/', '/']) {
+    for (const page of opening.has(address) ? [own, '/build-plans/', '/'] : [own]) {
       const [dark, light] = [address, address.replace('.webp', '-light.webp')].map(name => relative(page, name));
       assert.match(pages.get(page), new RegExp(`<img class="dark-only" src="${dark}" alt="([^"]*)" loading="lazy">`
         + `<img class="light-only" src="${light}" alt="\\1" loading="lazy">`), `${page}: ${address}`);
     }
-    assert.ok(pages.get(own).includes(`<meta property="og:image" content="${origin}${address}">`), own);
   }
-  assert.equal(count(all, /<img [^>]*\.webp"/g), 2 * 3 * cabinets.length + 4);
+  assert.equal(count(all, /<img [^>]*\.webp"/g), 2 * (2 * opening.size + pictures.length) + 4);
   assert.equal(count(pages.get('/acoustics/'), /<img src="[^"]+\.webp" alt="[^"]+" class="graph" loading="lazy">/g),
     4);
 });
