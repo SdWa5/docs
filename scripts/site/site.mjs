@@ -129,10 +129,11 @@ ${next ? link(next.path, `${next.name} →`, ' rel="next"') : ''}
 }
 
 /** Puts a picture that has a twin on a light ground there twice. site.css shows the one that fits. */
-const withTwins = (html, copies) => html.replace(/<img (src="([^"]+)\.webp"[^>]*)>/g, (image, attributes, name) =>
-  copies.has(`${decodeURI(name)}-light.webp`)
-    ? `<img class="dark-only" ${attributes}><img class="light-only" ${attributes.replace('.webp', '-light.webp')}>`
-    : image);
+export const withTwins = (html, exists) =>
+  html.replace(/<img (src="([^"]+)(\.webp|\.svg)"[^>]*)>/g, (image, attributes, name, ext) =>
+    exists(decodeURI(`${name}-light${ext}`))
+      ? `<img class="dark-only" ${attributes}><img class="light-only" ${attributes.replace(ext, `-light${ext}`)}>`
+      : image);
 
 /** Cards for pages, each with its picture when it has one and with links to the pages below it. */
 function cards(pages, heading) {
@@ -279,9 +280,13 @@ export function buildSite({ repo = repoRoot, diagram }) {
   const addressOf = file => pageOf.get(file) ?? (path.dirname(file) === path.join(repo, rigSource)
     ? rig.get(path.parse(file).name)?.path : undefined);
 
+  /** A picture is a copy next to its page or a graph of SdWa5/dsp, which the server takes from that repository. */
+  const exists = address => copies.has(address)
+    || (address.startsWith('/dsp/') && fs.existsSync(path.join(repo, rigSource, path.relative('/dsp', address))));
+
   const resolve = linkResolver({ repo, addressOf, copies });
   const add = (page, { main, ...parts }) =>
-    pages.set(page.path, layout(page, { ...parts, main: withTwins(main, copies), names }));
+    pages.set(page.path, layout(page, { ...parts, main: withTwins(main, exists), names }));
 
   for (const page of sources) {
     const html = renderFile(page.file, {

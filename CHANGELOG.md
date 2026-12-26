@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-26
+
+### Added
+
+- `scripts/site/site.mjs`: a graph that a page takes from sdwa5-dsp shows its twin on a light ground in light mode
+
+### Removed
+
+- `TODO.md`: the item on plots on the speaker pages, which show them now
+
 ## [0.48.0] - 2026-12-26
 
 ### Added
