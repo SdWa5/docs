@@ -31,6 +31,8 @@ export const german = {
     + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
   '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
   '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
+  '/dsp/method.html': 'Hier steht unsere wissenschaftliche Methode, von der Frage über Messung und Grenzwerte bis zur '
+    + 'Einstellung der Anlage.',
   '/dsp/event-runbook.html': 'Hier steht der Ablauf bei einem Event, vom Aufbau der Anlage bis zum Check.',
   '/dsp/wiring.html': 'Hier steht die Verkabelung der Anlage, mit jedem Kabel vom Mischpult bis zu den Boxen.',
   '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Trennfrequenz, Filter, EQ und Limiter '
@@ -49,7 +51,7 @@ export const german = {
 export const groups = [
   {
     name: 'Our sound system',
-    rig: ['overview', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
+    rig: ['overview', 'method', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
     links: [{ path: 'https://sdwa5.org/Hardware/', name: 'Hardware list' }],
   },
   {
