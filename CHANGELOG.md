@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `TODO.md`: the docs among the first items on the homepage of sdwa5.org
+
 ### Changed
 
 - `docs/services.md`: shorter section on Vaultwarden
