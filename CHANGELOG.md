@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-26
+
+### Changed
+
+- Index and Software: the DSP editor, the USB stick and playlist tool and "XDJ-RR modding" come first, and the DJ gear
+  service app comes after the Dolibarr modules
+- `scripts/site/catalog.mjs`: a link to another site is an entry of `pages` without a `file`, so it can stand anywhere
+  among them
+- `docs/services.md`: the software part names the mods for the XDJ-RR
+
 ## [0.51.0] - 2026-12-26
 
 ### Added
