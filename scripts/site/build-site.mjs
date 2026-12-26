@@ -33,7 +33,7 @@ try {
   svgs = await page.evaluate(async sources => {
     // The boxes are sized for the font of this machine. Arial and Liberation Sans have the same widths.
     mermaid.initialize({
-      startOnLoad: false, theme: 'dark', fontFamily: 'Arial, "Liberation Sans", sans-serif',
+      startOnLoad: false, theme: 'neutral', fontFamily: 'Arial, "Liberation Sans", sans-serif',
       flowchart: { htmlLabels: false, useMaxWidth: false, rankSpacing: 25 },
     });
     const svgs = [];

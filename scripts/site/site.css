@@ -2,12 +2,13 @@
    Without the shop around them they are dark and take the font of the system. Everything is nested, so nothing here
    reaches the shop's own parts. */
 .sdwa5-docs {
-    --bg: var(--sdwa5-bg-immutable, #0a0a0f);
-    --surface: var(--sdwa5-surface-immutable, #12121b);
+    --bg: var(--sdwa5-bg-immutable, #08080c);
+    --surface: var(--sdwa5-surface-immutable, #0e0e16);
     --ink: var(--sdwa5-text-immutable, #e8e8f0);
     --heading: var(--sdwa5-headline-immutable, #f0f0f5);
     --mute: var(--sdwa5-muted-immutable, #9d9db0);
-    --line: var(--sdwa5-border-immutable, #252532);
+    --line: var(--sdwa5-border-immutable, #7e7567);
+    --fill: var(--sdwa5-fill-immutable, var(--sdwa5-border-immutable, #1e1e28));
     --green: var(--sdwa5-green-text-immutable, #1fe51f);
     --link: var(--sdwa5-red-text-immutable, #ff4f4a);
     --display: "Space Grotesk", system-ui, sans-serif;
@@ -96,13 +97,13 @@
     }
 
     th { color: var(--mute); }
-    code { padding: .1em .3em; border-radius: 2px; background: var(--line); font-size: .9em; }
+    code { padding: .1em .3em; border-radius: 2px; background: var(--fill); font-size: .9em; }
     pre { padding: 1rem; border: 1px solid var(--line); background: var(--surface); }
     hr { width: 100%; border: 0; border-top: 1px solid var(--line); }
     pre code { padding: 0; background: none; }
     .katex-display { overflow-y: hidden; }
     .diagram { margin: 1.5rem 0; }
-    .diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; filter: var(--graph-filter); }
 
     /* The menu beside a text. */
     .side { padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); font-size: .95rem; }

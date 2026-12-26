@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.47.1] - 2026-12-26
+
+### Changed
+
+- `scripts/site/site.css`: code has a ground of its own, so the lines can get brighter, and a page without the shop
+  around it has the darker colours that sdwa5.org gets
+
+### Fixed
+
+- `scripts/site/build-site.mjs`, `scripts/site/site.css`: the diagrams of the handbook follow light and dark mode, too.
+  In light mode their arrows were hardly visible
+
 ## [0.47.0] - 2026-12-26
 
 ### Added
