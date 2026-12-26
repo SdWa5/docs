@@ -6,9 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-12-26
+
+### Added
+
+- `scripts/site/site.mjs`, `scripts/site/site.css`: a speaker picture with a twin on a light ground, `<name>-light`,
+  shows that one in light mode
+- `scripts/site/catalog.mjs`: `drawings` marks a page whose graphs dark mode turns around, so their ground is that of
+  the page
+
 ### Changed
 
+- [Acoustics](docs/acoustics.md), `scripts/acoustics/plots.py`: the graphs are readable on a phone. A number at the end
+  of each curve leads to its name and its average below the plot
 - `docs/services.md`: info@sdwa5.org is the contact mail of the Facebook, Instagram and YouTube profiles
+
+### Removed
+
+- `TODO.md`: the items on pictures and graphs in light mode and on the sections of the menu
 
 ## [0.46.0] - 2026-12-26
 

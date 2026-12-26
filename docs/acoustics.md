@@ -29,21 +29,22 @@ The three shares add up to 100 %. The tables round them, so a row can miss 100 %
 
 ## Graphs
 
-Each graph uses solid curves without point markers, with material names beside their right-hand endpoints.
-Coloured leader lines connect the names to the curves; labels are spread apart where they would collide.
-Labels follow endpoint height. Endpoints within one pixel of the exported image share a height group, ordered
-by pink noise average from largest to smallest, top to bottom. Original material order breaks a remaining tie.
-Identical complete curves share one labelled block: both brick finishes share a transmission curve, and the
+Each graph uses solid curves without point markers. A number beside the right-hand end of each curve leads to its
+name below the plot, so the pictures stay readable on a phone. Coloured leader lines connect the numbers to the
+curves, and the numbers are spread apart where they would collide.
+Numbers and names follow endpoint height. Endpoints within one pixel of the exported image share a height group,
+ordered by pink noise average from largest to smallest, top to bottom. Original material order breaks a remaining tie.
+Identical complete curves share one entry: both brick finishes share a transmission curve, and the
 thirteen concrete-backed finish and seating rows share another with poured concrete. Both transmission graphs therefore show five
 distinct curves for nineteen materials. Reflection and absorption each have twenty distinct curves.
-Merged curves use the colour of their first material; the labels retain all represented material numbers.
-The frequency axis is logarithmic and keeps the ten octave-band labels used by the tables. Reflected and
+Merged curves use the colour and the number of their first material, and their entry names all numbers.
+The frequency axis is logarithmic and has the ten octave bands of the tables. Reflected and
 absorbed graphs include all 20 materials on linear 0–100 % axes. Both transmitted graphs omit the open window,
 whose 100 % transmission would hide the much smaller wall fractions; it remains in every table and in the
 reflected and absorbed graphs. The other 19 materials reach at most about 1.98 % plotted transmission, so the
-transmitted graphs use a linear 0–2.5 % axis and a logarithmic 0.0000001–2.5 % axis. An amber notice and highlighted
-vertical-axis labels call out the limited range and scale. The captions identify the omitted window, and the axis labels state the 2.5 %
-upper limit. The title “Transmitted sound — logarithmic energy scale” names the graph whose energy-percentage
+transmitted graphs use a linear 0–2.5 % axis and a logarithmic 0.0000001–2.5 % axis. An amber notice names the 2.5 %
+upper limit and the omitted window, and the vertical axis has the same colour. The title “Transmitted sound,
+logarithmic” names the graph whose energy-percentage
 axis is logarithmic; its frequency axis is logarithmic too, as in the other three graphs.
 
 The curves use the unrounded energy inputs at the ten table frequencies. Transmission and absorbed curves also use the
@@ -63,11 +64,10 @@ Energy percentages are averaged directly, including on the logarithmic-energy pl
 views show the same averages. This summarizes the unrounded, uncapped plotted model, including
 the estimated outer bands. A particular music or noise spectrum can give a different energy average.
 
-![Reflected sound energy in percent versus logarithmic frequency, with direct material labels and pink noise averages for 20 curves.](assets/acoustics/reflected.png)
+![Reflected sound energy in percent versus logarithmic frequency: 20 numbered curves, with their names and pink noise averages below.](assets/acoustics/reflected.png)
 
-![Absorbed sound energy in percent versus logarithmic frequency, with direct material labels and pink noise averages for 20 curves.](assets/acoustics/absorbed.png)
+![Absorbed sound energy in percent versus logarithmic frequency: 20 numbered curves, with their names and pink noise averages below.](assets/acoustics/absorbed.png)
 
-Each graph has one plot, and its subtitle names its material count and percentage axis.
 Reflected and absorbed curves use unrounded energy shares. At the additional transmission frequencies,
 absorbed = interpolated α − through; these points add transmission evidence, not absorption measurements.
 Transmitted curves also use unrounded, uncapped inputs and interpolate logarithmic percentages. Equal source
@@ -77,9 +77,9 @@ estimates to 5 dB before interpolation would create artificial stairs and make i
 look different. The Through tables retain their rounding and ≤ −80 dB† / ≤ 0.000001 %† display convention;
 the curves retain the underlying values. This changes presentation, not the accuracy of the estimates.
 
-![Transmitted sound energy in percent versus logarithmic frequency on a highlighted linear 0–2.5 % axis, with five directly labelled curves for 19 materials and pink noise averages; the 100 % open window is omitted.](assets/acoustics/transmitted-linear.png)
+![Transmitted sound energy in percent versus logarithmic frequency on a highlighted linear 0–2.5 % axis: five numbered curves for 19 materials, with their names and pink noise averages below; the 100 % open window is omitted.](assets/acoustics/transmitted-linear.png)
 
-![Transmitted sound — logarithmic energy scale: highlighted logarithmic energy axis from 0.0000001 % to 2.5 % versus logarithmic frequency, with five directly labelled curves for 19 materials and pink noise averages; the 100 % open window is omitted.](assets/acoustics/transmitted-log.png)
+![Transmitted sound energy in percent on a highlighted logarithmic axis from 0.0000001 % to 2.5 % versus logarithmic frequency: five numbered curves for 19 materials, with their names and pink noise averages below; the 100 % open window is omitted.](assets/acoustics/transmitted-log.png)
 
 ## Tables
 

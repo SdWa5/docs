@@ -7,7 +7,8 @@ Each figure contains one plot. Curves use unrounded, uncapped energy inputs; rou
 All curves are solid and have no point markers. Reflection/absorption use PCHIP in log-frequency;
 transmission uses modified Akima interpolation in log-frequency and log-energy to avoid flat runs.
 Additional source transmission frequencies feed the curves independently of the ten table bands and axis labels.
-Names sit beside the curve endpoints; ties use the pink noise average, largest first from the top.
+A number beside each curve's endpoint leads to its name below the plot, which leaves a picture narrow enough for a
+phone. Numbers and names have the order of the endpoints; ties use the pink noise average, largest first.
 """
 from pathlib import Path
 import textwrap
@@ -16,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FixedLocator, FixedFormatter, MaxNLocator, NullFormatter
+from matplotlib.ticker import FixedLocator, FixedFormatter, MaxNLocator, NullLocator
 import numpy as np
 from scipy.interpolate import Akima1DInterpolator, PchipInterpolator
 
@@ -31,12 +32,15 @@ COLORS = (
     "#8c510a", "#636363", "#007f87", "#111827", "#be123c",
 )
 PLOT_SPECS = (
-    ("reflected", "reflected", "Reflected sound", "Reflected energy (%)", "linear"),
-    ("absorbed", "absorbed", "Absorbed sound", "Absorbed energy (%)", "linear"),
-    ("transmitted-linear", "transmitted", "Transmitted sound", "Transmitted energy (%)", "linear"),
-    ("transmitted-log", "transmitted", "Transmitted sound — logarithmic energy scale", "Transmitted energy (%)", "log"),
+    ("reflected", "reflected", "Reflected sound", "linear"),
+    ("absorbed", "absorbed", "Absorbed sound", "linear"),
+    ("transmitted-linear", "transmitted", "Transmitted sound", "linear"),
+    ("transmitted-log", "transmitted", "Transmitted sound, logarithmic", "log"),
 )
-OUTPUT_DPI = 160
+OUTPUT_DPI = 200
+# In inches: the picture, the plot in it, and one line of the names.
+WIDTH, PLOT_HEIGHT, LINE = 4.6, 3.3, .172
+INK, MUTED, NOTICE = "#172033", "#475569", "#9a3412"
 
 
 def series(row, kind):
@@ -81,13 +85,12 @@ def style_axes(ax, ylabel):
     ax.set_xscale("log")
     ax.set_xlim(27, 19000)
     ax.xaxis.set_major_locator(FixedLocator(FREQS))
-    ax.xaxis.set_major_formatter(FixedFormatter(LABELS))
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.tick_params(axis="both", labelsize=10, length=3, colors="#475569")
-    ax.set_xlabel("Frequency (logarithmic scale)", fontsize=11, labelpad=8)
-    ax.set_ylabel(ylabel, fontsize=11, labelpad=8)
-    ax.grid(which="major", color="#d7dee7", linewidth=.7)
-    ax.grid(which="minor", axis="x", color="#edf1f5", linewidth=.4)
+    ax.xaxis.set_major_formatter(FixedFormatter([label.replace(" Hz", "").replace(" kHz", "k") for label in LABELS]))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.tick_params(axis="both", labelsize=8.5, length=3, colors=MUTED)
+    ax.set_xlabel("Frequency in Hz", fontsize=9.5, color=INK)
+    ax.set_ylabel(ylabel, fontsize=9.5, color=INK)
+    ax.grid(color="#d7dee7", linewidth=.7)
     ax.set_axisbelow(True)
     for spine in ax.spines.values():
         spine.set_color("#b6c0cd")
@@ -160,8 +163,8 @@ def curve_groups(displayed, kind):
     return groups
 
 
-def group_label(members, average):
-    """Name every represented material, condensing the shared concrete backing into one labelled block."""
+def group_name(members):
+    """Return the lines that name every represented material, condensing the shared concrete backing."""
     numbers = [index + 1 for index, _row in members]
     ranges = []
     first = last = numbers[0]
@@ -175,116 +178,101 @@ def group_label(members, average):
     prefix = "/".join(f"{first:02d}–{last:02d}" if last - first >= 2 else
                       "/".join(f"{number:02d}" for number in range(first, last + 1))
                       for first, last in ranges)
-    average_text = f"pink noise average ≈{average:.2g}%"
-    if len(members) == 1:
-        name = members[0][1]["name"].replace("\\*", "").replace("*", "")
-        return f"{prefix}  {name} · {average_text}"
-    if all(row["construction"] in ("concrete150", "on_concrete150") for _index, row in members):
-        families = list(dict.fromkeys(row["material"].split(" (")[0] for _index, row in members))
-        family_text = textwrap.fill("; ".join(families), width=64, initial_indent="    ", subsequent_indent="    ")
-        return f"{prefix}  Concrete + finishes ({len(members)} materials) · {average_text}\n{family_text}"
-    if all(row["construction"] == "brick18" for _index, row in members):
-        finishes = "/".join(row["material"].removeprefix("Brick wall (").removesuffix(")") for _index, row in members)
-        return f"{prefix}  Brick wall ({members[0][1]['thickness']}, {finishes}) · {average_text}"
     names = [row["name"].replace("\\*", "").replace("*", "") for _index, row in members]
-    return f"{prefix}  {average_text}\n" + "\n".join(names)
+    name = "; ".join(names)
+    if len(members) > 1 and all(row["construction"] in ("concrete150", "on_concrete150") for _index, row in members):
+        families = dict.fromkeys(row["material"].split(" (")[0] for _index, row in members)
+        name = f"Concrete + finishes ({len(members)} materials): {'; '.join(families)}"
+    elif len(members) > 1 and all(row["construction"] == "brick18" for _index, row in members):
+        finishes = "/".join(row["material"].removeprefix("Brick wall (").removesuffix(")") for _index, row in members)
+        name = f"Brick wall ({members[0][1]['thickness']}, {finishes})"
+    return textwrap.wrap(f"{prefix}  {name}", width=48, subsequent_indent="      ")
 
 
-def label_curves(ax, groups):
-    """Place names outside the plot with coloured leaders, keeping the data curves untouched."""
-    endpoints, averages = [], []
-    for line in ax.lines:
-        points = ax.transAxes.inverted().transform(ax.transData.transform(line.get_xydata()))
-        endpoints.append(points[-1])
-        averages.append(energy_average(line.get_xdata(), line.get_ydata()))
-    assert len(endpoints) == len(groups)
-    labels = []
-    for members, average in zip(groups, averages):
-        label = ax.text(1.105, .5, group_label(members, average), transform=ax.transAxes,
-                        va="center", ha="left", fontsize=9.2, color="#172033")
-        suffix = "-".join(f"{index + 1:02d}" for index, _row in members)
-        label.set_gid(f"material-label-{suffix}")
-        labels.append(label)
-    ax.figure.canvas.draw()
-    renderer = ax.figure.canvas.get_renderer()
-    heights = [label.get_window_extent(renderer).height / ax.bbox.height for label in labels]
+def number_curves(ax, groups, averages):
+    """Put the number of each curve beside its end, with a coloured leader, and return the order from the top.
+
+    Merged curves have the number of their first material.
+    """
+    to_axes = ax.transData - ax.transAxes
+    endpoints = [to_axes.transform(line.get_xydata()[-1]) for line in ax.lines]
     # Treat endpoints within one pixel of the exported PNG as the same visible height.
-    tolerance = ax.figure.dpi / (OUTPUT_DPI * ax.bbox.height)
-    ordered = label_order([point[1] for point in endpoints], averages, tolerance)
-    bottom_up = list(reversed(ordered))
-    gap, margin = .0465, .015
+    ordered = label_order([point[1] for point in endpoints], averages, ax.figure.dpi / (OUTPUT_DPI * ax.bbox.height))
+    gap, margin = .0465, .02
     positions = []
-    separations = [max(gap, (heights[a] + heights[b]) / 2 + .015)
-                   for a, b in zip(bottom_up, bottom_up[1:])]
-    for position, i in enumerate(bottom_up):
-        lower = margin + heights[i] / 2 if not positions else positions[-1] + separations[position - 1]
-        positions.append(max(endpoints[i][1], lower))
-    positions[-1] = min(positions[-1], 1 - margin - heights[bottom_up[-1]] / 2)
+    for i in reversed(ordered):
+        positions.append(max(endpoints[i][1], positions[-1] + gap if positions else margin))
+    positions[-1] = min(positions[-1], 1 - margin)
     for position in range(len(positions) - 2, -1, -1):
-        positions[position] = min(positions[position], positions[position + 1] - separations[position])
-    assert positions[0] >= margin + heights[bottom_up[0]] / 2 - 1e-12
-    for i, position in zip(bottom_up, positions):
-        index = groups[i][0][0]
+        positions[position] = min(positions[position], positions[position + 1] - gap)
+    assert positions[0] >= margin - 1e-12
+    for i, position in zip(reversed(ordered), positions):
         start_x, start_y = endpoints[i]
-        leader = Line2D([start_x, 1.012, 1.09], [start_y, start_y, position],
-                        transform=ax.transAxes, clip_on=False, color=COLORS[index], alpha=.7, linewidth=.9)
-        leader.set_gid(labels[i].get_gid().replace("material-label-", "material-leader-"))
-        ax.figure.add_artist(leader)
-        labels[i].set_position((1.105, position))
+        index = groups[i][0][0]
+        ax.figure.add_artist(Line2D([start_x, 1.012, 1.05], [start_y, start_y, position], transform=ax.transAxes,
+                                    clip_on=False, color=COLORS[index], alpha=.7, linewidth=.9,
+                                    gid=f"material-leader-{index + 1:02d}"))
+        ax.text(1.06, position, f"{index + 1:02d}", transform=ax.transAxes, va="center", fontsize=8, color=INK,
+                gid=f"material-number-{index + 1:02d}")
+    return ordered
+
+
+def list_names(fig, groups, names, averages, top):
+    """Write the names below the plot from `top` inches on, each with the colour of its curve and its average."""
+    y = 1 - top / fig.get_figheight()
+    line = LINE / fig.get_figheight()
+    fig.text(.04, y, "In the order at 16 kHz", fontsize=8, color=MUTED, va="top")
+    fig.text(.96, y, "Pink noise average", fontsize=8, color=MUTED, va="top", ha="right")
+    y -= 1.2 * line
+    for members, name, average in zip(groups, names, averages, strict=True):
+        index = members[0][0]
+        fig.add_artist(Line2D([.04, .1], [y - .4 * line] * 2, color=COLORS[index], linewidth=2.2,
+                              gid=f"material-key-{index + 1:02d}"))
+        fig.text(.96, y, f"≈{average:.2g}%", fontsize=9, color=INK, va="top", ha="right",
+                 gid=f"material-average-{index + 1:02d}")
+        for text in name:
+            fig.text(.12, y, text, fontsize=9, color=INK, va="top", gid=f"material-name-{index + 1:02d}")
+            y -= line
 
 
 def write_plots(rows, output_dir):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     assert len(rows) == len(COLORS) == 20
-    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none"})
+    plt.rcParams["font.family"] = "DejaVu Sans"
     outputs = []
-    for name, kind, title, ylabel, yscale in PLOT_SPECS:
+    for name, kind, title, yscale in PLOT_SPECS:
         displayed = [(i, row) for i, row in enumerate(rows)
                      if kind != "transmitted" or row["construction"] != "open"]
         groups = curve_groups(displayed, kind)
-        minimum, maximum = None, None
+        names = [group_name(members) for members in groups]
+        # From the top, in inches: the title, the notice of a shortened axis, the plot with its axis, the names.
+        plot_top = .72 if kind == "transmitted" else .5
+        names_top = plot_top + PLOT_HEIGHT + .5
+        height = names_top + (sum(map(len, names)) + 1.6) * LINE
+        fig = plt.figure(figsize=(WIDTH, height), facecolor="white")
+        fig.text(.04, 1 - .12 / height, title, fontsize=14, fontweight="bold", color=INK, va="top")
+        left = .22 if yscale == "log" else .15
+        ax = fig.add_axes((left, 1 - (plot_top + PLOT_HEIGHT) / height, .905 - left, PLOT_HEIGHT / height))
+        style_axes(ax, f"{kind.capitalize()} energy (%)")
         if kind == "transmitted":
             peak = max(float(np.max(curve_samples(row, kind)[1])) for _, row in displayed)
             smallest = min(float(np.min(curve_samples(row, kind)[1])) for _, row in displayed)
-            minimum = float(10 ** np.floor(np.log10(smallest)))
             # Leave a small margin and use readable tick spacing; graph tests check the full curves fit.
-            transmission_ticks = MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(0, peak * 1.05)
-            maximum = float(transmission_ticks[-1])
-        fig = plt.figure(figsize=(17.4, 10.2), facecolor="white")
-        fig.text(.08, .94, title, fontsize=22, fontweight="bold", color="#172033")
-        axis = "Logarithmic" if yscale == "log" else "Linear"
-        subtitle = f"{len(displayed)} materials  |  Ten labelled frequency bands  |  {axis} percentage axis"
-        if len(groups) < len(displayed):
-            subtitle = subtitle.replace(f"{len(displayed)} materials", f"{len(displayed)} materials in {len(groups)} shared curves")
-        if maximum is not None:
-            subtitle += f"; maximum {maximum:g}%"
-        fig.text(.08, .902, subtitle, fontsize=10.5, color="#596579")
-        ax = fig.add_axes((.08, .16, .50, .67))
-        style_axes(ax, ylabel)
-        ax.tick_params(axis="both", labelsize=9)
-        if maximum is not None:
-            ax.set_ylabel(f"{ylabel}\n{axis} scale; maximum {maximum:g}%", fontsize=11, labelpad=8)
-            if yscale == "linear":
-                ax.set_ylim(0, maximum)
-                ax.set_yticks(transmission_ticks)
-        if yscale == "log":
-            ax.set_yscale("log")
+            ticks = MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]).tick_values(0, peak * 1.05)
+            minimum, maximum = 0, float(ticks[-1])
+            if yscale == "log":
+                minimum = float(10 ** np.floor(np.log10(smallest)))
+                ticks = [*(tick for tick in 10.0 ** np.arange(np.log10(minimum), 3) if tick < maximum), maximum]
+                ax.set_yscale("log")
+                ax.yaxis.set_minor_locator(NullLocator())
             ax.set_ylim(minimum, maximum)
-            ticks = [float(tick) for tick in 10.0 ** np.arange(np.log10(minimum), 3) if tick < maximum]
-            ax.set_yticks([*ticks, maximum])
-            ax.set_yticklabels([*(f"{tick:.10f}".rstrip("0").rstrip(".") for tick in ticks), f"{maximum:g}"])
-            ax.yaxis.set_minor_formatter(NullFormatter())
-        if kind == "transmitted":
-            highlight = "#9a3412"
-            ax.yaxis.label.set_color(highlight)
-            ax.tick_params(axis="y", colors=highlight)
-            ax.spines["left"].set_color(highlight)
-            ax.spines["left"].set_linewidth(1.4)
-            energy_range = f"{minimum:.10f}".rstrip("0").rstrip(".") + f"–{maximum:g}%" if yscale == "log" else f"0–{maximum:g}%"
-            fig.text(.08, .86, f"ENERGY AXIS: {axis.upper()}, {energy_range} · OPEN WINDOW (100%) OMITTED",
-                     fontsize=9, fontweight="bold", color=highlight,
-                     bbox={"facecolor": "#fff7ed", "edgecolor": "#fed7aa", "boxstyle": "round,pad=.35"})
+            ax.set_yticks(ticks, [f"{tick:.7f}".rstrip("0").rstrip(".") for tick in ticks])
+            fig.text(.04, 1 - .42 / height, f"Axis ends at {maximum:g}%. The open window (100%) is left out.",
+                     fontsize=8.5, color=NOTICE, va="top")
+            ax.yaxis.label.set_color(NOTICE)
+            ax.tick_params(axis="y", colors=NOTICE)
+            ax.spines["left"].set(color=NOTICE, linewidth=1.4)
         for members in groups:
             i, row = members[0]
             frequencies, y = draw_curve(ax, row, kind, i)
@@ -295,34 +283,25 @@ def write_plots(rows, output_dir):
         assert len(fig.axes) == 1 and len(ax.lines) == len(groups) and ax.get_xscale() == "log"
         assert ax.get_yscale() == yscale
 
-        label_curves(ax, groups)
-        provenance = "Curves combine sourced values and estimates; see the tables for provenance. Some curves overlap."
-        if kind == "transmitted":
-            provenance = "Open window omitted (100%). See the tables for measurements and estimates; some curves overlap."
-        fig.text(.08, .085, provenance, fontsize=9, color="#475569")
-        fig.text(.08, .055, "Pink noise average: equal incident energy per octave, 31.5 Hz–16 kHz. Endpoint ties put the largest average first from the top.",
-                 fontsize=9, color="#475569")
-        if kind == "transmitted":
-            footer = "Unrounded, uncapped inputs; modified Akima in log-frequency and log-energy. Intermediate curves and outer bands are estimates."
-        elif kind == "absorbed":
-            footer = "Additional transmission measurements included; alpha between table bands is interpolated in log-frequency."
-        else:
-            footer = "Log-frequency interpolation between available absorption inputs; intermediate values are estimates."
-        fig.text(.08, .025, footer, fontsize=9, color="#475569")
+        averages = [energy_average(line.get_xdata(), line.get_ydata()) for line in ax.lines]
+        ordered = number_curves(ax, groups, averages)
+        list_names(fig, *([entries[i] for i in ordered] for entries in (groups, names, averages)), names_top)
         fig.canvas.draw()
-        # Validate that every material name fits, with no overlapping labels or clipped axis text.
+        # Validate that every text fits, and that neither the numbers nor the names overlap.
         renderer = fig.canvas.get_renderer()
         for text in [*ax.texts, *ax.get_xticklabels(), *ax.get_yticklabels(),
                      ax.xaxis.label, ax.yaxis.label, *fig.texts]:
             box = text.get_window_extent(renderer)
-            assert box.x0 >= 0 and box.y0 >= 0 and box.x1 <= fig.bbox.width and box.y1 <= fig.bbox.height, text.get_text()
-        boxes = sorted((text.get_window_extent(renderer) for text in ax.texts), key=lambda box: box.y0)
-        assert all(a.y1 + 2 <= b.y0 for a, b in zip(boxes, boxes[1:]))
+            assert box.x0 >= 0 and box.x1 <= fig.bbox.width, text.get_text()
+            assert box.y0 >= 0 and box.y1 <= fig.bbox.height, text.get_text()
+        boxes = [text.get_window_extent(renderer) for text in [*ax.texts, *fig.texts]]
+        assert not any(a.overlaps(b) for i, a in enumerate(boxes) for b in boxes[:i])
         path = output_dir / f"{name}.png"
         fig.savefig(path, dpi=OUTPUT_DPI, metadata={
             "Title": title,
-            "Description": f"{len(displayed)} materials in {len(groups)} distinct curves; labelled frequencies: " + ", ".join(LABELS)
-                           + "; direct labels with pink noise averages; endpoint ties ordered by energy average; no point markers; source: acoustics.md.",
+            "Description": f"{len(displayed)} materials in {len(groups)} distinct curves; labelled frequencies: "
+                           + ", ".join(LABELS) + "; numbered curves, their names and pink noise averages below; "
+                           "endpoint ties ordered by energy average; no point markers; source: acoustics.md.",
         })
         outputs.append(path)
         plt.close(fig)

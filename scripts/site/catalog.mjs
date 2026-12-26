@@ -6,6 +6,7 @@
 // name         what cards and lists show, and the heading of a page made from a README.md
 // title        what search engines and browser tabs show, followed by " – SdWa5", with sizes as people type them: 2x12
 // description  what search engines and cards show, 50 to 160 characters
+// drawings     true where the pictures are dark lines on white, which dark mode turns around
 
 export const origin = 'https://sdwa5.org/docs';
 
@@ -70,6 +71,7 @@ export const groups = [
         title: 'Sound absorption of walls, floors and curtains',
         description: 'How much sound walls, floors, curtains and open windows absorb, reflect and let through, in ten '
           + 'octave bands from 31.5 Hz to 16 kHz.',
+        drawings: true,
       },
     ],
   },
