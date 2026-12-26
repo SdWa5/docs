@@ -152,6 +152,15 @@ test('a cabinet comes on a dark and on a light ground, and a graph once', () => 
     4);
 });
 
+test('the preview of a link has a picture that chat apps show', () => {
+  const previews = [...all.matchAll(/<meta property="og:image" content="([^"]+)">/g)].map(([, address]) => address);
+  assert.ok(previews.length > 9);
+  for (const address of previews) {
+    assert.ok(address.startsWith(origin) && address.endsWith('.webp'), address);
+    assert.ok(copies.has(decodeURI(address.slice(origin.length))), address);
+  }
+});
+
 test('a picture comes twice when it has a twin on a light ground', () => {
   const twins = ['/a/box-light.webp', '/dsp/speakers/box-light.svg'];
   const twice = html => withTwins(html, address => twins.includes(address));

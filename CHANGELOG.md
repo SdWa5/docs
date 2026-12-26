@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-26
+
+### Added
+
+- `scripts/site/build-site.mjs`: a page that opens with an SVG also gets it as WebP for the preview of a link, because
+  chat apps show no SVG there. The first such page is "XDJ-RR modding"
+
 ## [0.52.0] - 2026-12-26
 
 ### Changed
