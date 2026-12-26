@@ -156,11 +156,11 @@ go-live steps in `sdwa5-vps/TODO.md`.
 
 ## Social / external accounts
 
-| Service   | Account                                | Mail routing         |
-|-----------|----------------------------------------|----------------------|
-| Facebook  | https://www.facebook.com/sdwa5.system  | —                    |
-| Instagram | https://www.instagram.com/sdwa5.system | —                    |
-| YouTube   | https://www.youtube.com/@SdWa5         | `youtube@` → `mail@` |
+| Service   | Account                                | Contact mail     |
+|-----------|----------------------------------------|------------------|
+| Facebook  | https://www.facebook.com/sdwa5.system  | `info@sdwa5.org` |
+| Instagram | https://www.instagram.com/sdwa5.system | `info@sdwa5.org` |
+| YouTube   | https://www.youtube.com/@SdWa5         | `info@sdwa5.org` |
 
 SoundCloud: no org profile yet — board members use personal profiles. Playlist
 `949270006` is embedded on [/Music-Mixes/](https://sdwa5.org/Music-Mixes/);
