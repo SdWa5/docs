@@ -115,22 +115,19 @@ Items marked `(internal)` are tracked outside this repository.
     1. Show the cut plans more prominently on the build plan pages. The Flexy's stand in its list of files today
     2. Name the sources of every build plan on its page as credits that stand out, with links. The Flexy's page links
        MrFlexySMP's video under "Licence" at its end today
-    3. Show the plots on the speaker pages: the single cabinet, the other measurements and the filter settings. The
-       pages only link the measurements today, and the numbers come from sdwa5-dsp. Requested again on
-       2026-12-26
-    4. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
+    3. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
        folded horn, folded horn hybrid, tapped horn, W-bin, scoop, Super Scooper and so on (2026-12-26).
        [Chapter 14](docs/sound-reinforcement/14-loudspeakers.md) describes most of them in text, without a drawing or
        a table that compares them, and neither the index nor the build plans link it
-    5. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
+    4. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
        chambers and the driver (2026-12-26)
-    6. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
+    5. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
        simulation can read them. The tools and the inputs are in "Simulation baseline" of the
        [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
-    7. Cover the acoustic measuring of a cabinet, too. The page
+    6. Cover the acoustic measuring of a cabinet, too. The page
        [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
-    8. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
+    7. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
        (2026-12-26, SPEC-19 in the TODO of sdwa5-3d)
-    9. Feature the docs as the first or one of the first items on the homepage of [sdwa5.org](https://sdwa5.org/), in
+    8. Feature the docs as the first or one of the first items on the homepage of [sdwa5.org](https://sdwa5.org/), in
        both languages (2026-12-26). The tile "Docs & Build Plans" is the last of six today. Its text is in
        `tools/shopware/sync/docs-and-search.json` of sdwa5-vps

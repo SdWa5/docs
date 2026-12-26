@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { german, leftOut, origin } from '../catalog.mjs';
-import { here, renderFile, renderHtml } from '../render.mjs';
-import { buildSite, linkResolver, outputPath, relative } from '../site.mjs';
+import { here, renderFile, renderHtml, repoRoot } from '../render.mjs';
+import { buildSite, linkResolver, outputPath, relative, withTwins } from '../site.mjs';
 
 const diagrams = [];
 const { pages, copies, searchable, sitemap } = buildSite({
@@ -54,6 +54,8 @@ test('every link inside the site lands on a page, a file or a heading that exist
       const { pathname, hash } = new URL(target, origin + address);
       const [page, anchor] = [pathname.replace('/docs/', '/'), hash.slice(1)];
       if (files.has(decodeURI(page))) continue;
+      const graph = path.join(repoRoot, 'sdwa5-dsp/docs', path.relative('/dsp', page));
+      if (page.endsWith('.svg') && fs.existsSync(graph)) continue;
       const text = targets.get(page);
       if (!text || (anchor && !text.includes(` id="${decodeURIComponent(anchor)}"`))) {
         broken.push(`${address}: ${target}`);
@@ -124,9 +126,19 @@ test('a cabinet comes on a dark and on a light ground, and a graph once', () => 
     }
     assert.ok(pages.get(own).includes(`<meta property="og:image" content="${origin}${address}">`), own);
   }
-  assert.equal(count(all, /<img /g), 2 * 3 * cabinets.length + 4);
+  assert.equal(count(all, /<img [^>]*\.webp"/g), 2 * 3 * cabinets.length + 4);
   assert.equal(count(pages.get('/acoustics/'), /<img src="[^"]+\.webp" alt="[^"]+" class="graph" loading="lazy">/g),
     4);
+});
+
+test('a picture comes twice when it has a twin on a light ground', () => {
+  const twins = ['/a/box-light.webp', '/dsp/speakers/box-light.svg'];
+  const twice = html => withTwins(html, address => twins.includes(address));
+  assert.equal(twice('<img src="/a/box.webp" alt="b">'),
+    '<img class="dark-only" src="/a/box.webp" alt="b"><img class="light-only" src="/a/box-light.webp" alt="b">');
+  assert.equal(twice('<img src="/dsp/speakers/box.svg" alt="">'), '<img class="dark-only" src="/dsp/speakers/box.svg"'
+    + ' alt=""><img class="light-only" src="/dsp/speakers/box-light.svg" alt="">');
+  assert.equal(twice('<img src="/a/own.webp" alt="">'), '<img src="/a/own.webp" alt="">');
 });
 
 test('a link becomes a page, a copy next to the page or an address on GitHub', t => {
