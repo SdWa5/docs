@@ -3,9 +3,10 @@
 //
 // Usage: node build-site.mjs OUT
 // The sibling repositories have to be cloned (.github/scripts/clone-siblings.sh). Chromium draws the Mermaid diagrams
-// here, so the pages hold finished SVGs. CHROME names the browser binary as in build.mjs. ImageMagick's `convert` makes
-// the pictures small. A diagram that does not render and a page of the shop that does not answer end the run. The pages
-// of SdWa5/dsp below /dsp/ are in the search index but not in OUT, because the server takes them from their repository.
+// here, so the pages hold finished SVGs. It also draws an SVG that opens a page once more as a picture for the preview
+// of a link. CHROME names the browser binary as in build.mjs. ImageMagick's `convert` makes the pictures small. A
+// diagram that does not render and a page of the shop that does not answer end the run. The pages of SdWa5/dsp below
+// /dsp/ are in the search index but not in OUT, because the server takes them from their repository.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +24,8 @@ if (!out) {
 }
 
 const sources = [];
-buildSite({ diagram: source => { sources.push(source); return ''; } });
+const { copies } = buildSite({ diagram: source => { sources.push(source); return ''; } });
+const pictures = new Map();
 
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let svgs;
@@ -40,6 +42,13 @@ try {
     for (const [i, source] of sources.entries()) svgs.push((await mermaid.render('diagram-' + i, source)).svg);
     return svgs;
   }, sources);
+
+  const canvas = await browser.newPage({ deviceScaleFactor: 2 });
+  for (const [address, source] of copies) {
+    if (!address.endsWith('.webp') || !source.endsWith('.svg')) continue;
+    await canvas.setContent(`<img src="data:image/svg+xml;base64,${fs.readFileSync(source, 'base64')}">`);
+    pictures.set(address, await canvas.locator('img').screenshot());
+  }
 } finally {
   await browser.close();
 }
@@ -57,7 +66,9 @@ site.pages.forEach((html, address) => fs.writeFileSync(target(outputPath(address
 fs.writeFileSync(target('sitemap.xml'), site.sitemap);
 site.copies.forEach((source, address) => {
   if (address.endsWith('.webp')) {
-    execFileSync('convert', [source, '-resize', '1600x>', '-quality', '85', target(outputPath(address))]);
+    const input = pictures.get(address);
+    execFileSync('convert', [input ? 'png:-' : source, '-resize', '1600x>', '-quality', '85',
+      target(outputPath(address))], { input });
   } else {
     fs.copyFileSync(source, target(outputPath(address)));
   }

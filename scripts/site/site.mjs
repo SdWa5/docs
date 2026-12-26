@@ -187,6 +187,9 @@ function trail({ path: address, card, shelf }, names) {
     above.map(([other, name]) => link(other, name)).join(' › ')}</nav>\n`;
 }
 
+/** Address of a picture for the preview of a link. A chat app shows no SVG there, so the build draws it as WebP. */
+const preview = picture => picture.replace(/\.svg$/, '.webp');
+
 /** Address of a page or file as seen from another page, which holds below /docs/ and /de/docs/ alike. */
 export function relative(from, to) {
   const way = path.posix.relative(path.posix.dirname(`${from}index`), to);
@@ -208,7 +211,7 @@ function layout(page, { side = '', main, notes, names }) {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${url}">`,
-    picture && `<meta property="og:image" content="${origin}${picture}">`,
+    picture && `<meta property="og:image" content="${origin}${preview(picture)}">`,
     main.includes('class="katex"') && '<link rel="stylesheet" href="/katex/katex.min.css">',
     '<link rel="stylesheet" href="/site.css">',
   ].filter(Boolean);
@@ -268,8 +271,8 @@ export function linkResolver({ repo, addressOf, copies }) {
 
 /**
  * Builds the site. `pages` maps the address of every page to its HTML, and `copies` the address of every picture and
- * download to its source, where a photo or a render becomes WebP. `searchable` lists the pages the search covers as
- * [address, html], those of SdWa5/dsp included. `diagram` turns the source of a Mermaid diagram into HTML.
+ * download to its source, which becomes WebP where the address ends so. `searchable` lists the pages the search covers
+ * as [address, html], those of SdWa5/dsp included. `diagram` turns the source of a Mermaid diagram into HTML.
  */
 export function buildSite({ repo = repoRoot, diagram }) {
   const sources = sourcePages(repo);
@@ -301,8 +304,9 @@ export function buildSite({ repo = repoRoot, diagram }) {
     page.body = path.basename(page.file) === 'README.md'
       ? html.replace(/(<h1[^>]*>).*?(?=<\/h1>)/s, (_, start) => start + page.name) : html;
     page.description ??= summary(html);
-    // The picture that opens a page also stands on its card.
+    // The picture that opens a page also stands on its card and in the preview of a link to the page.
     page.picture = html.split('<h2')[0].match(/<img src="([^"]+)"/)?.[1];
+    if (page.picture?.endsWith('.svg')) copies.set(preview(page.picture), copies.get(page.picture));
 
     const { repository } = origins(repo, page.file);
     add(page, {
