@@ -105,6 +105,21 @@ test('the index begins with every page of the sound system', () => {
   for (const address of rig) assert.ok(first.includes(`href="${relative('/', address)}"`), address);
 });
 
+test('a page below another one is named there, or has a card of its own', () => {
+  for (const index of ['/', '/software/']) {
+    const cards = [...pages.get(index).matchAll(/<h[23]><a href="([^"]+)">/g)].map(([, href]) => href);
+    const hasCard = address => cards.includes(relative(index, address));
+    assert.ok(hasCard('/software/xdj-rr/') && hasCard('/software/xdj-rr/mods/'), index);
+    assert.ok(!hasCard('/software/xdj-rr/device-files/'), index);
+  }
+  assert.equal(count(pages.get('/software/'), />XDJ-RR modding</g), 1);
+
+  const way = address => [...pages.get(address).match(/<nav class="trail".*?<\/nav>/)[0].matchAll(/">([^<]+)<\/a>/g)]
+    .map(([, name]) => name);
+  assert.deepEqual(way('/software/xdj-rr/mods/'), ['Docs', 'Software']);
+  assert.deepEqual(way('/software/xdj-rr/device-files/'), ['Docs', 'Software', 'DJ gear service app']);
+});
+
 test('the index lists the texts that stay on GitHub', () => {
   const list = pages.get('/').split('<h2>More on GitHub</h2>')[1];
   assert.ok(list.includes('href="https://github.com/SdWa5/vps/blob/main/docs/caddy.md"'));
