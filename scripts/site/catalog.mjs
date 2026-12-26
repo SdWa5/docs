@@ -94,6 +94,14 @@ export const groups = [
           + 'list for 18 mm multiplex, CAD files and a 3D model.',
       },
       {
+        path: '/build-plans/skram/',
+        file: 'sdwa5-3d/published/skram/README.md',
+        name: 'SKRAM',
+        title: 'SKRAM 21 inch folded horn subwoofer: plans and measurements',
+        description: 'Josh Ricci\'s SKRAM folded horn subwoofer for one 21 inch driver, with the link to his plans, '
+          + 'its tuning by open vents, measurements and our filters.',
+      },
+      {
         path: '/build-plans/achenbach-18/',
         file: 'sdwa5-3d/published/achenbach-18/README.md',
         name: 'Achenbach 18″ subwoofer',

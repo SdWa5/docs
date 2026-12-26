@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-26
+
+### Added
+
+- Build plans: a page for the SKRAM
+- `scripts/site/site.mjs`: an SVG of a text comes along as it is, and one without a twin on a light ground is a drawing
+  that dark mode turns around
+- TODO: links from the German pages to the German pages of the shop
+
+### Changed
+
+- `scripts/site/site.css`: the first column of a table without a header names its rows, and two drawings in one paragraph
+  stand side by side where there is room
+
+### Removed
+
+- TODO: cut plans, credits, the SKRAM's page and links to the list of what SdWa5 has, which the speakers' pages have now
+
 ## [0.50.0] - 2026-12-26
 
 ### Added

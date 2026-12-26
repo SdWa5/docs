@@ -10,7 +10,7 @@ import { renderFile, repoRoot, sourceFiles, textOf } from './render.mjs';
 const { escapeHtml } = new MarkdownIt().utils;
 const handbook = '/sound-reinforcement/';
 const rigSource = 'sdwa5-dsp/docs';
-const pictures = ['.png', '.jpg', '.jpeg', '.webp'];
+const pictures = ['.png', '.jpg', '.jpeg', '.webp', '.svg'];
 const downloads = ['.pdf', '.glb', '.blend', '.stl', '.obj', '.x', '.fcstd', '.xlsx', '.csv'];
 
 /** File that an address of the site, such as /software/ or /dsp/wiring.html, is served from. */
@@ -231,7 +231,8 @@ ${trail(page, names)}${main}<p class="notes" lang="en" data-pagefind-ignore>${no
 /**
  * Returns the function that maps a link or picture of a page to its target: the page that shows the file, a copy next
  * to the page, or GitHub. `addressOf` knows the pages, `copies` collects the files to copy, with a picture also its
- * twin on a light ground, `<name>-light`. A link to a file that does not exist ends the build.
+ * twin on a light ground, `<name>-light`. An SVG without a twin is a drawing, dark lines on white. A link to a file that
+ * does not exist ends the build.
  */
 export function linkResolver({ repo, addressOf, copies }) {
   const copy = (page, file, name) => {
@@ -253,9 +254,10 @@ export function linkResolver({ repo, addressOf, copies }) {
     if (addressOf(file)) return addressOf(file) + hash;
     if (pictures.includes(extension)) {
       const twin = path.join(path.dirname(file), `${name}-light${ext}`);
-      if (fs.existsSync(twin)) copy(page, twin, `${name}-light.webp`);
-      else if (page.drawings) token.attrSet('class', 'graph');
-      return copy(page, file, `${name}.webp`);
+      const end = extension === '.svg' ? extension : '.webp';
+      if (fs.existsSync(twin)) copy(page, twin, `${name}-light${end}`);
+      else if (page.drawings || end === '.svg') token.attrSet('class', 'graph');
+      return copy(page, file, name + end);
     }
     if (!downloads.includes(extension)) return github(repo, file) + hash;
     if (extension !== '.pdf') token.attrSet('download', '');
@@ -265,7 +267,7 @@ export function linkResolver({ repo, addressOf, copies }) {
 
 /**
  * Builds the site. `pages` maps the address of every page to its HTML, and `copies` the address of every picture and
- * download to its source, where a picture becomes WebP. `searchable` lists the pages the search covers as
+ * download to its source, where a photo or a render becomes WebP. `searchable` lists the pages the search covers as
  * [address, html], those of SdWa5/dsp included. `diagram` turns the source of a Mermaid diagram into HTML.
  */
 export function buildSite({ repo = repoRoot, diagram }) {

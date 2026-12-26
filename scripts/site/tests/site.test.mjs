@@ -131,7 +131,7 @@ test('the index lists the texts that stay on GitHub', () => {
 test('a cabinet comes on a dark and on a light ground, and a graph once', () => {
   const cabinets = [...copies.keys()].filter(address => address.startsWith('/build-plans/')
     && address.endsWith('.webp') && !address.endsWith('-light.webp'));
-  assert.equal(cabinets.length, 6);
+  assert.equal(cabinets.length, 7);
   for (const address of cabinets) {
     const own = path.posix.dirname(address) + '/';
     for (const page of [own, '/build-plans/', '/']) {
@@ -158,8 +158,8 @@ test('a picture comes twice when it has a twin on a light ground', () => {
 
 test('a link becomes a page, a copy next to the page or an address on GitHub', t => {
   const repo = folderWith(t, ['docs/a.md', 'docs/b.md', 'docs/c.md', 'docs/own.png', 'docs/box.png',
-    'docs/box-light.png', 'docs/cut list.csv', 'docs/plan.pdf', 'docs/cad/own.png', 'sdwa5-pmtools/README.md',
-    'sdwa5-3d/docs/print.md']);
+    'docs/box-light.png', 'docs/cut list.csv', 'docs/plan.pdf', 'docs/drawing.svg', 'docs/cad/own.png',
+    'sdwa5-pmtools/README.md', 'sdwa5-3d/docs/print.md']);
   const copies = new Map();
   const addressOf = file => file === path.join(repo, 'docs/b.md') ? '/b/' : undefined;
   const resolve = linkResolver({ repo, addressOf, copies });
@@ -175,15 +175,16 @@ test('a link becomes a page, a copy next to the page or an address on GitHub', t
   assert.equal(follow('own.png'), '/a/own.webp');
   assert.equal(follow('box.png', { drawings: true }), '/a/box.webp');
   assert.equal(follow('own.png', { path: '/graphs/', drawings: true }), '/graphs/own.webp');
+  assert.equal(follow('drawing.svg'), '/a/drawing.svg');
   assert.equal(follow('cut%20list.csv'), '/a/cut%20list.csv');
   assert.equal(follow('plan.pdf'), '/a/plan.pdf');
   assert.equal(follow('c.md#x'), 'https://github.com/SdWa5/docs/blob/main/docs/c.md#x');
   assert.equal(follow('../sdwa5-3d/docs/print.md'), 'https://github.com/SdWa5/3d/blob/main/docs/print.md');
   assert.equal(follow('../sdwa5-pmtools/README.md'), 'https://github.com/SdWa5/dolibarr-pmtools/blob/main/README.md');
   assert.equal(follow('cad/'), 'https://github.com/SdWa5/docs/tree/main/docs/cad');
-  assert.deepEqual(attributes, ['class graph', 'download cut%20list.csv']);
+  assert.deepEqual(attributes, ['class graph', 'class graph', 'download cut%20list.csv']);
   assert.deepEqual([...copies.keys()], ['/a/own.webp', '/a/box-light.webp', '/a/box.webp', '/graphs/own.webp',
-    '/a/cut list.csv', '/a/plan.pdf']);
+    '/a/drawing.svg', '/a/cut list.csv', '/a/plan.pdf']);
   assert.throws(() => follow('gone.md'), /docs\/a\.md: gone\.md leads nowhere/);
   assert.throws(() => follow('cad/own.png'), /\/a\/own\.webp would come from two files/);
 });

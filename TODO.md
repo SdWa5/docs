@@ -112,22 +112,18 @@ Items marked `(internal)` are tracked outside this repository.
 16. Put the PDFs that [docs/merch.md](docs/merch.md) names next to it, so they can be downloaded (proposal)
 17. Docs site on sdwa5.org, requested by the owner on 2026-12-25. The layout comes from [scripts/site/](scripts/site/),
     the text of the build plan pages from `published/` and `standalone/` in sdwa5-3d
-    1. Show the cut plans more prominently on the build plan pages. The Flexy's stand in its list of files today
-    2. Name the sources of every build plan on its page as credits that stand out, with links. The Flexy's page links
-       MrFlexySMP's video under "Licence" at its end today
-    3. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
+    1. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
        folded horn, folded horn hybrid, tapped horn, W-bin, scoop, Super Scooper and so on (2026-12-26).
        [Chapter 14](docs/sound-reinforcement/14-loudspeakers.md) describes most of them in text, without a drawing or
        a table that compares them, and neither the index nor the build plans link it
-    4. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
+    2. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
        chambers and the driver (2026-12-26)
-    5. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
+    3. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
        simulation can read them. The tools and the inputs are in "Simulation baseline" of the
        [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
-    6. Cover the acoustic measuring of a cabinet, too. The page
+    4. Cover the acoustic measuring of a cabinet, too. The page
        [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
-    7. Give the SKRAM a page among the speakers without its model file, with links to the plans of Josh Ricci
-       (2026-12-26, SPEC-19 in the TODO of sdwa5-3d)
-    8. (proposal) Link every speaker's page to the [list of what SdWa5 has](https://sdwa5.org/Hardware/), which names
-       the drivers, the power and the number of cabinets. No speaker's page names the drivers, and none has that link
-       (2026-12-26)
+    5. (proposal) Lead a reader of the German pages to the German pages of the shop. A link of a text to
+       <https://sdwa5.org/Hardware/> opens the English one from there, too. Not every page has the same address in both
+       languages, such as the one on membership, so the shop has to know the pairs (`DocsController` in SdWa5/vps,
+       2026-12-26)
