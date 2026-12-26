@@ -8,7 +8,7 @@
     --heading: var(--sdwa5-headline-immutable, #f0f0f5);
     --mute: var(--sdwa5-muted-immutable, #9d9db0);
     --line: var(--sdwa5-border-immutable, #7e7567);
-    --fill: var(--sdwa5-fill-immutable, var(--sdwa5-border-immutable, #1e1e28));
+    --fill: var(--sdwa5-fill-immutable, #1e1e28);
     --green: var(--sdwa5-green-text-immutable, #1fe51f);
     --link: var(--sdwa5-red-text-immutable, #ff4f4a);
     --display: "Space Grotesk", system-ui, sans-serif;

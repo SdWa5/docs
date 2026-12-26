@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.47.2] - 2026-12-26
+
+### Changed
+
+- `scripts/site/site.css`: the ground of code comes from the theme of sdwa5.org
+
+### Removed
+
+- `TODO.md`: the item on a darker theme with brighter lines, live since 2026-12-26
+
 ## [0.47.1] - 2026-12-26
 
 ### Changed
