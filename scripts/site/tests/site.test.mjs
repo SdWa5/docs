@@ -120,6 +120,12 @@ test('a page below another one is named there, or has a card of its own', () => 
   assert.deepEqual(way('/software/xdj-rr/device-files/'), ['Docs', 'Software', 'DJ gear service app']);
 });
 
+test('cards stand in the order of the catalog, also those that lead to another site', () => {
+  const names = [...pages.get('/software/').matchAll(/<h2><a [^>]*>(.*?)<\/a>/g)].map(([, name]) => name);
+  assert.deepEqual(names.slice(0, 3), ['DSP editor for the t.racks 8x8', 'USB stick and playlist tool', 'XDJ-RR modding']);
+  assert.equal(names.at(-2), 'DJ gear service app');
+});
+
 test('the index lists the texts that stay on GitHub', () => {
   const list = pages.get('/').split('<h2>More on GitHub</h2>')[1];
   assert.ok(list.includes('href="https://github.com/SdWa5/vps/blob/main/docs/caddy.md"'));

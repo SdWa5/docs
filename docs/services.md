@@ -86,7 +86,7 @@ https://sdwa5.org/docs/
 | Our sound system | how the sound system is set, wired and measured | [dsp](https://github.com/SdWa5/dsp) |
 | Learn | [Sound reinforcement](sound-reinforcement.md) as web pages and one PDF, [Acoustics](acoustics.md) | this repository |
 | Build plans | speaker cabinets with plans, cut lists, CAD files and 3D models | [3d](https://github.com/SdWa5/3d) |
-| Software | manuals of the DSP editor, the DJ gear service app and the two Dolibarr modules | [dsp](https://github.com/SdWa5/dsp), [xdj-rr](https://github.com/SdWa5/xdj-rr), [banksync](https://github.com/SdWa5/banksync), [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
+| Software | manuals of the DSP editor, the mods for the XDJ-RR, the two Dolibarr modules and the DJ gear service app | [dsp](https://github.com/SdWa5/dsp), [xdj-rr](https://github.com/SdWa5/xdj-rr), [banksync](https://github.com/SdWa5/banksync), [dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools) |
 | Association | [Statutes](statuten.md) | this repository |
 
 The index also lists every text that is only on GitHub, such as the VPS runbooks. A change in this repository or to the

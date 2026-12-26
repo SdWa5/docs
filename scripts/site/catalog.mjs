@@ -2,7 +2,8 @@
 // them. Data only, site.mjs builds the pages from it. A new page needs an entry here and nothing else.
 //
 // path         the address, which stays once search engines know it; a page below another has an address below it
-// file         the Markdown source, seen from the root of this repository, where clone-siblings.sh puts the siblings
+// file         the Markdown source, seen from the root of this repository, where clone-siblings.sh puts the siblings;
+//              an entry without one is a link to another site, with a card and no page here
 // name         what cards and lists show, and the heading of a page made from a README.md
 // title        what search engines and browser tabs show, followed by " – SdWa5", with sizes as people type them: 2x12
 // description  what search engines and cards show, 50 to 160 characters
@@ -53,7 +54,7 @@ export const groups = [
   {
     name: 'Our sound system',
     rig: ['overview', 'method', 'event-runbook', 'wiring', 'routing', 'stack', 'measurements'],
-    links: [{ path: 'https://sdwa5.org/Hardware/', name: 'Hardware list' }],
+    pages: [{ path: 'https://sdwa5.org/Hardware/', name: 'Hardware list' }],
   },
   {
     name: 'Learn',
@@ -163,8 +164,8 @@ export const groups = [
     path: '/software/',
     name: 'Software',
     title: 'Free software for sound systems and associations',
-    description: 'An editor for the t.racks DSP 8x8, mods and a service app for the Pioneer XDJ-RR, two Dolibarr '
-      + 'modules and a tool for USB sticks and playlists, all free.',
+    description: 'An editor for the t.racks DSP 8x8, a tool for USB sticks and playlists, mods for the Pioneer '
+      + 'XDJ-RR, two Dolibarr modules and a DJ gear service app, all free.',
     pages: [
       {
         path: '/software/dsp-editor/',
@@ -207,6 +208,12 @@ export const groups = [
           + 'its official RS232 and RS485 commands.',
       },
       {
+        path: 'https://github.com/bestcodename/yt-dlp-wrapper',
+        name: 'USB stick and playlist tool',
+        description: 'Makes USB sticks bootable with Ventoy and Debian live, copies finished sticks and prepares '
+          + 'playlists for Rekordbox. On GitHub.',
+      },
+      {
         path: '/software/xdj-rr/mods/',
         file: 'sdwa5-xdj-rr/docs/mods.md',
         name: 'XDJ-RR modding',
@@ -214,22 +221,6 @@ export const groups = [
         description: 'What the free mod RRMODS adds to a Pioneer XDJ-RR, such as all 8 Beat FX, 12 more Color FX, slip '
           + 'and stems. It runs from a USB stick and installs nothing.',
         card: true,
-      },
-      {
-        path: '/software/xdj-rr/',
-        file: 'sdwa5-xdj-rr/README.md',
-        name: 'DJ gear service app',
-        title: 'Pioneer XDJ-RR service test mode: panel map and checklist',
-        description: 'A small web app that leads through the service test mode of DJ gear with a panel map and a '
-          + 'checklist. The first device is the Pioneer XDJ-RR.',
-      },
-      {
-        path: '/software/xdj-rr/device-files/',
-        file: 'sdwa5-xdj-rr/docs/devices.md',
-        name: 'Device files',
-        title: 'Device files of the DJ gear service app',
-        description: 'The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the '
-          + 'complete example.',
       },
       {
         path: '/software/banksync/',
@@ -255,13 +246,21 @@ export const groups = [
         description: 'Dolibarr module with REST endpoints for ticket dictionaries and for closing, canceling and '
           + 'reopening tickets, and MCP tools for its ai module.',
       },
-    ],
-    links: [
       {
-        path: 'https://github.com/bestcodename/yt-dlp-wrapper',
-        name: 'USB stick and playlist tool',
-        description: 'Makes USB sticks bootable with Ventoy and Debian live, copies finished sticks and prepares '
-          + 'playlists for Rekordbox. On GitHub.',
+        path: '/software/xdj-rr/',
+        file: 'sdwa5-xdj-rr/README.md',
+        name: 'DJ gear service app',
+        title: 'Pioneer XDJ-RR service test mode: panel map and checklist',
+        description: 'A small web app that leads through the service test mode of DJ gear with a panel map and a '
+          + 'checklist. The first device is the Pioneer XDJ-RR.',
+      },
+      {
+        path: '/software/xdj-rr/device-files/',
+        file: 'sdwa5-xdj-rr/docs/devices.md',
+        name: 'Device files',
+        title: 'Device files of the DJ gear service app',
+        description: 'The YAML format that describes a device for the service app, with the Pioneer XDJ-RR as the '
+          + 'complete example.',
       },
       {
         path: 'https://github.com/bestcodename/agent-eta',
@@ -287,8 +286,6 @@ export const groups = [
           + 'gestempelte Papierfassung.',
         lang: 'de',
       },
-    ],
-    links: [
       {
         path: 'https://sdwa5.org/About-SdWa5/Membership/',
         name: 'Become a member',

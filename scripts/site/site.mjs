@@ -48,7 +48,8 @@ function github(repo, file) {
 function sourcePages(repo) {
   const all = [];
   for (const group of groups) {
-    const pages = (group.pages ?? []).map(page => ({ ...entryOf(page), file: path.join(repo, page.file) }));
+    const pages = (group.pages ?? []).filter(page => page.file)
+      .map(page => ({ ...entryOf(page), file: path.join(repo, page.file) }));
     const shelf = { ...entryOf(group), pages: group.path ? [entryOf(group), ...pages] : pages };
     pages.forEach(page => { page.shelf = shelf; });
     for (const page of pages) {
@@ -319,16 +320,16 @@ export function buildSite({ repo = repoRoot, diagram }) {
   const notes = [link(github(repo, path.join(repo, 'scripts/site/catalog.mjs')), 'Source on GitHub')];
   const sections = groups.map(group => {
     const { path: address, name, description } = entryOf(group);
-    const own = sources.filter(page => group.pages?.some(entry => entry.path === page.path));
+    const own = (group.pages ?? []).map(entry => sources.find(page => page.path === entry.path) ?? entryOf(entry));
     const below = page => own.filter(other => other !== page && !other.card && other.path.startsWith(page.path));
     const top = own.filter(page => !own.some(other => below(other).includes(page)));
-    const entries = [...top, ...(group.rig ?? []).map(page => rig.get(page)), ...(group.links ?? []).map(entryOf)];
+    const entries = [...(group.rig ?? []).map(page => rig.get(page)), ...top];
     const others = [...rig.values()].filter(page => !entries.includes(page)).sort((a, b) => b.listed - a.listed);
 
     if (address) {
       add({ ...entryOf(group), picture: top.find(page => page.picture)?.picture }, {
         main: `<h1>${name}</h1>\n<p class="lead">${description}</p>\n`
-          + cards(entries.map(page => ({ ...page, below: page.file ? below(page) : [] })), 'h2'),
+          + cards(entries.map(page => ({ ...page, below: below(page) })), 'h2'),
         notes,
       });
     }
