@@ -140,7 +140,7 @@ test('a cabinet comes on a dark and on a light ground, and a graph once', () => 
   // The picture that opens a page also stands on both lists and in the preview of a link, any other only on its page.
   const opening = new Set(pictures.filter(address => pages.get(path.posix.dirname(address) + '/')
     .includes(`<meta property="og:image" content="${origin}${address}">`)));
-  assert.equal(opening.size, 7);
+  assert.equal(opening.size, 8);
   for (const address of pictures) {
     const own = path.posix.dirname(address) + '/';
     for (const page of opening.has(address) ? [own, '/build-plans/', '/'] : [own]) {

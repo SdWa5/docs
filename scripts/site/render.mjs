@@ -3,7 +3,7 @@
 // sdwa5.org/docs. The tests check both without a browser.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import texmath from 'markdown-it-texmath';
 import katex from 'katex';
@@ -57,6 +57,13 @@ export function rewriteHref(href, current, idOf) {
   return id ? '#' + id + (a ? '-' + a : '') : githubHref(p, a, current);
 }
 
+/** The address of a picture for paper, which is its twin on a light ground where it has one. */
+function printed(file) {
+  const { dir, name, ext } = path.parse(file);
+  const twin = path.join(dir, `${name}-light${ext}`);
+  return pathToFileURL(fs.existsSync(twin) ? twin : file).href;
+}
+
 /**
  * Renders one Markdown file the way GitHub shows it, so repeated headings get numbered ids and task lists get boxes.
  * A comment at the top is dropped. `id` turns a heading's slug into its id, `href` maps the address of a link or a
@@ -102,7 +109,8 @@ export function renderHtml({ repo = repoRoot, built = new Date().toISOString().s
   for (const [id, p] of files) {
     const chapter = renderFile(p, {
       id: heading => id + '-' + heading,
-      href: href => rewriteHref(href, id, idOf),
+      href: (href, token) => token.type === 'image' ? printed(path.join(path.dirname(p), href))
+        : rewriteHref(href, id, idOf),
       diagram: source => `<pre class="mermaid">${escapeHtml(source)}</pre>`,
     });
     body += `<section class="chapter" id="${id}">${chapter}</section>\n`;

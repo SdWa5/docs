@@ -11,6 +11,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/google-workspace.md`: links the backup page of `sdwa5-vps` instead of repeating it
 - `scripts/site/tests/site.test.mjs`: a speaker's page may show further pictures below the one that opens it
 
+## [0.54.0] - 2026-12-27
+
+### Added
+
+- Build plans: a page on the types of speaker enclosures and one on measuring the sound of a cabinet
+- Handbook, chapter 16: the impedance curve of a cabinet and how it is measured
+- `scripts/measuring/draw.py`, which draws the pictures on measuring a cabinet
+- TODO: the speakers cut open on their own pages, the banana for scale, build plan and cut plan in one section
+
+### Changed
+
+- Build plans: "Measuring a cabinet" is now "Measuring the size and weight of a cabinet"
+- Handbook, chapter 14: links the enclosure types that the new page shows cut open, and the impedance curve
+- `scripts/site/site.css`: two pictures for dark and light pages in one paragraph stand side by side where there is room
+- `scripts/site/render.mjs`: the PDF shows the pictures of the handbook, on their light ground
+
+### Removed
+
+- TODO: the overview of enclosure types, their side cuts and the acoustic measuring of a cabinet, which are online
+
 ## [0.53.0] - 2026-12-26
 
 ### Added

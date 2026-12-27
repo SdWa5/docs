@@ -3,7 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { renderHtml, rewriteHref, slug, sourceFiles } from '../render.mjs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderHtml, repoRoot, rewriteHref, slug, sourceFiles } from '../render.mjs';
 
 const html = renderHtml({ built: '2000-01-01' });
 const files = sourceFiles();
@@ -29,6 +31,12 @@ test('every in-document link lands on an id', () => {
   const targets = [...html.matchAll(/ href="#([^"]+)"/g)].map(m => m[1]);
   assert.ok(targets.length > 20);
   assert.deepEqual(targets.filter(t => !ids.has(t)), []);
+});
+
+test('a picture comes from the repository, on the ground of paper', () => {
+  const pictures = [...html.matchAll(/<img src="([^"]+)"/g)].map(([, address]) => fileURLToPath(address));
+  assert.ok(pictures.includes(path.join(repoRoot, 'docs/assets/measuring/impedance-light.svg')));
+  for (const picture of pictures) assert.ok(fs.existsSync(picture), picture);
 });
 
 test('links are rewritten for one document', () => {
