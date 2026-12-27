@@ -112,17 +112,16 @@ Items marked `(internal)` are tracked outside this repository.
 16. Put the PDFs that [docs/merch.md](docs/merch.md) names next to it, so they can be downloaded (proposal)
 17. Docs site on sdwa5.org, requested by the owner on 2026-12-25. The layout comes from [scripts/site/](scripts/site/),
     the text of the build plan pages from `published/` and `standalone/` in sdwa5-3d
-    1. Give an overview of the types of speaker enclosures, not only sub and top: sealed, bass reflex, bandpass, horn,
-       folded horn, folded horn hybrid, tapped horn, W-bin, scoop, Super Scooper and so on (2026-12-26).
-       [Chapter 14](docs/sound-reinforcement/14-loudspeakers.md) describes most of them in text, without a drawing or
-       a table that compares them, and neither the index nor the build plans link it
-    2. Show every one of these types in a side cut, once in 2D and once in 3D, with the path of the horn, the ports, the
-       chambers and the driver (2026-12-26)
-    3. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Draw the side cuts so that a
-       simulation can read them. The tools and the inputs are in "Simulation baseline" of the
+    1. Show each of the seven speakers cut open on its own page, in 2D and in 3D like the types on
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), drawn from its plan or its CAD
+       model (2026-12-27)
+    2. (decision) The banana for scale: keep it on the pictures of the overview, or show it only in one more picture on
+       the page of a speaker, for example in a slider beside the main one (2026-12-27)
+    3. Join build plan and cut plan in one section of the Flexy's page (2026-12-27)
+    4. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Every type is a data file in
+       [`tools/enclosures/types/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/types) that a simulation can
+       read. The tools and the inputs are in "Simulation baseline" of the
        [TODO of sdwa5-dsp](https://github.com/SdWa5/dsp/blob/main/TODO.md#simulation-baseline)
-    4. Cover the acoustic measuring of a cabinet, too. The page
-       [Measuring a cabinet](https://sdwa5.org/docs/build-plans/measuring/) covers its dimensions only (2026-12-26)
     5. (proposal) Lead a reader of the German pages to the German pages of the shop. A link of a text to
        <https://sdwa5.org/Hardware/> opens the English one from there, too. Not every page has the same address in both
        languages, such as the one on membership, so the shop has to know the pairs (`DocsController` in SdWa5/vps,

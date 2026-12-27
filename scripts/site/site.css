@@ -180,6 +180,12 @@
     img.dark-only { display: var(--dark-only); }
     img.light-only { display: var(--light-only); }
 
+    .text p:has(> img.light-only ~ img.light-only) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: .8rem;
+    }
+
     /* Two of them in one paragraph stand side by side where there is room. */
     img.graph {
         display: inline-block;

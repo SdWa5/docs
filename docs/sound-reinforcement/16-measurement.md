@@ -137,6 +137,27 @@ measurements improves the signal-to-noise ratio by $10 \lg n$, so 4 averages gai
 over several microphone positions, rather than over time at one position, is what removes the comb filtering and
 room modes that differ from seat to seat, and it gives a response that represents the area, not one seat.
 
+## The impedance curve
+
+The impedance of a loudspeaker changes with frequency, and its curve shows how the cone moves in its box. A driver in a
+closed box has one peak, at the resonance of the driver and the air behind it. A vented box has two, and the minimum
+between them lies near the tuning frequency of the port. A box with a blocked port or a damaged driver stands out,
+because its curve differs from those of its siblings.
+
+![Impedance of one box with its port open and closed, calculated](../assets/measuring/impedance.svg)
+
+The graph is calculated for an 18-inch driver with usual data in a box of 157 litres that is tuned to 38 Hz.
+
+The curve is measured with a known resistor between the output and the loudspeaker. One input of the interface records
+the voltage before the resistor, $U_1$, and the other the voltage at the loudspeaker, $U_2$.
+
+$$Z = R \cdot \frac{U_2}{U_1 - U_2}$$
+
+A headphone output with a resistor of 100 Ω is enough. REW computes the curve from the two channels and has steps that
+calibrate the leads. A power amplifier in the place of the headphone output can damage the inputs of the interface.
+
+SdWa5 has not measured an impedance curve yet.
+
 ## Measurement microphones
 
 A measurement microphone is a small omnidirectional condenser microphone with a flat response, usually supplied with
@@ -178,11 +199,17 @@ chapter on real equipment.
 - The licensing of Smaart, Open Sound Meter and REW, and REW's dual-channel mode.
 - Polarity-tester behaviour on multi-way boxes with inverted ways.
 - Typical sensitivity spread between measurement microphones of one model.
+- How far losses in the box and the inductance of the driver move the minimum of the impedance curve away from the
+  tuning frequency.
 
 ## Sources
 
 - IEC 61672-1, IEC 60942.
 - McCarthy, B.: *Sound Systems: Design and Optimization*, Focal Press, 3rd ed. 2016.
+- Room EQ Wizard: [Impedance
+  measurement](https://www.roomeqwizard.com/help/help_en-GB/html/impedancemeasurement.html).
+- Dayton Audio: [manual of the Woofer Tester
+  3](https://audio.manualsonline.com/manuals/mfg/dayton/wt3.html?p=35), on the two peaks of a vented box.
 - SdWa5: [measurements](../../sdwa5-dsp/docs/measurements.md), [automation](../../sdwa5-dsp/docs/automation.md).
 - Davis, G., Jones, R.: *The Sound Reinforcement Handbook*, 2nd ed., Yamaha / Hal Leonard 1989, §16 (pp. 303–312),
   §8.10 (pp. 101–103).

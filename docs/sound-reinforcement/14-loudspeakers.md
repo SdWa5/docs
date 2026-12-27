@@ -107,7 +107,8 @@ A cone driver on its own cancels its bass, because the front and the back of the
 and the sound from the back wraps around. An enclosure separates the two. Enclosures fall into three families. A
 direct radiator lets the cone radiate straight into the air from the front of a box. A bandpass box hides the cone in
 chambers and radiates through ports only. A horn-loaded box couples the cone to the air through a horn. A hybrid
-combines two of these in one box.
+combines two of these in one box. [Speaker enclosure types](../../sdwa5-3d/docs/enclosures/README.md) shows nine of them
+cut open.
 
 ### Direct radiators
 
@@ -384,7 +385,7 @@ The ways loudspeakers fail have not changed in decades.
   Doppler distortion, which is another reason to keep large excursions in separate subwoofers.
 
 Limiters in the processor, set from the driver's ratings, prevent most of these. A defective box usually shows itself
-by an impedance curve that differs from its siblings, which chapter 16 covers.
+by an [impedance curve](16-measurement.md#the-impedance-curve) that differs from its siblings.
 
 ## In the SdWa5 rig
 
@@ -430,5 +431,5 @@ first, and the rest of that page describes how a cabinet is measured for the rig
 - Hovorka, P.: *Modelling a Paraflex Loudspeaker System*, bachelor's thesis, Graz University of Technology, 2023.
 - Danley Sound Labs: TH115 specification sheet, 2022.
 - AES2-2012, AES75, IEC 60268-5.
-- SdWa5: [Measuring a cabinet](../../sdwa5-3d/docs/measuring.md).
+- SdWa5: [Measuring the size and weight of a cabinet](../../sdwa5-3d/docs/measuring.md).
 - Davis, G., Jones, R.: *The Sound Reinforcement Handbook*, 2nd ed., Yamaha / Hal Leonard 1989, §13 (pp. 209–243).

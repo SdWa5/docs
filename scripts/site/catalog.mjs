@@ -31,6 +31,9 @@ export const german = {
   '/acoustics/': 'Die Tabellen zur Akustik zeigen, wie viel Schall Wände, Böden, Vorhänge und offene Fenster schlucken.',
   '/build-plans/': 'Wer eine Bauanleitung sucht, findet hier Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für '
     + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
+  '/build-plans/enclosure-types/': 'Der Vergleich zeigt neun Gehäusetypen für Lautsprecher im Schnitt, darunter '
+    + 'Bassreflex, Bandpass, gefaltetes Horn, W-Bin, Scoop und Tapped Horn.',
+  '/build-plans/measuring-sound/': 'So misst man den Frequenzgang eines Lautsprechers mit Mikrofon und freier Software.',
   '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
   '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
   '/dsp/method.html': 'Hier steht unsere wissenschaftliche Methode, von der Frage über Messung und Grenzwerte bis zur '
@@ -86,6 +89,14 @@ export const groups = [
     description: 'Free build plans, cut lists, CAD files and 3D models of speaker cabinets, from the Flexy folded horn '
       + 'to the Achenbach 18 and the THA Fighter horn.',
     pages: [
+      {
+        path: '/build-plans/enclosure-types/',
+        file: 'sdwa5-3d/docs/enclosures/README.md',
+        name: 'Speaker enclosure types',
+        title: 'Speaker enclosure types, cut open in 2D and 3D',
+        description: 'Nine speaker enclosures cut open, among them bass reflex, folded horn, W-bin, scoop and tapped '
+          + 'horn, with the way of the sound and what each is good at.',
+      },
       {
         path: '/build-plans/flexy-folded-horn-hybrid/',
         file: 'sdwa5-3d/published/flexy-folded-horn-hybrid/README.md',
@@ -143,10 +154,18 @@ export const groups = [
           + 'its data sheet.',
       },
       {
+        path: '/build-plans/measuring-sound/',
+        file: 'docs/measuring-sound.md',
+        name: 'Measuring the sound of a cabinet',
+        title: 'How to measure the frequency response of a speaker',
+        description: 'Step by step to the frequency response of a speaker cabinet, with a microphone, an audio '
+          + 'interface and the free Open Sound Meter.',
+      },
+      {
         path: '/build-plans/measuring/',
         file: 'sdwa5-3d/docs/measuring.md',
-        name: 'Measuring a cabinet',
-        title: 'How to measure a speaker cabinet for a 3D model',
+        name: 'Measuring the size and weight of a cabinet',
+        title: 'Measuring the size and weight of a cabinet',
         description: 'Which numbers of a speaker cabinet to take from the data sheet and which to measure on the box, '
           + 'so that its 3D model is true to scale.',
       },
