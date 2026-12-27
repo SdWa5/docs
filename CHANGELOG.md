@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/google-workspace.md`: links the backup page of `sdwa5-vps` instead of repeating it
 - `scripts/site/tests/site.test.mjs`: a speaker's page may show further pictures below the one that opens it
 
 ## [0.53.0] - 2026-12-26

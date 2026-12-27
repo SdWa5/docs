@@ -57,10 +57,7 @@ Notes:
 
 ## Drive / Backup
 
-VPS Restic backups land in Google Drive folder `restic-backups` in a Workspace
-account (rclone remote `[SdWa5]`, OAuth2) —
-see [`sdwa5-vps/docs/backup.md`](../sdwa5-vps/docs/backup.md). Access:
-restricted, only people with access can open the link.
+The backups of the VPS are described in [`sdwa5-vps/docs/backup.md`](../sdwa5-vps/docs/backup.md).
 
 Shared Drive (Geteilte Ablage) **SdWa5** — central storage for everything,
 including the org documents folder (see
