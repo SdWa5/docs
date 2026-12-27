@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- TODO: tops, point sources and line arrays beside the enclosure types
+
 ### Changed
 
 - `docs/google-workspace.md`: links the backup page of `sdwa5-vps` instead of repeating it

@@ -126,3 +126,7 @@ Items marked `(internal)` are tracked outside this repository.
        <https://sdwa5.org/Hardware/> opens the English one from there, too. Not every page has the same address in both
        languages, such as the one on membership, so the shop has to know the pairs (`DocsController` in SdWa5/vps,
        2026-12-26)
+    6. (proposal) Later: show tops and whole systems on
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), such as point sources, line arrays
+       and columns. The page has bass boxes and one straight horn so far. Chapter 14 explains line arrays and columns in
+       words only (asked for by the owner as a maybe, 2026-12-27)
