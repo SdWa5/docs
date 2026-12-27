@@ -139,3 +139,8 @@ Items marked `(internal)` are tracked outside this repository.
        [freespeakerplans.com](https://freespeakerplans.com/kunena/4-plans) have 2.8 million views, more than any other
        type there. On YouTube the ten most seen videos named after the passive radiator have 2.0 million and those
        named after the transmission line 1.7 million. Paraflex stands in chapter 14 without a picture
+    9. Show the frequency range of every design on
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) as a graph below its pictures
+       (asked for by the owner, 2026-12-27). The data files of the drawings hold the volumes, ports and horns, so a
+       calculation with the same 18″ driver in every box fits the box that is shown. The page names the driver and says
+       that the curves are calculated
