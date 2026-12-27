@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: items 17.7 and 17.8, the sixth-order bandpass and more types of enclosures
 - TODO: tops, point sources and line arrays beside the enclosure types
 
 ### Changed

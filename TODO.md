@@ -130,3 +130,12 @@ Items marked `(internal)` are tracked outside this repository.
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), such as point sources, line arrays
        and columns. The page has bass boxes and one straight horn so far. Chapter 14 explains line arrays and columns in
        words only (asked for by the owner as a maybe, 2026-12-27)
+    7. Add the sixth-order bandpass to
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), with its cut in 2D and in 3D like
+       the others. The page shows the fourth-order one, and chapter 14 tells the two apart in words (asked for by the
+       owner, 2026-12-27)
+    8. (proposal) Add more types to that page, first the Cubo, the transmission line, the passive radiator and Paraflex,
+       then isobaric and cardioid boxes. Counted on 2026-12-27: 57 threads about the Cubo on
+       [freespeakerplans.com](https://freespeakerplans.com/kunena/4-plans) have 2.8 million views, more than any other
+       type there. On YouTube the ten most seen videos named after the passive radiator have 2.0 million and those
+       named after the transmission line 1.7 million. Paraflex stands in chapter 14 without a picture
