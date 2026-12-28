@@ -6,14 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-28
+
 ### Added
 
-- `TODO.md`: item 17.9, the frequency range of every type of enclosure as a graph
-- `TODO.md`: items 17.7 and 17.8, the sixth-order bandpass and more types of enclosures
-- TODO: tops, point sources and line arrays beside the enclosure types
+- TODO: tops, point sources and line arrays, and isobaric and cardioid boxes beside the enclosure types
 
 ### Changed
 
+- Build plans: the page on enclosure types from sdwa5-3d has twelve types now, each with its frequency range, and the
+  catalogue and chapter 14 of the handbook say so
+- `scripts/site/site.css`: the picture below the title is limited in its width, so a tall one is not small
 - `docs/google-workspace.md`: links the backup page of `sdwa5-vps` instead of repeating it
 - `scripts/site/tests/site.test.mjs`: a speaker's page may show further pictures below the one that opens it
 

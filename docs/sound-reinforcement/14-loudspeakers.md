@@ -107,8 +107,8 @@ A cone driver on its own cancels its bass, because the front and the back of the
 and the sound from the back wraps around. An enclosure separates the two. Enclosures fall into three families. A
 direct radiator lets the cone radiate straight into the air from the front of a box. A bandpass box hides the cone in
 chambers and radiates through ports only. A horn-loaded box couples the cone to the air through a horn. A hybrid
-combines two of these in one box. [Speaker enclosure types](../../sdwa5-3d/docs/enclosures/README.md) shows nine of them
-cut open.
+combines two of these in one box. [Speaker enclosure types](../../sdwa5-3d/docs/enclosures/README.md) shows twelve types
+cut open, each with the frequency range of an example.
 
 ### Direct radiators
 
