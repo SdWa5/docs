@@ -8,7 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- TODO: horn foldings, with cuts and graphs of horns that are folded more or less often
 - TODO: the level of the SKRAM for each number of open vents
+
+### Changed
+
+- TODO: the banana for scale stands in one picture of a speaker's page only
 
 ## [0.55.0] - 2026-12-28
 

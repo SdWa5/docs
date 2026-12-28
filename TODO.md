@@ -115,8 +115,8 @@ Items marked `(internal)` are tracked outside this repository.
     1. Show each of the seven speakers cut open on its own page, in 2D and in 3D like the types on
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), drawn from its plan or its CAD
        model (2026-12-27)
-    2. (decision) The banana for scale: keep it on the pictures of the overview, or show it only in one more picture on
-       the page of a speaker, for example in a slider beside the main one (2026-12-27)
+    2. Show the banana for scale in one picture only, in a slider beside the main one on the page of a speaker. The
+       overview and the main picture go without it (decided by the owner, 2026-12-28)
     3. Join build plan and cut plan in one section of the Flexy's page (2026-12-27)
     4. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Every type is a data file in
        [`tools/enclosures/types/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/types) that a simulation can
@@ -137,3 +137,9 @@ Items marked `(internal)` are tracked outside this repository.
        three, two and one open vents, calculated like the level of the types on
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/). The graph shows no sizes, because
        the plan is Josh Ricci's (2026-12-28)
+    9. Later: add a section on horn foldings, with cuts of a folded horn, a folded horn hybrid and a tapped horn that are
+       folded zero, one, two, three times and more, and the graph of each (asked for by the owner, 2026-12-28). In a box
+       of the same depth every fold makes the way longer, and
+       [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
+       the low notes. What the bends do to the higher notes it does not know. The section goes to
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) or onto a page of its own
