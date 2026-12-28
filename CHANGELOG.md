@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- TODO: drawing and list on the page about XDJ-RR modding that highlight each other
 - TODO: a section about the step sequencer and synthesizer of the website
 - TODO: horn foldings, with cuts and graphs of horns that are folded more or less often, maybe also of Paraflex, W-bin
   and bandpass
