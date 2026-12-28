@@ -31,8 +31,8 @@ export const german = {
   '/acoustics/': 'Die Tabellen zur Akustik zeigen, wie viel Schall Wände, Böden, Vorhänge und offene Fenster schlucken.',
   '/build-plans/': 'Wer eine Bauanleitung sucht, findet hier Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für '
     + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
-  '/build-plans/enclosure-types/': 'Der Vergleich zeigt neun Gehäusetypen für Lautsprecher im Schnitt, darunter '
-    + 'Bassreflex, Bandpass, gefaltetes Horn, W-Bin, Scoop und Tapped Horn.',
+  '/build-plans/enclosure-types/': 'Der Vergleich zeigt zwölf Gehäusetypen für Lautsprecher im Schnitt, darunter '
+    + 'Bassreflex, Bandpass, gefaltetes Horn, W-Bin, Scoop, Tapped Horn und Paraflex, jeden mit seinem Frequenzgang.',
   '/build-plans/measuring-sound/': 'So misst man den Frequenzgang eines Lautsprechers mit Mikrofon und freier Software.',
   '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
   '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
@@ -94,8 +94,8 @@ export const groups = [
         file: 'sdwa5-3d/docs/enclosures/README.md',
         name: 'Speaker enclosure types',
         title: 'Speaker enclosure types, cut open in 2D and 3D',
-        description: 'Nine speaker enclosures cut open, among them bass reflex, folded horn, W-bin, scoop and tapped '
-          + 'horn, with the way of the sound and what each is good at.',
+        description: 'Twelve speaker enclosures cut open, among them bass reflex, bandpass, folded horn, scoop, tapped '
+          + 'horn and Paraflex, with the frequency range of each.',
       },
       {
         path: '/build-plans/flexy-folded-horn-hybrid/',

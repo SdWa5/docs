@@ -69,7 +69,7 @@
 
     .text > * { grid-column: 2; margin-block: .5rem; }
     .text > .diagram { grid-column: 1 / -1; }
-    .text > h1 + p img { max-height: 26rem; }
+    .text > h1 + p img { max-width: min(100%, 35rem); }
 
     blockquote {
         margin: 1.5rem 0;
