@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- TODO: the level of the SKRAM for each number of open vents
+
 ## [0.55.0] - 2026-12-28
 
 ### Added
