@@ -10,8 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - TODO: drawing and list on the page about XDJ-RR modding that highlight each other
 - TODO: a section about the step sequencer and synthesizer of the website
-- TODO: horn foldings, with cuts and graphs of horns that are folded more or less often, maybe also of Paraflex, W-bin
-  and bandpass
+- TODO: what horn foldings and closed ports do to a box, with cuts and graphs, and where the docs show it
 - TODO: the level of the SKRAM for each number of open vents
 
 ### Changed
