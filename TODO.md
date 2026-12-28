@@ -137,14 +137,18 @@ Items marked `(internal)` are tracked outside this repository.
        three, two and one open vents, calculated like the level of the types on
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/). The graph shows no sizes, because
        the plan is Josh Ricci's (2026-12-28)
-    9. Later: add a section on horn foldings, with cuts of a folded horn, a folded horn hybrid and a tapped horn that are
-       folded zero, one, two, three times and more, and the graph of each (asked for by the owner, 2026-12-28). In a box
-       of the same depth every fold makes the way longer, and
-       [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
-       the low notes. What the bends do to the higher notes it does not know. The section goes to
-       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) or onto a page of its own. Maybe
-       with Paraflex, W-bin and bandpass as well (owner, 2026-12-28). The two lines of a Paraflex and the two horns of a
-       W-bin fold like a horn. A bandpass has no horn, so its row would show ports that are folded more or less often
+    9. Later: show what a single change does to a box, in two topics (asked for by the owner, 2026-12-28)
+       - **Horn foldings:** cuts of a folded horn, a folded horn hybrid and a tapped horn that are folded zero, one, two,
+         three times and more, with the graph of each. Maybe also Paraflex, W-bin and bandpass. The two lines of a
+         Paraflex and the two horns of a W-bin fold like a horn. A bandpass has no horn, so its row would show ports that
+         are folded more or less often. In a box of the same depth every fold makes the way longer, and
+         [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
+         the low notes. What the bends do to the higher notes it does not know
+       - **Closed ports:** how deep and how loud a box plays with more or fewer of its ports closed. The page on the types
+         has the range for three quarters closed, the [page of the SKRAM](https://sdwa5.org/docs/build-plans/skram/)
+         has a measurement, and item 17.8 would add its calculation
+       - (decision) The place: pages of their own, sections on
+         [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), or both with links between them
     10. Later: add a section about the step sequencer and synthesizer behind the 5 in the website's logo, once it is
         online (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a kick, what every
         control does to it, and which patterns are typical of free tekno. The sequencer is item 23 of the
