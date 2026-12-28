@@ -133,3 +133,7 @@ Items marked `(internal)` are tracked outside this repository.
     7. (proposal) Add isobaric and cardioid boxes to
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/). On YouTube the ten most seen
        videos named after each have 0.9 and 0.6 million views (counted on 2026-12-27)
+    8. (proposal) Show on the [page of the SKRAM](https://sdwa5.org/docs/build-plans/skram/) how loud one gets with four,
+       three, two and one open vents, calculated like the level of the types on
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/). The graph shows no sizes, because
+       the plan is Josh Ricci's (2026-12-28)
