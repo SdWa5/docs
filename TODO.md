@@ -143,3 +143,7 @@ Items marked `(internal)` are tracked outside this repository.
        [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
        the low notes. What the bends do to the higher notes it does not know. The section goes to
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) or onto a page of its own
+    10. Later: add a section about the step sequencer and synthesizer behind the 5 in the website's logo, once it is
+        online (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a kick, what every
+        control does to it, and which patterns are typical of free tekno. The sequencer is item 23 of the
+        [TODO of sdwa5-vps](https://github.com/SdWa5/vps/blob/main/docs/shopware/TODO.md)
