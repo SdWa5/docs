@@ -9,7 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - TODO: a section about the step sequencer and synthesizer of the website
-- TODO: horn foldings, with cuts and graphs of horns that are folded more or less often
+- TODO: horn foldings, with cuts and graphs of horns that are folded more or less often, maybe also of Paraflex, W-bin
+  and bandpass
 - TODO: the level of the SKRAM for each number of open vents
 
 ### Changed
