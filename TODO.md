@@ -149,3 +149,10 @@ Items marked `(internal)` are tracked outside this repository.
         online (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a kick, what every
         control does to it, and which patterns are typical of free tekno. The sequencer is item 23 of the
         [TODO of sdwa5-vps](https://github.com/SdWa5/vps/blob/main/docs/shopware/TODO.md)
+    11. Later: join drawing and list on the page about [XDJ-RR modding](https://sdwa5.org/docs/software/xdj-rr/mods/)
+        (asked for by the owner, 2026-12-28). Whoever points at one of the nine places in the drawing sees its rows
+        under "What you get" highlighted, and the other way round. The drawing is an `<img>` today, and nothing in one
+        reacts to the pointer. So the build has to print the SVG into the page and mark the rows with their number, and
+        `:has()` in `site.css` joins both without a script. A touch screen has no pointer, so each number also becomes a
+        link to its other part. The drawing comes from
+        [`unit.svg.twig`](https://github.com/SdWa5/xdj-rr/blob/main/templates/docs/unit.svg.twig)
