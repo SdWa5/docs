@@ -142,7 +142,9 @@ Items marked `(internal)` are tracked outside this repository.
        of the same depth every fold makes the way longer, and
        [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
        the low notes. What the bends do to the higher notes it does not know. The section goes to
-       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) or onto a page of its own
+       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) or onto a page of its own. Maybe
+       with Paraflex, W-bin and bandpass as well (owner, 2026-12-28). The two lines of a Paraflex and the two horns of a
+       W-bin fold like a horn. A bandpass has no horn, so its row would show ports that are folded more or less often
     10. Later: add a section about the step sequencer and synthesizer behind the 5 in the website's logo, once it is
         online (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a kick, what every
         control does to it, and which patterns are typical of free tekno. The sequencer is item 23 of the
