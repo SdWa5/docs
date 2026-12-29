@@ -143,9 +143,9 @@ Items marked `(internal)` are tracked outside this repository.
          has a measurement, and item 17.8 would add its calculation
        - (decision) The place: pages of their own, sections on
          [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), or both with links between them
-    10. Later: add a section about the step sequencer and synthesizer behind the 5 in the website's logo, once it is
-        online (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a kick, what every
-        control does to it, and which patterns are typical of free tekno. How the sequencer works is under
+    10. Later: add a section about the step sequencer and synthesizer behind the speaker beside the website's logo,
+        online since 2026-12-29 (asked for by the owner, 2026-12-28). It can explain how one falling tone becomes a
+        kick, what every control does to it, and which patterns are typical of free tekno. How it works is under
         [The kicking 5](https://github.com/SdWa5/vps/blob/main/docs/shopware/theme.md#the-kicking-5) in sdwa5-vps
     11. Later: join drawing and list on the page about [XDJ-RR modding](https://sdwa5.org/docs/software/xdj-rr/mods/)
         (asked for by the owner, 2026-12-28). Whoever points at one of the nine places in the drawing sees its rows
