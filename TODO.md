@@ -154,3 +154,9 @@ Items marked `(internal)` are tracked outside this repository.
         `:has()` in `site.css` joins both without a script. A touch screen has no pointer, so each number also becomes a
         link to its other part. The drawing comes from
         [`unit.svg.twig`](https://github.com/SdWa5/xdj-rr/blob/main/templates/docs/unit.svg.twig)
+    12. (proposal) Name the net volume and the tuning on the page of every speaker, as
+        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/#how-the-levels-are-calculated)
+        does for every type. So far only the page of the RS660 names the volume of a chamber, and only the one of the
+        SKRAM a tuning. The data of the cuts in
+        [`tools/enclosures/cabinets/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/cabinets) give the air.
+        The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29)

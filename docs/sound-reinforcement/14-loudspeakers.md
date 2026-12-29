@@ -108,7 +108,7 @@ and the sound from the back wraps around. An enclosure separates the two. Enclos
 direct radiator lets the cone radiate straight into the air from the front of a box. A bandpass box hides the cone in
 chambers and radiates through ports only. A horn-loaded box couples the cone to the air through a horn. A hybrid
 combines two of these in one box. [Speaker enclosure types](../../sdwa5-3d/docs/enclosures/README.md) shows twelve types
-cut open, each with the frequency range of an example.
+cut open, each with the volume, the tuning and the frequency range of an example.
 
 ### Direct radiators
 
