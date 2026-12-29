@@ -9,7 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - `docs/sound-reinforcement/14-loudspeakers.md`: the page on enclosure types names volume and tuning, too
-- `TODO.md`: item 17.12 proposes them for the page of every speaker
+- `TODO.md`: item 17.12 proposes them for the page of every speaker, and item 17.10 says that the step sequencer is
+  online
 
 ## [0.56.0] - 2026-12-29
 
