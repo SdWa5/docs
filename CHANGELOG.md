@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - TODO: the banana for scale stands in one picture of a speaker's page only
+- TODO: the section about the website's sequencer links to its description in `sdwa5-vps`
 
 ## [0.55.0] - 2026-12-28
 
