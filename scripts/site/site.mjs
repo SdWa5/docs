@@ -9,7 +9,7 @@ import { renderFile, repoRoot, sourceFiles, textOf } from './render.mjs';
 
 const { escapeHtml } = new MarkdownIt().utils;
 const handbook = '/sound-reinforcement/';
-const rigSource = 'sdwa5-dsp/docs';
+export const rigSource = 'sdwa5-dsp/docs';
 const pictures = ['.png', '.jpg', '.jpeg', '.webp', '.svg'];
 const downloads = ['.pdf', '.glb', '.blend', '.stl', '.obj', '.x', '.fcstd', '.xlsx', '.csv'];
 
@@ -135,6 +135,27 @@ export const withTwins = (html, exists) =>
     exists(decodeURI(`${name}-light${ext}`))
       ? `<img class="dark-only" ${attributes}><img class="light-only" ${attributes.replace(ext, `-light${ext}`)}>`
       : image);
+
+/**
+ * Writes the size of each picture into the page. Without it the page grows while the pictures load, and a link to a
+ * heading ends somewhere above it. `sizes` maps the address of a picture to its width and height.
+ */
+export const withSizes = (html, page, sizes) =>
+  html.replace(/<img (?=[^>]*?src="([^"]+)")/g, (image, source) => {
+    const size = sizes.get(decodeURI(new URL(source, origin + page).href.slice(origin.length)));
+    return size ? `<img width="${size[0]}" height="${size[1]}" ` : image;
+  });
+
+/**
+ * Gives the pictures that open a page one place. site.css shows the chosen one large and the others small beside or
+ * below it. Firefox would remember the choice when the page is loaded again, so autocomplete is off.
+ */
+export const withSlides = html =>
+  html.replace(/(<\/h1>\n)<p>((?:<img [^>]*>\s*){2,})<\/p>/, (_, heading, pictures) =>
+    `${heading}<div class="slides" role="radiogroup" aria-label="Pictures">\n${pictures.match(/<img [^>]*>/g)
+      .map((picture, at) =>
+        `<label><input type="radio" name="picture" autocomplete="off"${at ? '' : ' checked'}>${picture}</label>`)
+      .join('\n')}\n</div>`);
 
 /** Cards for pages, each with its picture when it has one and with links to the pages below it. */
 function cards(pages, heading) {
@@ -311,7 +332,7 @@ export function buildSite({ repo = repoRoot, diagram }) {
     const { repository } = origins(repo, page.file);
     add(page, {
       side: sideMenu(page),
-      main: page.body + pager(page),
+      main: withSlides(page.body) + pager(page),
       notes: [
         link(github(repo, page.file), 'Source on GitHub'),
         link(`https://github.com/SdWa5/${repository.name}/blob/main/${repository.licenceFile}`,

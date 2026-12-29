@@ -4,8 +4,8 @@
 // Usage: node build-site.mjs OUT
 // The sibling repositories have to be cloned (.github/scripts/clone-siblings.sh). Chromium draws the Mermaid diagrams
 // here, so the pages hold finished SVGs. It also draws an SVG that opens a page once more as a picture for the preview
-// of a link. CHROME names the browser binary as in build.mjs. ImageMagick's `convert` makes the pictures small. A
-// diagram that does not render and a page of the shop that does not answer end the run. The pages of SdWa5/dsp below
+// of a link. CHROME names the browser binary as in build.mjs. ImageMagick makes the pictures small and measures them.
+// A diagram that does not render and a page of the shop that does not answer end the run. The pages of SdWa5/dsp below
 // /dsp/ are in the search index but not in OUT, because the server takes them from their repository.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,8 +14,8 @@ import { gunzipSync } from 'node:zlib';
 import * as pagefind from 'pagefind';
 import { chromium } from 'playwright-core';
 import { german, origin } from './catalog.mjs';
-import { here } from './render.mjs';
-import { buildSite, outputPath } from './site.mjs';
+import { here, repoRoot } from './render.mjs';
+import { buildSite, outputPath, rigSource, withSizes } from './site.mjs';
 
 const out = process.argv[2];
 if (!out) {
@@ -62,17 +62,29 @@ function target(name) {
 
 const drawn = svgs.values();
 const site = buildSite({ diagram: () => `<figure class="diagram">${drawn.next().value}</figure>\n` });
-site.pages.forEach((html, address) => fs.writeFileSync(target(outputPath(address)), html));
 fs.writeFileSync(target('sitemap.xml'), site.sitemap);
+const sizes = new Map();
+const measure = (address, file) => {
+  const drawing = address.endsWith('.svg') && fs.readFileSync(file, 'utf8')
+    .match(/<svg[^>]*? width="([\d.]+)"[^>]*? height="([\d.]+)"/);
+  if (drawing) sizes.set(address, drawing.slice(1).map(Math.round));
+  if (address.endsWith('.webp')) {
+    sizes.set(address, execFileSync('identify', ['-format', '%w %h', file]).toString().split(' '));
+  }
+};
 site.copies.forEach((source, address) => {
+  const file = target(outputPath(address));
   if (address.endsWith('.webp')) {
     const input = pictures.get(address);
-    execFileSync('convert', [input ? 'png:-' : source, '-resize', '1600x>', '-quality', '85',
-      target(outputPath(address))], { input });
+    execFileSync('convert', [input ? 'png:-' : source, '-resize', '1600x>', '-quality', '85', file], { input });
   } else {
-    fs.copyFileSync(source, target(outputPath(address)));
+    fs.copyFileSync(source, file);
   }
+  measure(address, file);
 });
+const rig = path.join(repoRoot, rigSource);
+fs.readdirSync(rig, { recursive: true }).forEach(name => measure(`/dsp/${name}`, path.join(rig, name)));
+site.pages.forEach((html, address) => fs.writeFileSync(target(outputPath(address)), withSizes(html, address, sizes)));
 
 const packages = path.join(here, 'node_modules');
 fs.copyFileSync(path.join(here, 'site.css'), target('site.css'));

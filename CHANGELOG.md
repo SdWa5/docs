@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-29
+
 ### Added
 
 - TODO: drawing and list on the page about XDJ-RR modding that highlight each other
@@ -17,6 +19,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - TODO: the banana for scale stands in one picture of a speaker's page only
 - TODO: the section about the website's sequencer links to its description in `sdwa5-vps`
+- Build plans: each speaker's page shows it cut open, and only its last picture has the banana for scale
+- `scripts/site/`: the pictures that open a page share one place, and a click on a small one shows it large
+- `scripts/site/`: a page names the size of its pictures, so a link to a heading ends at that heading
+- `README.md`: names the script behind the graphs on measuring a cabinet
+
+### Removed
+
+- TODO: items 17.1 to 17.3, cuts, banana and cut plan on the pages of the speakers
 
 ## [0.55.0] - 2026-12-28
 
