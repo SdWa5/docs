@@ -68,10 +68,13 @@ See [`docs/`](docs/) for:
   Each curve has a number that leads to its name and its pink noise average below the plot, and identical curves share
   one. Tests check their order, fit and averages; the page's tables and source descriptions identify measurements and
   estimates.
+- **Measuring.** [`scripts/measuring/draw.py`](scripts/measuring/draw.py) draws the graphs of
+  [Measuring the sound of a cabinet](docs/measuring-sound.md).
 - **Docs site.** [`scripts/site/`](scripts/site/) builds [sdwa5.org/docs](https://sdwa5.org/docs/) and the PDF of
   [Sound reinforcement](docs/sound-reinforcement.md). The pages have no header and no menu of their own, because the
   shop puts its own around them. [`catalog.mjs`](scripts/site/catalog.mjs) names the text behind
-  each page, its title and its description, so a new page is one entry there. A picture with a twin on a light ground
+  each page, its title and its description, so a new page is one entry there. Several pictures that open a text share
+  one place, where a click on a small one shows it large. A picture with a twin on a light ground
   beside it, `<name>-light`, shows that one in light mode, also a graph that a text takes from
   `https://sdwa5.org/docs/dsp/`, and `drawings` in the catalogue lets dark mode turn the graphs of a page around. The
   tests run without a browser and check that every page, formula and diagram is there and that every link inside the

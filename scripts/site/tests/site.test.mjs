@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { german, leftOut, origin } from '../catalog.mjs';
 import { here, renderFile, renderHtml, repoRoot } from '../render.mjs';
-import { buildSite, linkResolver, outputPath, relative, withTwins } from '../site.mjs';
+import { buildSite, linkResolver, outputPath, relative, withSizes, withTwins } from '../site.mjs';
 
 const diagrams = [];
 const { pages, copies, searchable, sitemap } = buildSite({
@@ -154,6 +154,19 @@ test('a cabinet comes on a dark and on a light ground, and a graph once', () => 
     4);
 });
 
+test('the pictures that open a speaker page share one place, and only there lies the banana for scale', () => {
+  const choices = [...pages.values()].filter(html => html.includes('class="slides"')).map(html =>
+    [...html.matchAll(/<label><input type="radio" name="picture" autocomplete="off"( checked)?>\s*<img class="dark-only" src="([^"]+)"/g)]
+      .map(([, checked = '', picture]) => picture + checked));
+  assert.equal(choices.length, 7);
+  for (const pictures of choices) {
+    assert.equal(pictures[0], 'preview-closed.webp checked');
+    assert.equal(pictures.at(-1), 'preview-scale.webp');
+    assert.equal(pictures.filter(picture => picture.endsWith('checked')).length, 1);
+  }
+  assert.equal(count(all, /preview-scale\.webp/g), choices.length);
+});
+
 test('the preview of a link has a picture that chat apps show', () => {
   const previews = [...all.matchAll(/<meta property="og:image" content="([^"]+)">/g)].map(([, address]) => address);
   assert.ok(previews.length > 9);
@@ -171,6 +184,15 @@ test('a picture comes twice when it has a twin on a light ground', () => {
   assert.equal(twice('<img src="/dsp/speakers/box.svg" alt="">'), '<img class="dark-only" src="/dsp/speakers/box.svg"'
     + ' alt=""><img class="light-only" src="/dsp/speakers/box-light.svg" alt="">');
   assert.equal(twice('<img src="/a/own.webp" alt="">'), '<img src="/a/own.webp" alt="">');
+});
+
+test('a picture names its size, so the page does not grow while it loads', () => {
+  const sizes = new Map([['/a/my box.webp', ['1200', '900']], ['/plan.svg', [520, 378]]]);
+  const sized = html => withSizes(html, '/a/b/', sizes);
+  assert.equal(sized('<img class="dark-only" src="../my%20box.webp" alt="">'),
+    '<img width="1200" height="900" class="dark-only" src="../my%20box.webp" alt="">');
+  assert.equal(sized('<img src="../../plan.svg" alt="">'), '<img width="520" height="378" src="../../plan.svg" alt="">');
+  assert.equal(sized('<img src="https://example.org/plan.svg" alt="">'), '<img src="https://example.org/plan.svg" alt="">');
 });
 
 test('a link becomes a page, a copy next to the page or an address on GitHub', t => {

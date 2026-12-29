@@ -112,12 +112,6 @@ Items marked `(internal)` are tracked outside this repository.
 16. Put the PDFs that [docs/merch.md](docs/merch.md) names next to it, so they can be downloaded (proposal)
 17. Docs site on sdwa5.org, requested by the owner on 2026-12-25. The layout comes from [scripts/site/](scripts/site/),
     the text of the build plan pages from `published/` and `standalone/` in sdwa5-3d
-    1. Show each of the seven speakers cut open on its own page, in 2D and in 3D like the types on
-       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), drawn from its plan or its CAD
-       model (2026-12-27)
-    2. Show the banana for scale in one picture only, in a slider beside the main one on the page of a speaker. The
-       overview and the main picture go without it (decided by the owner, 2026-12-28)
-    3. Join build plan and cut plan in one section of the Flexy's page (2026-12-27)
     4. Later: add simulated patterns of radiation and pressure to the types (2026-12-26). Every type is a data file in
        [`tools/enclosures/types/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/types) that a simulation can
        read. The tools and the inputs are in "Simulation baseline" of the

@@ -195,6 +195,21 @@
         mix-blend-mode: var(--graph-blend);
     }
 
+    /* The pictures that open a page share one place: the chosen one stands large, and a click on a small one swaps. */
+    .slides { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; max-width: 35rem; }
+    .slides label { position: relative; margin: 0; cursor: pointer; }
+    .slides label:has(:checked) { grid-area: 1 / 1 / 2 / -1; cursor: auto; }
+    .slides label:not(:has(:checked)):hover img { outline: 2px solid var(--green); }
+    .slides label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+    .slides input { position: absolute; opacity: 0; }
+    .slides img { width: 100%; aspect-ratio: 4 / 3; }
+
+    /* A wide screen has room for the small ones beside it. */
+    @media (min-width: 62rem) {
+        .slides { grid-template-columns: minmax(0, 35rem) 8.5rem; grid-template-rows: repeat(3, auto) 1fr; max-width: none; }
+        .slides label:has(:checked) { grid-area: 1 / 1 / -1 / 2; }
+    }
+
     .links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0; padding: 0; list-style: none; }
     .links + p { margin: .8rem 0 0; color: var(--mute); }
 
