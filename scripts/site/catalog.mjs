@@ -33,6 +33,7 @@ export const german = {
     + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
   '/build-plans/enclosure-types/': 'Der Vergleich zeigt zwölf Gehäusetypen für Lautsprecher im Schnitt, darunter '
     + 'Bassreflex, Bandpass, gefaltetes Horn, W-Bin, Scoop, Tapped Horn und Paraflex, jeden mit seinem Frequenzgang.',
+  '/build-plans/more-plans/': 'Diese Seiten haben Baupläne für PA-Lautsprecher, Subwoofer, Hörner und Tops.',
   '/build-plans/measuring-sound/': 'So misst man den Frequenzgang eines Lautsprechers mit Mikrofon und freier Software.',
   '/build-plans/scale-models/': 'So entsteht aus dem 3D-Modell eines Lautsprechers ein kleines Modell zum Drucken.',
   '/dsp/overview.html': 'Hier steht, wie unsere Anlage eingestellt, verkabelt und gemessen ist.',
@@ -152,6 +153,14 @@ export const groups = [
         title: 'Community RS660: 3D model of the three-way top',
         description: 'Blender and GLB model of the Community RS660 from 1995, a three-way trapezoid top, drawn from '
           + 'its data sheet.',
+      },
+      {
+        path: '/build-plans/more-plans/',
+        file: 'docs/speaker-plans.md',
+        name: 'Speaker plans by others',
+        title: 'Free speaker plans: sites for subs, horns and tops',
+        description: 'Ten sites with plans for PA speakers, from Speakerplans and FreeSpeakerPlans to Hornplans and '
+          + 'Sound Agency, with what each of them holds.',
       },
       {
         path: '/build-plans/measuring-sound/',
