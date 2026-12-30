@@ -178,7 +178,12 @@ Items marked `(internal)` are tracked outside this repository.
         plans and in Speaker Simulator 5, each as a 3D model of its own (asked for by the owner, 2026-12-30). First
         choose a few cabinets and ask their designers, because the terms differ. Hornplans forbids commercial use without
         permission. FreeSpeakerPlans allows copies of most of its material, and leaves it to the reader to find out whose
-        plan is restricted. A model is a spec and a mesh in [SdWa5/3d](https://github.com/SdWa5/3d)
+        plan is restricted. A model is a spec and a mesh in [SdWa5/3d](https://github.com/SdWa5/3d).
+        Maybe the Othorn, the Gjallerhorn and the
+        [Skhorn](https://www.diyaudio.com/community/goto/post?id=4974775) first (owner, 2026-12-30). All three are
+        Josh Ricci's, like the SKRAM, so one question to him covers them
+        ([SPEC-19](https://github.com/SdWa5/3d/blob/main/TODO.md)). (proposal) Until he answers, a page can hold words,
+        the type of box and links, and no plan, cut or model
     14. (proposal) Fill what the pages of the seven speakers lack (looked at on 2026-12-30). None has a photo of a real
         cabinet, its weight or its power, and no text links [Speaker Simulator 5](https://3d.sdwa5.org/). The pages of
         the Achenbach 18 and the Eighteen Sound 2-way lack our filters. The pages of the Fighter horn and the Eighteen
