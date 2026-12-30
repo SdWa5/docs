@@ -6,8 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.57.0] - 2026-12-30
+
+### Added
+
+- `scripts/site/catalog.mjs`: a card for Speaker Simulator 5, the 3D builder at `3d.sdwa5.org`, first below Software
+
 ### Changed
 
+- `scripts/site/`: the place at the top of a speaker's page holds every picture of the page. Each small one keeps its
+  place, and the large one has its name below it
 - `docs/sound-reinforcement/14-loudspeakers.md`: the page on enclosure types names volume and tuning, too
 - `TODO.md`: item 17.12 proposes them for the page of every speaker, and item 17.10 says that the step sequencer is
   online

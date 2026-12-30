@@ -122,7 +122,7 @@ test('a page below another one is named there, or has a card of its own', () => 
 
 test('cards stand in the order of the catalog, also those that lead to another site', () => {
   const names = [...pages.get('/software/').matchAll(/<h2><a [^>]*>(.*?)<\/a>/g)].map(([, name]) => name);
-  assert.deepEqual(names.slice(0, 3), ['DSP editor for the t.racks 8x8', 'USB stick and playlist tool', 'XDJ-RR modding']);
+  assert.deepEqual(names.slice(0, 3), ['Speaker Simulator 5', 'DSP editor for the t.racks 8x8', 'USB stick and playlist tool']);
   assert.equal(names.at(-2), 'DJ gear service app');
 });
 
@@ -149,22 +149,31 @@ test('a cabinet comes on a dark and on a light ground, and a graph once', () => 
         + `<img class="light-only" src="${light}" alt="\\1" loading="lazy">`), `${page}: ${address}`);
     }
   }
-  assert.equal(count(all, /<img [^>]*\.webp"/g), 2 * (2 * opening.size + pictures.length) + 4);
+  const shown = kind => count(all, new RegExp(`<img ${kind}[^>]*\\.webp"`, 'g'));
+  assert.equal(shown('class="dark-only" '), shown('class="light-only" '));
+  assert.equal(shown(''), 2 * shown('class="dark-only" ') + 4);
   assert.equal(count(pages.get('/acoustics/'), /<img src="[^"]+\.webp" alt="[^"]+" class="graph" loading="lazy">/g),
     4);
 });
 
-test('the pictures that open a speaker page share one place, and only there lies the banana for scale', () => {
-  const choices = [...pages.values()].filter(html => html.includes('class="slides"')).map(html =>
-    [...html.matchAll(/<label><input type="radio" name="picture" autocomplete="off"( checked)?>\s*<img class="dark-only" src="([^"]+)"/g)]
-      .map(([, checked = '', picture]) => picture + checked));
-  assert.equal(choices.length, 7);
-  for (const pictures of choices) {
-    assert.equal(pictures[0], 'preview-closed.webp checked');
-    assert.equal(pictures.at(-1), 'preview-scale.webp');
-    assert.equal(pictures.filter(picture => picture.endsWith('checked')).length, 1);
+test('the place at the top of a speaker page holds every picture of the page, and only there lies the banana for scale', () => {
+  const speakers = [...pages.values()].filter(html => html.includes('class="slides"'));
+  assert.equal(speakers.length, 7);
+  for (const html of speakers) {
+    const [slides, text] = html.split('<div class="slides"')[1].split('\n</div>');
+    const choices = [...slides.matchAll(/<label><input type="radio" name="picture" autocomplete="off"( checked)?>(.*?)<\/label><figure>(.*?)<figcaption aria-hidden="true">(.*?)<\/figcaption><\/figure>/g)];
+    const pictures = part => [...part.matchAll(/<img [^>]*\bsrc="([^"]+)" alt="([^"]+)"/g)];
+    assert.ok(choices[0][1] && choices[0][2].includes('src="preview-closed.webp"'));
+    assert.equal(count(slides, / checked>/g), 1);
+    for (const [, , small, large, name] of choices) {
+      assert.equal(small, large);
+      assert.ok(pictures(small).every(([, , description]) => description === name), name);
+    }
+    // A picture in the text needs no click, so it stays there.
+    const chosen = choices.flatMap(([, , small]) => pictures(small).map(([, source]) => source));
+    assert.deepEqual(chosen.filter(source => !source.startsWith('preview-')), pictures(text).map(([, source]) => source));
+    assert.ok(!text.includes('preview-scale'));
   }
-  assert.equal(count(all, /preview-scale\.webp/g), choices.length);
 });
 
 test('the preview of a link has a picture that chat apps show', () => {

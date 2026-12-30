@@ -43,8 +43,8 @@ export const german = {
   '/dsp/stack.html': 'Hier stehen die Einstellungen der Anlage mit Pegel, Delay, Trennfrequenz, Filter, EQ und Limiter '
     + 'für jede Lautsprechergruppe.',
   '/dsp/measurements.html': 'Hier stehen die Messungen an Lautsprechern, Prozessor und Anlage.',
-  '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, dazu Mods für den Pioneer XDJ-RR und '
-    + 'ein Werkzeug für bootfähige USB-Sticks und Playlists.',
+  '/software/': 'Hier steht unsere freie Software für Sound Systems und Vereine, darunter ein 3D-Baukasten für '
+    + 'Boxenwände, dazu Mods für den Pioneer XDJ-RR und ein Werkzeug für bootfähige USB-Sticks und Playlists.',
   '/association/': 'Hier stehen die Statuten des Vereins und der Weg zur Mitgliedschaft.',
 };
 
@@ -183,9 +183,15 @@ export const groups = [
     path: '/software/',
     name: 'Software',
     title: 'Free software for sound systems and associations',
-    description: 'An editor for the t.racks DSP 8x8, a tool for USB sticks and playlists, mods for the Pioneer '
-      + 'XDJ-RR, two Dolibarr modules and a DJ gear service app, all free.',
+    description: 'A 3D builder for speaker walls, an editor for the t.racks DSP 8x8, a tool for USB sticks and '
+      + 'playlists, mods for the Pioneer XDJ-RR and more, all free.',
     pages: [
+      {
+        path: 'https://3d.sdwa5.org/',
+        name: 'Speaker Simulator 5',
+        description: 'Build your own speaker wall in the browser, in 3D and with real speakers to scale. It opens our '
+          + 'rigs and shows what floats or overlaps.',
+      },
       {
         path: '/software/dsp-editor/',
         file: 'sdwa5-dsp/README.md',

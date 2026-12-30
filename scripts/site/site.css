@@ -195,19 +195,24 @@
         mix-blend-mode: var(--graph-blend);
     }
 
-    /* The pictures that open a page share one place: the chosen one stands large, and a click on a small one swaps. */
-    .slides { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; max-width: 35rem; }
+    /* The pictures of a page share one place: a click on a small one shows it large, and each keeps its place in the row. */
+    .slides { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; max-width: 35rem; }
     .slides label { position: relative; margin: 0; cursor: pointer; }
-    .slides label:has(:checked) { grid-area: 1 / 1 / 2 / -1; cursor: auto; }
-    .slides label:not(:has(:checked)):hover img { outline: 2px solid var(--green); }
-    .slides label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+    .slides label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 4px; }
     .slides input { position: absolute; opacity: 0; }
-    .slides img { width: 100%; aspect-ratio: 4 / 3; }
+    .slides img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+    .slides label img { outline: 1px solid var(--line); }
+    .slides label:hover img, .slides :checked ~ img { outline: 2px solid var(--green); }
+    .slides figure { display: none; grid-area: 1 / 1 / 2 / -1; margin: 0; }
+    .slides :has(:checked) + figure { display: block; }
+    /* Two lines, so a long one does not push the small pictures down. */
+    .slides figcaption { min-height: 2lh; margin-top: .3rem; color: var(--mute); font-size: .875rem; text-align: center; }
 
     /* A wide screen has room for the small ones beside it. */
     @media (min-width: 62rem) {
-        .slides { grid-template-columns: minmax(0, 35rem) 8.5rem; grid-template-rows: repeat(3, auto) 1fr; max-width: none; }
-        .slides label:has(:checked) { grid-area: 1 / 1 / -1 / 2; }
+        .slides { grid-template-columns: minmax(0, 35rem) repeat(3, 6.5rem); grid-template-rows: repeat(5, auto) 1fr; max-width: none; }
+        .slides figure { grid-area: 1 / 1 / -1 / 2; }
+        .slides figcaption { min-height: 0; }
     }
 
     .links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0; padding: 0; list-style: none; }
