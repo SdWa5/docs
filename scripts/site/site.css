@@ -12,6 +12,7 @@
     --green: var(--sdwa5-green-text-immutable, #1fe51f);
     --link: var(--sdwa5-red-text-immutable, #ff4f4a);
     --display: "Space Grotesk", system-ui, sans-serif;
+    --side: #0b0b12;
     --dark-only: block;
     --light-only: none;
     --graph-filter: invert(1) hue-rotate(180deg);
@@ -27,6 +28,7 @@
 
     /* Light mode is there in the shop only, where its switch or, untouched, the computer asks for it. */
     :root[data-theme="light"] div& {
+        --side: var(--surface);
         --dark-only: none;
         --light-only: block;
         --graph-filter: none;
@@ -35,6 +37,7 @@
 
     @media (prefers-color-scheme: light) {
         :root:not([data-theme="dark"]) div& {
+            --side: var(--surface);
             --dark-only: none;
             --light-only: block;
             --graph-filter: none;
@@ -109,7 +112,7 @@
     .diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; filter: var(--graph-filter); }
 
     /* The menu beside a text. */
-    .side { padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); font-size: .95rem; }
+    .side { padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--side); font-size: .95rem; }
     .side summary { font: 700 1rem var(--display); cursor: pointer; }
     .side ul { margin: .5rem 0 0; padding: 0; list-style: none; line-height: 1.4; }
     .side li { margin: .45rem 0; }
