@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `TODO.md`: item 11.1, figures for the sound handbook and its gaps to the measurements of the projects, first
+
 ## [0.58.0] - 2026-12-30
 
 ### Added
