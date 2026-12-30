@@ -147,14 +147,15 @@ export const withSizes = (html, page, sizes) =>
   });
 
 /**
- * Gives the pictures that open a page one place. site.css shows the chosen one large and the others small beside or
- * below it. Firefox would remember the choice when the page is loaded again, so autocomplete is off.
+ * Gives all pictures of a page that opens with several of them one place at its top. Those of the text stay there as
+ * well. site.css shows all of them small, and the chosen one also large with the line that says what it is. Firefox
+ * would remember the choice when the page is loaded again, so autocomplete is off.
  */
 export const withSlides = html =>
-  html.replace(/(<\/h1>\n)<p>((?:<img [^>]*>\s*){2,})<\/p>/, (_, heading, pictures) =>
-    `${heading}<div class="slides" role="radiogroup" aria-label="Pictures">\n${pictures.match(/<img [^>]*>/g)
-      .map((picture, at) =>
-        `<label><input type="radio" name="picture" autocomplete="off"${at ? '' : ' checked'}>${picture}</label>`)
+  html.replace(/(<\/h1>\n)<p>(?:<img [^>]*>\s*){2,}<\/p>/, (_, heading) =>
+    `${heading}<div class="slides" role="radiogroup" aria-label="Pictures">\n${html.match(/<img [^>]*>/g)
+      .map((picture, at) => `<label><input type="radio" name="picture" autocomplete="off"${at ? '' : ' checked'}>${picture}</label>`
+        + `<figure>${picture}<figcaption aria-hidden="true">${picture.match(/alt="([^"]*)"/)[1]}</figcaption></figure>`)
       .join('\n')}\n</div>`);
 
 /** Cards for pages, each with its picture when it has one and with links to the pages below it. */
