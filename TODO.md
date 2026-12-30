@@ -73,12 +73,21 @@ Items marked `(internal)` are tracked outside this repository.
     4. Step two connects the UI to Dolibarr via REST, building on the Dolibarr module that extends the REST
        endpoints, which is already in development.
 11. Sound reinforcement, pass 2, for [docs/sound-reinforcement.md](docs/sound-reinforcement.md)
-    1. Read the whole pass-1 draft first and note per chapter what is wrong, missing, too long or unclear.
+    1. **High priority: give the draft its figures, before anybody reads it.** Requested by the owner on 2026-12-30.
+       The 20 chapters have ca. 57,000 words and one picture, the one in chapter 16.
+        1. List per chapter where a figure is missing, and whether it exists already. There are four plots on the
+           [acoustics page](docs/acoustics.md), the set-up and the impedance curve in `docs/assets/measuring/`, 76
+           drawings of enclosures and crossovers in `docs/enclosures/` of `sdwa5-3d`, and 34 measured graphs in
+           `docs/speakers/` and 11 routing drawings in `docs/routing/` of `sdwa5-dsp`.
+        2. Use an existing one from where it lies, never as a copy, and generate the missing ones in the style of
+           [scripts/acoustics/plots.py](scripts/acoustics/plots.py).
+        3. Compare the draft with what the projects know about measuring, and close the gaps in both directions:
+           [Measuring the sound of a cabinet](docs/measuring-sound.md), `docs/measurements.md`, `docs/method.md` and
+           the logic of `sdwa5-dsp:measure` in `sdwa5-dsp`, and `docs/measuring.md` and the simulations in `sdwa5-3d`.
+    2. Then read the whole pass-1 draft and note per chapter what is wrong, missing, too long or unclear.
        The steps below start after that, with the notes folded in.
-    2. Per chapter, check every item of its *To verify in pass 2* list against the primary source, correct the
+    3. Per chapter, check every item of its *To verify in pass 2* list against the primary source, correct the
        text where needed, and remove the chapter's draft banner.
-    3. Add generated figures where the numbers carry the argument, in the style of
-       [scripts/acoustics/plots.py](scripts/acoustics/plots.py).
     4. Build an EPUB edition. The PDF is built by
        [scripts/site/](scripts/site/).
     5. Write a formula collection (Formelsammlung), a version of the whole book that is as short as possible,
