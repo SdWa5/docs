@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.58.1] - 2026-12-30
+
 ### Added
 
 - `TODO.md`: item 11.1, figures for the sound handbook and its gaps to the measurements of the projects, first
@@ -16,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: the number of folds in the speaker designer, in item 17.9
 - `TODO.md`: the compression of the horns on the pages of the speakers, in item 17.12
 - `npm run check` in `scripts/site/`: compares the marks of the table with the pages, on every push
+
+### Changed
+
+- `scripts/site/site.css`: the menu beside a text has a darker ground in dark mode
+- `TODO.md`: the compression of the Flexy in item 17.12, with its driver and the frame of the lid
 
 ## [0.58.0] - 2026-12-30
 

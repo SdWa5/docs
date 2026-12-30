@@ -181,8 +181,9 @@ Items marked `(internal)` are tracked outside this repository.
         The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29). The compression of a horn can
         stand beside them (asked for by the owner, 2026-12-30): at every place of the gap in front of the cone the
         area of the cone whose air already has to pass there, divided by the opening to the wall opposite, and the highest
-        value counts. The Flexy with the 18NLW9601 has 2.5 : 1 at rest and 2.6 : 1 with the cone 14 mm out, from its
-        drawing. Then measure the gap of a real one. (decision) Whether the ratio of the SKRAM may be shown, because it
+        value counts. The Flexy with the 18NLW9601 has 3.2 : 1 at rest and 3.8 : 1 with the cone 14 mm out, from its
+        plan, with the driver mounted from the horn and the frame of the lid. Then measure the gap of a real
+        one. (decision) Whether the ratio of the SKRAM may be shown, because it
         comes from the same plan
     13. Later: show cabinets from the [plans of others](https://sdwa5.org/docs/build-plans/more-plans/) among our build
         plans and in Speaker Simulator 5, each as a 3D model of its own (asked for by the owner, 2026-12-30). First
