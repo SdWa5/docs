@@ -178,7 +178,10 @@ Items marked `(internal)` are tracked outside this repository.
         does for every type. So far only the page of the RS660 names the volume of a chamber, and only the one of the
         SKRAM a tuning. The data of the cuts in
         [`tools/enclosures/cabinets/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/cabinets) give the air.
-        The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29)
+        The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29). The compression of a horn can
+        stand beside them (asked for by the owner, 2026-12-30): the area of the cone divided by the narrowest place of
+        the throat. Calculated from its drawing, the Flexy has about 2.9 : 1 with the 18NLW9601. (decision) Whether the
+        ratio of the SKRAM may be shown, because it comes from the same plan
     13. Later: show cabinets from the [plans of others](https://sdwa5.org/docs/build-plans/more-plans/) among our build
         plans and in Speaker Simulator 5, each as a 3D model of its own (asked for by the owner, 2026-12-30). First
         choose a few cabinets and ask their designers, because the terms differ. Hornplans forbids commercial use without
