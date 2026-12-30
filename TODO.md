@@ -138,6 +138,11 @@ Items marked `(internal)` are tracked outside this repository.
          are folded more or less often. In a box of the same depth every fold makes the way longer, and
          [`response.py`](https://github.com/SdWa5/3d/blob/main/tools/enclosures/response.py) calculates what that does to
          the low notes. What the bends do to the higher notes it does not know
+       - **Extreme examples** beside them (asked for by the owner, 2026-12-30): some models of the Paraflex, Josh Ricci's
+         horns [Othorn](https://www.diyaudio.com/community/threads/the-othorn-tapped-horn.193418/latest) and
+         [Gjallerhorn](https://www.diyaudio.com/community/threads/gjallerhorn.189784/post-2590708), and the round ones of
+         InLowSound, the [spiral](https://inlowsound.weebly.com/spiral-bass-horn.html) and the
+         [crescent](https://inlowsound.weebly.com/diy-60-hz-crescent-horn.html). A cut of somebody's plan needs their yes
        - **Closed ports:** how deep and how loud a box plays with more or fewer of its ports closed. The page on the types
          has the range for three quarters closed, the [page of the SKRAM](https://sdwa5.org/docs/build-plans/skram/)
          has a measurement, and item 17.8 would add its calculation
@@ -160,3 +165,8 @@ Items marked `(internal)` are tracked outside this repository.
         SKRAM a tuning. The data of the cuts in
         [`tools/enclosures/cabinets/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/cabinets) give the air.
         The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29)
+    13. Later: show cabinets from the [plans of others](https://sdwa5.org/docs/build-plans/more-plans/) among our build
+        plans and in Speaker Simulator 5, each as a 3D model of its own (asked for by the owner, 2026-12-30). First
+        choose a few cabinets and ask their designers, because the terms differ. Hornplans forbids commercial use without
+        permission. FreeSpeakerPlans allows copies of most of its material, and leaves it to the reader to find out whose
+        plan is restricted. A model is a spec and a mesh in [SdWa5/3d](https://github.com/SdWa5/3d)

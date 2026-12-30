@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.58.0] - 2026-12-30
+
+### Added
+
+- `docs/speaker-plans.md`: ten sites with speaker plans by others
+- `docs/speaker-plans.md` in the catalog, below the build plans
+- `TODO.md`: extreme examples for the horn foldings, and cabinets by others among our build plans and in Speaker
+  Simulator 5
+
 ## [0.57.0] - 2026-12-30
 
 ### Added
