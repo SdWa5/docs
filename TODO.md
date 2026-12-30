@@ -179,3 +179,11 @@ Items marked `(internal)` are tracked outside this repository.
         choose a few cabinets and ask their designers, because the terms differ. Hornplans forbids commercial use without
         permission. FreeSpeakerPlans allows copies of most of its material, and leaves it to the reader to find out whose
         plan is restricted. A model is a spec and a mesh in [SdWa5/3d](https://github.com/SdWa5/3d)
+    14. (proposal) Fill what the pages of the seven speakers lack (looked at on 2026-12-30). None has a photo of a real
+        cabinet, its weight or its power, and none links [Speaker Simulator 5](https://3d.sdwa5.org/). The pages of the
+        Achenbach 18 and the Eighteen Sound 2-way lack our filters. The pages of the Fighter horn and the Eighteen Sound
+        2-way lack a cut list, and the one of the Fighter horn names no driver that fits. The data sheet that the page
+        of the RS660 links gives its weight, power, impedance and range. A weight goes in with its source, because three
+        are only estimated ([SPEC-5](https://github.com/SdWa5/3d/blob/main/TODO.md))
+    15. (proposal) Translate the pages of the build plans. Under `/de/` their menu and search are German, and their text
+        is English (2026-12-30)

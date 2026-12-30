@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `TODO.md`: item 11.1, figures for the sound handbook and its gaps to the measurements of the projects, first
+- `TODO.md`: items 17.14 and 17.15, what the pages of the speakers lack, and their German text
 
 ## [0.58.0] - 2026-12-30
 
