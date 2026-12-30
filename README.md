@@ -24,6 +24,8 @@ See [`docs/`](docs/) for:
 - [Google Workspace](docs/google-workspace.md) — `sdwa5.org` Workspace usage
 - [Services](docs/services.md) — usage overview of all org services
   (Dolibarr, Vaultwarden, Shopware, social accounts, GitHub, ...)
+- [Speaker pages](docs/speaker-pages.html) — what every page of the build plans on sdwa5.org has and what it lacks,
+  with the planned pages, to be opened in a browser
 - [Merch print templates](docs/merch.md) — assembling the screen print film and choosing button cut sizes
 - [Going public](docs/going-public.md) — what publishing these repositories
   would disclose, and the decisions that are still open
@@ -80,6 +82,9 @@ See [`docs/`](docs/) for:
   tests run without a browser and check that every page, formula and diagram is there and that every link inside the
   site leads to a page, a file or a heading. They also check that the handbook's appendix lists every abbreviation the
   chapters use and links each to a chapter that contains it.
+- **Speaker pages.** `npm run check` in `scripts/site/` compares the marks in
+  [`docs/speaker-pages.html`](docs/speaker-pages.html) with the pages of the build plans, most of whose texts lie in
+  `sdwa5-3d`. When it fails after a change there, the marks here follow. It does not run before the site goes online.
 
 [`.github/workflows/site.yml`](.github/workflows/site.yml) runs when `docs/` or the renderer changes on `main`, and
 once a day for changes in the sibling repositories. `gh workflow run site.yml` starts it at once. It builds the web

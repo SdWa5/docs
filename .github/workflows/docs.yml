@@ -102,6 +102,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Test the pages and the rendering
         run: npm test
+      - name: Compare docs/speaker-pages.html with the pages
+        run: npm run check
 
   # Relative links and their #anchors, resolved against the filesystem.
   #

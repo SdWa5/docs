@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- What every page below sdwa5.org/docs/build-plans/ has and what it lacks. Open this file in a browser. A change to one
+     of these pages changes its marks in the data below, and `npm run check` in scripts/site/ compares both. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker pages: what is there, what is missing</title>
+<style>
+:root { color-scheme: dark; }
+body {
+  margin: 0 auto; max-width: 1500px; padding: 24px 20px 60px;
+  background: #101016; color: #e8e8f0; font: 16px/1.45 system-ui, sans-serif;
+}
+h1 { font-size: 1.7rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 36px 0 8px; }
+h3 { font-size: .9rem; margin: 0 0 4px; color: #a8a8ba; }
+p { margin: 0 0 12px; color: #a8a8ba; }
+a { color: #8ec1ff; }
+ul { margin: 0; padding-left: 18px; }
+li { color: #c4c4d2; }
+li b { color: #e8e8f0; font-weight: 600; }
+.wide { overflow-x: auto; border: 1px solid #34343f; border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #26262f; padding: 7px 5px; text-align: center; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th, thead .page {
+  position: sticky; left: 0; min-width: 170px; padding-left: 12px;
+  background: #17171f; text-align: left; font-weight: 600;
+}
+.group { border-left: 1px solid #34343f; color: #a8a8ba; font-size: .82rem; }
+.up { height: 172px; padding: 6px 2px; vertical-align: bottom; }
+.up span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .86rem; font-weight: 500; white-space: nowrap; }
+td { min-width: 30px; }
+.yes { background: #14251a; color: #6fdc8c; }
+.partly { background: #2a2413; color: #ffcf5c; }
+.no { background: #2b1518; color: #ff8f8f; }
+.none { color: #6a6a7c; }
+.key span { margin-right: 10px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.text { min-width: 230px; padding: 7px 12px; text-align: left; font-size: .87rem; }
+thead .text { vertical-align: bottom; font-size: 1rem; }
+.sum > * { color: #a8a8ba; font-size: .8rem; }
+details { margin: 0 0 8px; padding: 8px 12px; border: 1px solid #34343f; border-radius: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+.lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Speaker pages: what is there, what is missing</h1>
+<p>The pages below <a href="https://sdwa5.org/docs/build-plans/">Build plans</a>, read on <span id="read"></span>. Point at
+a mark for its detail, or open the lists below the table. 17.12 and the like are items of the
+<a href="https://github.com/SdWa5/docs/blob/main/TODO.md">TODO of the docs</a>, SPEC-5, SCN-24 and WEB-25 of the
+<a href="https://github.com/SdWa5/3d/blob/main/TODO.md">TODO of the 3D models</a>. What no page has is item 17.14, and the
+German text is item 17.15.</p>
+<p class="key" id="key"></p>
+<h2>Speakers, online</h2>
+<div class="wide"><table id="speakers"></table></div>
+<h2>Details of each speaker</h2>
+<div id="details"></div>
+<h2>Guides, online</h2>
+<div class="wide"><table id="guides"></table></div>
+<h2>Planned</h2>
+<div class="wide"><table id="planned"></table></div>
+<script type="application/json" id="data">
+{
+  "read": "2026-12-30",
+  "groups": {
+    "Pictures": ["Picture", "Picture with a banana", "Cut in 2D", "Cut in 3D", "Photo of a real one"],
+    "Building it": ["Build plan", "Cut list", "CAD file", "3D model to turn", "File for a small 3D print"],
+    "Numbers": ["Outer size", "Weight", "Air in the box", "Tuning", "Drivers with data sheets", "Power and impedance"],
+    "Sound": ["Calculated level", "Measured at 1 m", "Measured in a hall", "Measured at Krampustek", "Our filters"],
+    "Links": ["Its type of box", "Speaker Simulator 5", "German text"]
+  },
+  "common": {
+    "Picture": ["yes", "render, light and dark"],
+    "Picture with a banana": ["yes", "render for scale"],
+    "Cut in 2D": ["yes", "with the ways of the sound"],
+    "Cut in 3D": ["yes", "render, cut open"],
+    "Photo of a real one": ["no", "only renders so far"],
+    "3D model to turn": ["yes", "in the browser and as GLB"],
+    "Outer size": ["yes", "in millimetres"],
+    "Weight": ["no", "not on the page"],
+    "Air in the box": ["no", "not on the page"],
+    "Tuning": ["no", "not on the page"],
+    "Power and impedance": ["partly", "power on the Hardware page, impedance nowhere"],
+    "Calculated level": ["no", "only the example of its type has one"],
+    "Its type of box": ["yes", "links to Speaker enclosure types"],
+    "Speaker Simulator 5": ["no", "only in the menu of the website, not in the text"],
+    "German text": ["no", "German frame, English text"]
+  },
+  "speakers": [
+    {
+      "path": "/build-plans/flexy-folded-horn-hybrid/",
+      "name": "Flexy folded horn",
+      "missing": "Tuning and air (17.12), weight, level with one and two of its three vents closed",
+      "marks": {
+        "Build plan": ["yes", "26 sheets, English and German"],
+        "Cut list": ["yes", "drawn on two boards, and as CSV"],
+        "CAD file": ["yes", "OBJ, DirectX, STL, FreeCAD"],
+        "File for a small 3D print": ["yes", "STL at 1:10"],
+        "Weight": ["no", "85 kg stands in our data"],
+        "Drivers with data sheets": ["yes", "18NLW9601 and 18NLW9600"],
+        "Measured at 1 m": ["yes", "2026-09-29, with SKRAM and Achenbach"],
+        "Measured in a hall": ["yes", "beside a SKRAM, and in our stack"],
+        "Measured at Krampustek": ["yes", "twelve of them"],
+        "Our filters": ["yes", "curve and link to the settings"],
+        "German text": ["partly", "the build plan is in German too, the page is not"]
+      }
+    },
+    {
+      "path": "/build-plans/skram/",
+      "name": "SKRAM",
+      "missing": "Level per open vent, calculated (17.8), 3D model once Josh Ricci agrees (SPEC-19)",
+      "marks": {
+        "Cut in 2D": ["yes", "without sizes, the plan is Josh Ricci's"],
+        "Build plan": ["yes", "link to JW Sound"],
+        "Cut list": ["yes", "in the package at JW Sound"],
+        "CAD file": ["yes", "in the package at JW Sound"],
+        "3D model to turn": ["no", "waits for Josh Ricci's answer"],
+        "File for a small 3D print": ["no", "waits for Josh Ricci's answer"],
+        "Weight": ["no", "90 kg stands in our data"],
+        "Air in the box": ["-", "stays out, the plan is Josh Ricci's"],
+        "Tuning": ["yes", "for 4, 3, 2 and 1 open vents"],
+        "Drivers with data sheets": ["yes", "21NLW9601"],
+        "Measured at 1 m": ["yes", "2026-09-29"],
+        "Measured in a hall": ["yes", "also with two vents closed"],
+        "Measured at Krampustek": ["yes", "two of them"],
+        "Our filters": ["yes", "curve and link to the settings"]
+      }
+    },
+    {
+      "path": "/build-plans/achenbach-18/",
+      "name": "Achenbach 18″ subwoofer",
+      "missing": "Air and tuning (17.12), weight on a scale (SPEC-5), filters (17.14), a take in a hall",
+      "marks": {
+        "Build plan": ["yes", "link to Achenbach's sheet, in German"],
+        "Cut list": ["partly", "only inside Achenbach's sheet, in German"],
+        "CAD file": ["yes", "FreeCAD and STL"],
+        "File for a small 3D print": ["partly", "STL at full size, to be scaled"],
+        "Air in the box": ["no", "Achenbach's sheet says ca. 195 l"],
+        "Weight": ["no", "50 kg, estimated, never weighed"],
+        "Drivers with data sheets": ["yes", "B&C 18TBW100"],
+        "Measured at 1 m": ["yes", "2026-09-29"],
+        "Measured in a hall": ["no", "was not in the hall in December"],
+        "Measured at Krampustek": ["no", "did not play there"],
+        "Our filters": ["no", "not in our settings page"]
+      }
+    },
+    {
+      "path": "/build-plans/eighteensound-2way-15/",
+      "name": "Eighteen Sound 15″ 2-way top",
+      "missing": "Any measurement at all (dsp TODO), weight on a scale (SPEC-5), filters and cut list (17.14)",
+      "marks": {
+        "Build plan": ["yes", "link to the maker's kit, 18 pages"],
+        "Cut list": ["no", "the kit has drawings and a list of parts"],
+        "CAD file": ["yes", "FreeCAD and STL"],
+        "File for a small 3D print": ["partly", "STL at full size, to be scaled"],
+        "Weight": ["no", "43 kg, estimated, never weighed"],
+        "Drivers with data sheets": ["yes", "15W700, ND1460, horn XT1464"],
+        "Measured at 1 m": ["no", "never measured"],
+        "Measured in a hall": ["no", "never measured"],
+        "Measured at Krampustek": ["no", "never measured"],
+        "Our filters": ["no", "not in our settings page"]
+      }
+    },
+    {
+      "path": "/build-plans/self-built-top-2x12/",
+      "name": "SdWa5 2×12″ top",
+      "missing": "Build plan (needs a tape measure, SPEC-5), comparison of the built crossover with its design (SPEC-5)",
+      "marks": {
+        "Cut in 2D": ["partly", "behind the mouths estimated"],
+        "Cut in 3D": ["partly", "behind the mouths estimated"],
+        "Build plan": ["no", "nobody has taped the finished box"],
+        "Cut list": ["no", "comes with the plan"],
+        "CAD file": ["no", "only the 3D model"],
+        "File for a small 3D print": ["no", "not on the page"],
+        "Outer size": ["partly", "that of the M2122, not taped"],
+        "Weight": ["no", "68 kg is the M2122's"],
+        "Tuning": ["-", "has no port"],
+        "Drivers with data sheets": ["yes", "12NMB1000, D4400Ti-Nd, D280Ti-B"],
+        "Power and impedance": ["partly", "impedance of mid and high ways only"],
+        "Measured at 1 m": ["no", "only in halls"],
+        "Measured in a hall": ["yes", "beside two factory tops, with and without horns"],
+        "Measured at Krampustek": ["partly", "its mid and high ways were silent"],
+        "Our filters": ["yes", "curve and link to the settings"]
+      }
+    },
+    {
+      "path": "/build-plans/tha-fighter-horn-15/",
+      "name": "THA 15″ Fighter horn",
+      "missing": "A driver that fits and a cut list (17.14), calculated level, tuning and air (17.12)",
+      "marks": {
+        "Build plan": ["yes", "link to one drawing, all panels"],
+        "Cut list": ["no", "sizes stand only in the drawing"],
+        "CAD file": ["yes", "Blender"],
+        "File for a small 3D print": ["no", "not on the page"],
+        "Drivers with data sheets": ["no", "a generic 15″ driver, nothing recommended"],
+        "Power and impedance": ["no", "no driver, no numbers"],
+        "Measured at 1 m": ["-", "we have none"],
+        "Measured in a hall": ["-", "we have none"],
+        "Measured at Krampustek": ["-", "we have none"],
+        "Our filters": ["-", "we have none"]
+      }
+    },
+    {
+      "path": "/build-plans/community-rs660/",
+      "name": "Community RS660",
+      "missing": "Weight, power and range (300 W, 55 kg, 75 Hz to 18 kHz) from its data sheet, tuning (17.12)",
+      "marks": {
+        "Cut in 2D": ["partly", "behind the front estimated"],
+        "Cut in 3D": ["partly", "behind the front estimated"],
+        "Build plan": ["-", "a factory top of 1995, no plan exists"],
+        "Cut list": ["-", "a factory top of 1995, no plan exists"],
+        "CAD file": ["yes", "Blender"],
+        "File for a small 3D print": ["no", "not on the page"],
+        "Air in the box": ["yes", "98 l in the data sheet, 87.5 l in the model"],
+        "Drivers with data sheets": ["partly", "data sheet of the whole top"],
+        "Power and impedance": ["no", "linked data sheet: 300 W RMS, 8 Ω, 103 dB at 1 W and 1 m"],
+        "Weight": ["no", "linked data sheet: 55 kg"],
+        "Measured at 1 m": ["-", "we have none"],
+        "Measured in a hall": ["-", "we have none"],
+        "Measured at Krampustek": ["-", "we have none"],
+        "Our filters": ["-", "we have none"]
+      }
+    }
+  ],
+  "guideColumns": ["Picture", "Drawings", "Graph", "Something to move", "Step by step", "Files to load", "Own measurements", "Links to our speakers", "German text"],
+  "guides": [
+    {
+      "path": "/build-plans/enclosure-types/",
+      "name": "Speaker enclosure types",
+      "missing": "Isobaric and cardioid (17.7), tops and arrays (17.6), patterns of radiation (17.4), cuts as 3D models (SCN-23)",
+      "marks": ["yes", "yes", "yes", "no", "no", "no", "partly", "yes", "no"]
+    },
+    {
+      "path": "/build-plans/more-plans/",
+      "name": "Speaker plans by others",
+      "missing": "Pictures, terms of each site (only Hornplans has them), single cabinets worth building",
+      "marks": ["no", "no", "no", "no", "no", "no", "-", "partly", "no"]
+    },
+    {
+      "path": "/build-plans/measuring-sound/",
+      "name": "Measuring the sound of a cabinet",
+      "missing": "Nobody has run the steps with Open Sound Meter yet, no pictures of the program, no ready file for it",
+      "marks": ["yes", "yes", "yes", "no", "yes", "no", "yes", "yes", "no"]
+    },
+    {
+      "path": "/build-plans/measuring/",
+      "name": "Measuring the size and weight of a cabinet",
+      "missing": "Any picture, and words for builders. Today it speaks to people who fill in our data files",
+      "marks": ["no", "no", "no", "no", "yes", "-", "-", "-", "no"]
+    },
+    {
+      "path": "/build-plans/scale-models/",
+      "name": "Scale models",
+      "missing": "Picture with all scales side by side (SCN-24), photo of a print, ready STL files instead of commands",
+      "marks": ["no", "no", "no", "no", "yes", "partly", "-", "yes", "no"]
+    }
+  ],
+  "planned": [
+    {
+      "name": "Speakers from the plans of others",
+      "item": "17.13",
+      "there": "Links on the page of the plans by others",
+      "missing": "The choice of a few cabinets, the yes of their designers, everything else"
+    },
+    {
+      "name": "Speaker designer",
+      "item": "WEB-25",
+      "there": "A trial",
+      "missing": "A version for everyone, texts, a page"
+    },
+    {
+      "name": "Horn foldings, closed ports and extreme examples",
+      "item": "17.9",
+      "there": "Measurement of the SKRAM with two vents closed",
+      "missing": "Cuts and graphs per fold, choice of the place, yes of the designers for their cuts"
+    },
+    {
+      "name": "Tops, point sources, line arrays",
+      "item": "17.6",
+      "there": "Chapter 14 explains line arrays and columns in words",
+      "missing": "Drawings, cuts, graphs. Section or page of its own"
+    },
+    {
+      "name": "Isobaric and cardioid boxes",
+      "item": "17.7",
+      "there": "Nothing yet",
+      "missing": "Two more types with cut, 3D cut and graph"
+    },
+    {
+      "name": "Patterns of radiation and pressure",
+      "item": "17.4",
+      "there": "Data files of all twelve types",
+      "missing": "A simulation and its pictures"
+    }
+  ]
+}
+</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent);
+const signs = { yes: ['✓', 'there'], partly: ['½', 'partly'], no: ['✕', 'missing'], '-': ['·', 'does not apply'] };
+const place = 'https://sdwa5.org/docs';
+
+const safe = text => text.replace(/[&<>"]/g, sign => `&#${sign.charCodeAt(0)};`);
+const fill = (id, html) => { document.getElementById(id).innerHTML = html; };
+const title = page => `<a href="${place}${page.path}">${safe(page.name)}</a>`;
+const cell = (mark, detail) => `<td class="${mark === '-' ? 'none' : mark}" title="${safe(detail)}">`
+  + `<span aria-label="${signs[mark][1]}">${signs[mark][0]}</span></td>`;
+const upright = names => names.map(name => `<th class="up"><span>${safe(name)}</span></th>`).join('');
+
+const groups = Object.entries(data.groups);
+const columns = groups.flatMap(([, names]) => names);
+const speakers = data.speakers.map(page => ({ ...page, marks: { ...data.common, ...page.marks } }));
+
+const sums = columns.map(name => {
+  const marks = speakers.map(page => page.marks[name][0]).filter(mark => mark !== '-');
+  return `<td>${marks.filter(mark => mark === 'yes').length}/${marks.length}</td>`;
+});
+const lists = page => ['yes', 'partly', 'no'].map(mark => {
+  const names = columns.filter(name => page.marks[name][0] === mark);
+  const lines = names.map(name => `<li><b>${safe(name)}</b> ${safe(page.marks[name][1])}</li>`);
+  return names.length ? `<div><h3>${signs[mark][1]}</h3><ul>${lines.join('')}</ul></div>` : '';
+}).join('');
+
+fill('read', data.read);
+fill('key', Object.entries(signs)
+  .map(([mark, [sign, word]]) => `<span class="${mark === '-' ? 'none' : mark}">${sign} ${word}</span>`).join(''));
+fill('speakers', `<thead><tr><td class="page"></td>${groups
+  .map(([name, names]) => `<th class="group" colspan="${names.length}">${safe(name)}</th>`).join('')}<td></td></tr>
+  <tr><th class="page">Page</th>${upright(columns)}<th class="text">Missing first</th></tr></thead>
+  <tbody>${speakers.map(page => `<tr><th>${title(page)}</th>${columns.map(name => cell(...page.marks[name])).join('')}
+    <td class="text">${safe(page.missing)}</td></tr>`).join('')}
+  <tr class="sum"><th>Pages that have it</th>${sums.join('')}<td></td></tr></tbody>`);
+fill('details', speakers.map(page => `<details><summary>${safe(page.name)}</summary>
+  <div class="lists">${lists(page)}</div></details>`).join(''));
+fill('guides', `<thead><tr><th class="page">Page</th>${upright(data.guideColumns)}<th class="text">Missing first</th></tr></thead>
+  <tbody>${data.guides.map(page => `<tr><th>${title(page)}</th>${page.marks
+    .map((mark, index) => cell(mark, `${data.guideColumns[index]}: ${signs[mark][1]}`)).join('')}
+    <td class="text">${safe(page.missing)}</td></tr>`).join('')}</tbody>`);
+fill('planned', `<thead><tr><th class="page">Page</th><th class="text">Item</th><th class="text">There</th>
+  <th class="text">Missing</th></tr></thead><tbody>${data.planned.map(page => `<tr><th>${safe(page.name)}</th>
+    <td class="text">${page.item}</td><td class="text">${safe(page.there)}</td>
+    <td class="text">${safe(page.missing)}</td></tr>`).join('')}</tbody>`);
+</script>
+</body>
+</html>

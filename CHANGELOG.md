@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `TODO.md`: item 11.1, figures for the sound handbook and its gaps to the measurements of the projects, first
 - `TODO.md`: items 17.14 and 17.15, what the pages of the speakers lack, and their German text
+- `docs/speaker-pages.html`: a table of what every page of the build plans has and what it lacks, and the planned pages
+- `npm run check` in `scripts/site/`: compares the marks of the table with the pages, on every push
 
 ## [0.58.0] - 2026-12-30
 
