@@ -155,6 +155,11 @@ Items marked `(internal)` are tracked outside this repository.
        - **Closed ports:** how deep and how loud a box plays with more or fewer of its ports closed. The page on the types
          has the range for three quarters closed, the [page of the SKRAM](https://sdwa5.org/docs/build-plans/skram/)
          has a measurement, and item 17.8 would add its calculation
+       - (proposal) **Folds in the speaker designer**
+         ([WEB-25](https://github.com/SdWa5/3d/blob/main/TODO.md)): a fader for their number, an idea of the owner
+         (2026-12-30), only written down for now and maybe reviewed later. The calculation does not know bends, so such
+         a fader would move no curve by itself. The fader for the length of the horn could name the folds that this
+         length needs in the depth of the box
        - (decision) The place: pages of their own, sections on
          [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), or both with links between them
     10. Later: add a section about the step sequencer and synthesizer behind the speaker beside the website's logo,

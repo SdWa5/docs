@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/speaker-pages.html`: a table of what every page of the build plans has and what it lacks, and the planned pages
   and speakers
 - `TODO.md`: Othorn, Gjallerhorn and Skhorn as candidates in item 17.13
+- `TODO.md`: the number of folds in the speaker designer, in item 17.9
 - `npm run check` in `scripts/site/`: compares the marks of the table with the pages, on every push
 
 ## [0.58.0] - 2026-12-30
