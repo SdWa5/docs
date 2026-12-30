@@ -179,9 +179,11 @@ Items marked `(internal)` are tracked outside this repository.
         SKRAM a tuning. The data of the cuts in
         [`tools/enclosures/cabinets/`](https://github.com/SdWa5/3d/tree/main/tools/enclosures/cabinets) give the air.
         The volumes of the SKRAM stay out, because the plan is Josh Ricci's (2026-12-29). The compression of a horn can
-        stand beside them (asked for by the owner, 2026-12-30): the area of the cone divided by the narrowest place of
-        the throat. Calculated from its drawing, the Flexy has about 2.9 : 1 with the 18NLW9601. (decision) Whether the
-        ratio of the SKRAM may be shown, because it comes from the same plan
+        stand beside them (asked for by the owner, 2026-12-30): the area of the cone divided by the throat. First
+        settle which place counts as the throat, because the slot begins under the cone and only part of the air passes
+        its narrowest place. For the Flexy with the 18NLW9601 that gives 2.3 : 1 at the edge of the cone and 2.9 : 1 at
+        the narrowest place, both from its drawing. Then measure the throat of a real one. (decision) Whether the ratio
+        of the SKRAM may be shown, because it comes from the same plan
     13. Later: show cabinets from the [plans of others](https://sdwa5.org/docs/build-plans/more-plans/) among our build
         plans and in Speaker Simulator 5, each as a 3D model of its own (asked for by the owner, 2026-12-30). First
         choose a few cabinets and ask their designers, because the terms differ. Hornplans forbids commercial use without
