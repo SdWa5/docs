@@ -215,3 +215,17 @@ Items marked `(internal)` are tracked outside this repository.
         [`docs/speaker-pages.html`](docs/speaker-pages.html)
     15. **High priority.** Translate the pages of the build plans. Under `/de/` their menu and search are German, and their text
         is English (2026-12-30)
+    16. Later: a page about RMS, nominal, program and peak power, how each of them is calculated, with visualizations (asked
+        for by the owner, 2026-12-31). The handbook has the parts in chapters
+        [3](docs/sound-reinforcement/03-decibels-levels-loudness.md#rms-peak-and-crest-factor),
+        [8](docs/sound-reinforcement/08-specifications.md) and
+        [14](docs/sound-reinforcement/14-loudspeakers.md#reading-a-loudspeaker-data-sheet), but nothing explains the four
+        side by side. The driver tables of the [build plans](https://sdwa5.org/docs/build-plans/) can link the page.
+        - (proposal) The way from voltage and impedance to watts, and from the crest factor of the test signal to the peak.
+          Which figure follows from a test and which one is only a multiple of another, such as program power as twice the
+          nominal one, checked against AES2-2012 and IEC 60268-5
+        - (proposal) Figures: a sine, a noise with 6 dB crest factor and music over time with their RMS and peak lines, the
+          power of each over the same time, and the four ratings of one driver on one scale in watts and decibels
+        - (proposal) A worked example with the drivers of our
+          [2×12″ top](https://sdwa5.org/docs/build-plans/self-built-top-2x12/), whose maker calls the program rating RMS,
+          and what that means for the choice of an amplifier and its limiter

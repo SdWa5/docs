@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `TODO.md`: item 17.16, a page about RMS, nominal, program and peak power with visualizations
+
 ## [0.58.2] - 2026-12-31
 
 ### Changed
