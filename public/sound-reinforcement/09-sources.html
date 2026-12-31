@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Microphones, instruments and other sources – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter covers everything that feeds a signal into the mixer. It starts with the kinds of source and what each needs at its input. It then explains how a…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/09-sources.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9. Microphones, instruments and other sources">
+<meta property="og:description" content="This chapter covers everything that feeds a signal into the mixer. It starts with the kinds of source and what each needs at its input. It then explains how a…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/09-sources.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html" aria-current="page">9. Microphones, instruments and other sources</a>
+<ul>
+<li><a href="#kinds-of-source">Kinds of source</a></li>
+<li><a href="#how-microphones-work">How microphones work</a></li>
+<li><a href="#forms-and-uses">Forms and uses</a></li>
+<li><a href="#pickup-patterns">Pickup patterns</a></li>
+<li><a href="#frequency-response-and-proximity-effect">Frequency response and proximity effect</a></li>
+<li><a href="#sensitivity-noise-and-maximum-level">Sensitivity, noise and maximum level</a></li>
+<li><a href="#phantom-power-and-connection">Phantom power and connection</a></li>
+<li><a href="#instrument-miking">Instrument miking</a></li>
+<li><a href="#di-boxes-and-instrument-inputs">DI boxes and instrument inputs</a></li>
+<li><a href="#electronic-instruments">Electronic instruments</a></li>
+<li><a href="#turntables-and-phono">Turntables and phono</a></li>
+<li><a href="#dj-mixers-and-controllers">DJ mixers and controllers</a></li>
+<li><a href="#laptops-and-usb-audio">Laptops and USB audio</a></li>
+<li><a href="#gain-into-the-mixer">Gain into the mixer</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="9-microphones-instruments-and-other-sources">9. Microphones, instruments and other sources</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter covers everything that feeds a signal into the mixer. It starts with the kinds of source and what each
+needs at its input. It then explains how a microphone turns sound into a signal, how its pattern, sensitivity and
+noise are read from its data sheet, how it is powered and connected, and where it is placed on voices and
+instruments. The second half brings in the sources that need no microphone, which are instruments with pickups, drum
+machines, synthesizers, turntables, DJ mixers and laptops, through DI boxes and line inputs, and sets their gain.
+Wireless microphones are in <a href="10-wireless.html">chapter 10</a>, gain before feedback is in
+<a href="06-sound-outdoors.html#feedback-and-gain-before-feedback">chapter 6</a>, and MIDI clock and sync between instruments are
+in <a href="19-control-and-sync.html">chapter 19</a>.</p>
+<h2 id="kinds-of-source">Kinds of source</h2>
+<p>A source is anything that delivers a signal to the mixer. Four kinds differ in level, impedance and connector, and
+each needs a different input.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+<th>Output</th>
+<th>Input it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transducers</td>
+<td>Microphones, guitar and bass pickups, contact pickups</td>
+<td>Microphone level of about −60 to −40 dBu, or a high-impedance pickup signal</td>
+<td>Microphone preamplifier, or a DI box for a pickup</td>
+</tr>
+<tr>
+<td>Electronic instruments</td>
+<td>Drum machines, grooveboxes, synthesizers, samplers, step sequencers with sound</td>
+<td>Line level, mostly unbalanced on jack sockets, often stereo</td>
+<td>Line input close by, or a DI box for a long run</td>
+</tr>
+<tr>
+<td>Players</td>
+<td>Turntables, media players, laptops</td>
+<td>Phono level of a few millivolts, or line level, or USB</td>
+<td>Phono stage for a turntable, line input or audio interface for the rest</td>
+</tr>
+<tr>
+<td>Sub-mixers</td>
+<td>DJ mixers, DJ controllers, a performer's small mixer</td>
+<td>Line level, balanced master output or unbalanced RCA</td>
+<td>Line input, or a DI box for a long run</td>
+</tr>
+</tbody>
+</table>
+<p>On many electronic music events the microphone is the exception and the second half of this chapter covers most of
+the inputs. The microphone sections come first because the preamplifier, phantom power and balanced connection they
+explain apply to every other source as well.</p>
+<h2 id="how-microphones-work">How microphones work</h2>
+<p>Every microphone has a diaphragm that moves with the sound pressure, and a transducer that turns that motion into a
+voltage. The transducer decides most of the microphone's character.</p>
+<ul>
+<li><strong>Dynamic (moving coil).</strong> A coil attached to the diaphragm moves in a magnetic field and generates a voltage. It
+needs no power, handles very high levels and survives rough treatment, which makes it the standard for vocals on
+loud stages and for drums and guitar amplifiers. Its heavier diaphragm responds less to the highest frequencies and
+fast transients than a condenser.</li>
+<li><strong>Condenser.</strong> The diaphragm forms one plate of a capacitor, and its motion changes the capacitance against a fixed
+back plate. The element needs a polarising voltage and an impedance converter, both powered through the cable. Its
+light diaphragm gives extended high-frequency response and a detailed transient response, and its higher output
+makes it quieter in use. Condensers are the choice for overheads, acoustic instruments, choirs and speech at a
+distance.</li>
+<li><strong>Electret.</strong> A condenser whose polarisation is stored permanently in a charged layer, so it needs power only for
+its impedance converter. Almost all lavalier and headset microphones, and many measurement microphones, are
+electrets.</li>
+<li><strong>Ribbon.</strong> A thin metal ribbon moves in a magnetic field. Its natural pattern is a figure-of-eight, its sound is
+smooth and its output low. Classic passive ribbons are fragile, and a wiring fault that puts phantom power across
+the ribbon can damage it. Active ribbons with built-in amplifiers need phantom power and give a normal output.</li>
+<li><strong>Piezoelectric.</strong> A crystal or ceramic element produces a voltage when it is bent. It survives today in contact
+pickups on acoustic guitars, violins and drums, with a very high source impedance that needs a suitable input.</li>
+</ul>
+<p>The carbon microphone of early telephones has no place in sound reinforcement.</p>
+<h2 id="forms-and-uses">Forms and uses</h2>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Typical use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handheld</td>
+<td>Vocals, speech</td>
+<td>Built-in pop protection and handling-noise isolation</td>
+</tr>
+<tr>
+<td>Stand or clip</td>
+<td>Instruments, choirs, lecterns</td>
+<td>Shock mount and windscreen as needed</td>
+</tr>
+<tr>
+<td>Lavalier</td>
+<td>Speech, theatre</td>
+<td>Omni electret, placed on the chest, with a presence lift to make up for the off-axis position</td>
+</tr>
+<tr>
+<td>Headset</td>
+<td>Speech, singing actors, presenters</td>
+<td>Capsule at the mouth corner, the strongest feedback measure for a moving talker</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>Lecterns, conference tables, stage floors</td>
+<td>Capsule close to a surface, so the direct and reflected sound arrive together without a comb filter</td>
+</tr>
+<tr>
+<td>Shotgun</td>
+<td>Film, distant pickup</td>
+<td>Directional only at high frequencies, little use on a live stage</td>
+</tr>
+<tr>
+<td>Contact pickup</td>
+<td>Acoustic instruments</td>
+<td>Feedback-resistant, sound differs from an air microphone</td>
+</tr>
+<tr>
+<td>Ceiling array</td>
+<td>Conference rooms, hybrid events</td>
+<td>Many capsules with beamforming that follows the active talker</td>
+</tr>
+</tbody>
+</table>
+<p>A lecturer who moves around a lectern microphone changes the level by many decibels with every step, because the
+inverse square law is steep close to the microphone. A lavalier keeps the distance constant for such a speaker, and a
+headset is better still where the gain before feedback is short.</p>
+<h2 id="pickup-patterns">Pickup patterns</h2>
+<p>Most microphones have a first-order pattern, a mix of a pressure element, which responds equally in all directions,
+and a pressure gradient element, which responds as the cosine of the angle. The sensitivity at angle θ is</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo separator="true">,</mo><mspace width="1em"/><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">S(\theta) = A + B \cos\theta, \quad A + B = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></eqn></section><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>A</th>
+<th>Null angle</th>
+<th>At 90°</th>
+<th>At 180°</th>
+<th>Directivity index</th>
+<th>Distance factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Omnidirectional</td>
+<td>1</td>
+<td>none</td>
+<td>0 dB</td>
+<td>0 dB</td>
+<td>0 dB</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Subcardioid</td>
+<td>0.7</td>
+<td>none</td>
+<td>−3.1 dB</td>
+<td>−8.0 dB</td>
+<td>2.8 dB</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>Cardioid</td>
+<td>0.5</td>
+<td>180°</td>
+<td>−6.0 dB</td>
+<td>null</td>
+<td>4.8 dB</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>Supercardioid</td>
+<td>0.37</td>
+<td>125°</td>
+<td>−8.7 dB</td>
+<td>−11.4 dB</td>
+<td>5.7 dB</td>
+<td>1.9</td>
+</tr>
+<tr>
+<td>Hypercardioid</td>
+<td>0.25</td>
+<td>110°</td>
+<td>−12.0 dB</td>
+<td>−6.0 dB</td>
+<td>6.0 dB</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>Figure-of-eight</td>
+<td>0</td>
+<td>90°</td>
+<td>null</td>
+<td>0 dB</td>
+<td>4.8 dB</td>
+<td>1.7</td>
+</tr>
+</tbody>
+</table>
+<p>The directivity index says how much less of a diffuse sound field, such as reverberation or the sound of a crowd, the
+microphone picks up than an omnidirectional one. The distance factor says how much further away a directional
+microphone can be placed for the same ratio of direct to diffuse sound. A hypercardioid at 0.2 m picks up as much room
+sound as an omnidirectional microphone at 0.1 m.</p>
+<p>The null angle decides where a monitor wedge belongs. A cardioid rejects most at the back, so its wedge sits
+directly behind it, in front of the performer. A supercardioid or hypercardioid rejects most at 110° to 125° and has
+a rear lobe, so its wedges belong at about 55° to 70° on either side of the line behind the microphone, which
+usually means two wedges, one on each side. Placing a wedge for a hypercardioid where a cardioid's would go puts it
+into the rear lobe.</p>
+<p>Real microphones follow these patterns only in the midrange. At low frequencies most directional microphones become
+less directional, and at high frequencies the size of the capsule narrows the pattern. A pattern graph at several
+frequencies in the data sheet, or a polar plot at 125 Hz, 1 kHz and 8 kHz, shows how far the microphone keeps its
+pattern. For feedback, a microphone with smooth off-axis response gains more than
+one whose pattern is sharper on paper but has peaks off axis.</p>
+<h2 id="frequency-response-and-proximity-effect">Frequency response and proximity effect</h2>
+<p>A vocal microphone usually has a presence peak of a few decibels between 3 and 8 kHz and a roll-off below about
+100 Hz. Both are intended. The peak helps the voice cut through, and the roll-off compensates for the proximity effect.
+A measurement microphone is flat instead, and chapter 16 covers it.</p>
+<p>A directional microphone close to a source picks up more bass. The pressure gradient at low frequencies is larger near
+a point source, because the curvature of the wavefront adds to it. For an ideal cardioid, the boost relative to the
+far field follows from <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>1</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>j</mi><mi>k</mi><mi>r</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|1 + 1/(2jkr)|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mord">∣</span></span></span></span></eq>, with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi mathvariant="normal">/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">k = 2\pi f / c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mord mathnormal">c</span></span></span></span></eq>.</p>
+<table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>50 Hz</th>
+<th>100 Hz</th>
+<th>200 Hz</th>
+<th>500 Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 cm</td>
+<td>+28.7 dB</td>
+<td>+22.7 dB</td>
+<td>+16.8 dB</td>
+<td>+9.3 dB</td>
+</tr>
+<tr>
+<td>5 cm</td>
+<td>+20.8 dB</td>
+<td>+14.9 dB</td>
+<td>+9.3 dB</td>
+<td>+3.4 dB</td>
+</tr>
+<tr>
+<td>10 cm</td>
+<td>+14.9 dB</td>
+<td>+9.3 dB</td>
+<td>+4.6 dB</td>
+<td>+1.1 dB</td>
+</tr>
+<tr>
+<td>30 cm</td>
+<td>+6.3 dB</td>
+<td>+2.6 dB</td>
+<td>+0.8 dB</td>
+<td>+0.1 dB</td>
+</tr>
+<tr>
+<td>1 m</td>
+<td>+1.1 dB</td>
+<td>+0.3 dB</td>
+<td>+0.1 dB</td>
+<td>0 dB</td>
+</tr>
+</tbody>
+</table>
+<p>These are values for an ideal point source and an ideal capsule, and a real vocal microphone is designed with a
+rising bass roll-off that takes back much of it at a typical singing distance. Figures of up to 16 dB are commonly
+quoted. An omnidirectional microphone has no proximity effect, which is one reason lavaliers and headsets are
+omnis. A singer who uses the proximity effect deliberately gains warmth, and a public speaker who leans in by
+accident loses intelligibility. A high-pass filter in the channel, set by ear between 80 and 150 Hz, is the remedy.</p>
+<p>Peaks in the frequency response matter for a further reason. A peak in the response of any element in
+the loop is where feedback starts first, which is why a microphone with a smooth response gains more than one with a
+peaky response and the same pattern.</p>
+<h2 id="sensitivity-noise-and-maximum-level">Sensitivity, noise and maximum level</h2>
+<h3 id="sensitivity">Sensitivity</h3>
+<p>Sensitivity is the output voltage for 1 Pa, which is 94 dB SPL, given in mV/Pa or in dBV re 1 V/Pa.</p>
+<table>
+<thead>
+<tr>
+<th>Sensitivity</th>
+<th>dBV re 1 V/Pa</th>
+<th>At 94 dB SPL</th>
+<th>At 120 dB SPL</th>
+<th>At 135 dB SPL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 mV/Pa (dynamic vocal)</td>
+<td>−56.5</td>
+<td>−54.3 dBu</td>
+<td>−28.3 dBu</td>
+<td>−13.3 dBu</td>
+</tr>
+<tr>
+<td>2 mV/Pa</td>
+<td>−54.0</td>
+<td>−51.8 dBu</td>
+<td>−25.8 dBu</td>
+<td>−10.8 dBu</td>
+</tr>
+<tr>
+<td>5 mV/Pa</td>
+<td>−46.0</td>
+<td>−43.8 dBu</td>
+<td>−17.8 dBu</td>
+<td>−2.8 dBu</td>
+</tr>
+<tr>
+<td>10 mV/Pa (lavalier)</td>
+<td>−40.0</td>
+<td>−37.8 dBu</td>
+<td>−11.8 dBu</td>
+<td>+3.2 dBu</td>
+</tr>
+<tr>
+<td>20 mV/Pa (studio condenser)</td>
+<td>−34.0</td>
+<td>−31.8 dBu</td>
+<td>−5.8 dBu</td>
+<td>+9.2 dBu</td>
+</tr>
+</tbody>
+</table>
+<p>The preamplifier must take the whole range, from a quiet voice on a dynamic microphone at around −60 dBu to a
+condenser on a kick drum at over +5 dBu. A condenser at 135 dB SPL delivers a level that overloads many microphone
+inputs at their lowest gain, which is why distortion with close miking usually comes from the preamplifier, not
+the microphone. A pad in the microphone or at the input solves it.</p>
+<h3 id="self-noise-and-the-noise-of-a-dynamic-microphone">Self-noise and the noise of a dynamic microphone</h3>
+<p>A condenser's self-noise is given as an equivalent sound level, such as 13 dB(A), the level of a sound that would give
+the same output as the microphone's own noise. Below about 15 dB(A) is quiet, and above 25 dB(A) is audible on quiet
+sources.</p>
+<p>A dynamic microphone has almost no self-noise beyond the thermal noise of its coil, but its low output brings the
+preamplifier's noise into play. With 1.5 mV/Pa and a preamplifier with an EIN of −128 dBu, the signal at 94 dB SPL is
+73.7 dB above the noise, which is equivalent to a microphone with a self-noise of about 20 dB. A condenser with
+20 mV/Pa into the same preamplifier is limited by its own self-noise instead. For speech at a distance, a condenser
+is quieter. For a vocal at 5 cm, both are far above any noise.</p>
+<h3 id="maximum-level">Maximum level</h3>
+<p>Maximum SPL is the level at which a condenser's distortion reaches a stated value, usually 0.5 % or 1 % THD. It is
+limited by the impedance converter, not the capsule, so a pad switch in the microphone raises it. A dynamic
+microphone has no practical limit on a stage.</p>
+<h2 id="phantom-power-and-connection">Phantom power and connection</h2>
+<h3 id="phantom-power">Phantom power</h3>
+<p>Condenser microphones, active ribbons and active DI boxes are powered through the microphone cable. The same voltage
+is applied to both signal wires through matched resistors, and the current returns through the shield. The audio
+signal between the wires is unaffected, and a balanced dynamic microphone sees no voltage across its coil.</p>
+<p>IEC 61938 defines three variants.</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Voltage</th>
+<th>Feed resistors</th>
+<th>Current at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P48</td>
+<td>48 V</td>
+<td>6.81 kΩ per wire</td>
+<td>about 10 mA</td>
+</tr>
+<tr>
+<td>P24</td>
+<td>24 V</td>
+<td>1.2 kΩ per wire</td>
+<td>about 10 mA</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>12 V</td>
+<td>680 Ω per wire</td>
+<td>about 15 mA</td>
+</tr>
+</tbody>
+</table>
+<p>P48 is standard on mixing consoles and stageboxes. With its high feed resistors, the power available is small. A
+short circuit draws 14 mA, and the most a device can draw is about 169 mW, at 24 V and 7 mA. A microphone or DI box
+that needs more current than its supply provides loses headroom without warning, which is a common fault on cheap
+interfaces and battery recorders.</p>
+<p>Phantom power is safe for balanced dynamic microphones and active ribbons. It is a risk for a passive ribbon if a
+cable or adapter has a fault, for an unbalanced source connected through an adapter, and for any device when
+connections are made with the power on, because the switching surge reaches the output of the device and the input of
+the preamplifier. Phantom power is switched on after the connection and off before it is broken, with the channel
+muted.</p>
+<h3 id="balanced-connection">Balanced connection</h3>
+<p>A professional microphone has a low source impedance of 150 to 300 Ω and a balanced output on an XLR connector. The
+input it feeds has a load impedance of 1 to 3 kΩ, at least five to ten times the source impedance, so that the voltage
+arrives almost unchanged. Balanced means that both wires have the same impedance to ground, so noise induced along the
+cable is equal on both and cancelled by the differential input. The input's common-mode rejection ratio (CMRR) says
+how well it does this. Chapter 15 covers cables and connectors.</p>
+<h3 id="accessories">Accessories</h3>
+<p>Wind noise is turbulence at the microphone, not sound, and it overloads the low frequencies. A foam windscreen helps
+indoors and in a light breeze, and a basket with a fur cover helps outdoors. A pop filter or the grille of a vocal
+microphone stops the blasts of plosives such as p and b. A shock mount isolates the microphone from the vibration of
+its stand, which a stage floor or a kick drum passes into it. The high-pass filter in the channel removes what is
+left below the instrument's range.</p>
+<h3 id="digital-microphones">Digital microphones</h3>
+<p>AES42 defines a microphone with its own converter and a digital AES3 output, powered with 10 V over the cable, and
+with remote control of gain and pattern. Such microphones avoid the analog cable and the preamplifier entirely, but
+they need inputs that support the standard and remain rare on live stages. Network microphones that connect over an
+audio network such as Dante are another variant, mostly in conference systems.</p>
+<h2 id="instrument-miking">Instrument miking</h2>
+<p>Miking (Tonabnahme) decides what a microphone hears of its own source and how much of everything else. The same
+microphone sounds different a few centimetres further away or at another angle, and no equaliser later restores what
+a poor position loses.</p>
+<h3 id="principles">Principles</h3>
+<ul>
+<li><strong>Close is clean.</strong> Halving the distance to the source raises its level by 6 dB, while the bleed from other
+sources and the sound of the monitors stay almost the same. A microphone at 5 cm hears its source 12 dB louder than
+one at 20 cm, so close miking is the main tool against bleed and feedback. It also brings the proximity effect
+and a narrower view of the instrument, so a close microphone hears one part of it, such as the cone of a guitar
+speaker or the head of a drum, not its whole sound.</li>
+<li><strong>The 3:1 rule.</strong> Where two microphones pick up neighbouring sources, the distance between them is at least three
+times the distance from each microphone to its own source. The bleed then arrives about 9.5 dB below the direct
+sound, and the comb filter it causes when both channels are mixed stays between +2.5 dB and −3.5 dB. At 2:1 the
+bleed is only 6 dB lower, and the comb filter reaches +3.5 dB and −6 dB.
+<a href="02-frequency-phase-time.html#the-comb-filter">Chapter 2</a> explains comb filters.</li>
+<li><strong>Aim the null.</strong> A directional microphone rejects most at its null, which is behind a cardioid and at about 125°
+for a supercardioid. The null points at the loudest neighbour, such as the hi-hat for a snare microphone, or at the
+wedge. <a href="18-stage-monitoring.html#microphone-and-wedge-placement">Chapter 18</a> gives the angles.</li>
+<li><strong>Polarity between microphones on one source.</strong> Two microphones facing a source from opposite sides, such as above
+and below a snare drum, see opposite polarity. The channel of one of them is inverted, and the setting with the
+fuller low end is correct.</li>
+<li><strong>Fewer open microphones.</strong> Every doubling of the number of open microphones costs 3 dB of gain before feedback
+(<a href="06-sound-outdoors.html#feedback-and-gain-before-feedback">chapter 6</a>) and adds noise and bleed. A microphone that
+adds nothing to the mix is muted or left out.</li>
+</ul>
+<h3 id="per-instrument">Per instrument</h3>
+<p>The table gives common starting positions. Each one is a starting point that the ear and the channel's solo confirm
+or correct, and a small move of the microphone usually beats an equaliser.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Microphone</th>
+<th>Starting position</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocals</td>
+<td>Dynamic cardioid or supercardioid, handheld</td>
+<td>Lips a few centimetres from the grille</td>
+<td>The singer's distance changes the level and the bass, and a high-pass filter removes handling noise</td>
+</tr>
+<tr>
+<td>Kick drum</td>
+<td>Large-diaphragm dynamic, or a boundary microphone inside</td>
+<td>Inside the drum near the beater for attack, at the port of the front head for body</td>
+<td>A second microphone outside adds low end, checked for polarity against the inner one</td>
+</tr>
+<tr>
+<td>Snare drum</td>
+<td>Dynamic cardioid</td>
+<td>3 to 5 cm above the rim, aimed at the centre of the head</td>
+<td>Null towards the hi-hat; a microphone below the snare is inverted in polarity</td>
+</tr>
+<tr>
+<td>Toms</td>
+<td>Dynamic, or clip-on condensers</td>
+<td>A few centimetres above the rim, aimed at the head</td>
+<td>Gates or expanders reduce their bleed (chapter 12)</td>
+</tr>
+<tr>
+<td>Hi-hat</td>
+<td>Small-diaphragm condenser</td>
+<td>Above the top cymbal, aimed away from the snare</td>
+<td>Often left out when the overheads carry enough</td>
+</tr>
+<tr>
+<td>Overheads</td>
+<td>Pair of small-diaphragm condensers</td>
+<td>Above the kit, as a stereo pair or a spaced pair</td>
+<td>Equal distance to the snare keeps it centred and avoids a comb filter on it</td>
+</tr>
+<tr>
+<td>Guitar amplifier</td>
+<td>Dynamic cardioid</td>
+<td>Close to the grille, between the centre and the edge of the cone</td>
+<td>The centre sounds brighter, the edge darker; off axis softens it further</td>
+</tr>
+<tr>
+<td>Bass amplifier</td>
+<td>Dynamic or large-diaphragm microphone, plus a DI</td>
+<td>Close to the cone; the DI before the amplifier or from its DI output</td>
+<td>Microphone and DI are aligned in time and polarity before they are mixed</td>
+</tr>
+<tr>
+<td>Acoustic guitar</td>
+<td>Pickup through a DI; on a quiet stage a small-diaphragm condenser</td>
+<td>Condenser at 15 to 30 cm, aimed where the neck meets the body</td>
+<td>The pickup resists feedback, the microphone sounds more natural</td>
+</tr>
+<tr>
+<td>Piano</td>
+<td>Two condensers under the open lid, or a pickup</td>
+<td>Over the hammers, one towards the bass and one towards the treble strings</td>
+<td>A stage piano or digital piano goes through a DI instead</td>
+</tr>
+<tr>
+<td>Brass and saxophone</td>
+<td>Dynamic, or a clip-on condenser</td>
+<td>Some centimetres in front of the bell, slightly off axis</td>
+<td>A clip-on microphone moves with a player who walks</td>
+</tr>
+<tr>
+<td>Strings</td>
+<td>Clip-on condenser or pickup</td>
+<td>Close to the instrument body</td>
+<td>Pickups resist feedback on loud stages</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stereo-pairs">Stereo pairs</h3>
+<p>A stereo pair records the width of a source, such as a drum kit, a choir or the audience, from the level and time
+differences between two microphones.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Microphones</th>
+<th>Arrangement</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XY</td>
+<td>Two cardioids</td>
+<td>Capsules at one point, 90° to 135° apart</td>
+<td>Level differences only, fully mono compatible</td>
+</tr>
+<tr>
+<td>ORTF</td>
+<td>Two cardioids</td>
+<td>17 cm apart at 110°</td>
+<td>Level and time differences of up to 0.5 ms, wider image, mono compatible enough for most uses</td>
+</tr>
+<tr>
+<td>Spaced pair (AB)</td>
+<td>Two omnidirectional microphones</td>
+<td>40 cm to several metres apart</td>
+<td>Time differences, wide and spacious, comb filters in the mono sum</td>
+</tr>
+</tbody>
+</table>
+<p>In live sound, a stereo image reaches only the listeners near the centre between the two sides of the system, and
+the subwoofers and much of the audience hear a sum. Stereo pairs are therefore used for overheads, keyboards and
+ambience, often panned narrower than in a recording, and a pair whose mono sum sounds hollow is changed or used in
+mono. Audience microphones for a recording or a stream are the main use of a spaced pair.</p>
+<h3 id="pickup-di-or-microphone">Pickup, DI or microphone</h3>
+<p>A pickup or a DI takes the signal from the instrument itself. It has no bleed and no feedback, sounds the same every
+night and suits loud stages, but a piezo pickup in particular sounds harder than the instrument in the room. A
+microphone captures the acoustic sound, with bleed and feedback as its price. Electronic instruments always go
+through a DI or a line input, as the following sections describe.</p>
+<p>Where both are used on one source, the microphone signal arrives later. A microphone at 30 cm is 0.87 ms behind the
+pickup, and mixing the two gives a comb filter whose first notch is at 572 Hz. A delay on the pickup channel
+(<a href="12-signal-processing.html#alignment">chapter 12</a>) and a check of the polarity line them up.</p>
+<h2 id="di-boxes-and-instrument-inputs">DI boxes and instrument inputs</h2>
+<p>A DI (direct injection) box takes the output of an instrument, an amplifier or a playback device and turns it into a
+balanced, low-impedance signal at microphone level, so that it can run on the same multicore and into the same
+preamplifiers as the microphones.</p>
+<h3 id="why-they-are-needed">Why they are needed</h3>
+<p>An electric guitar or bass pickup has a source impedance of many kilohms, rising steeply with frequency through its
+inductance. It needs a load of about 1 MΩ, and a lower load dulls its tone. An unbalanced output also picks up hum on
+a long cable. A DI box provides the high input impedance, a balanced output and a ground separation.</p>
+<h3 id="passive-and-active">Passive and active</h3>
+<ul>
+<li><strong>Passive DI</strong> uses a transformer with a turns ratio of typically 10 to 12 to 1, which lowers the voltage by 20 to
+21.6 dB and the impedance by 100 to 144 times. It needs no power, isolates galvanically, and handles high levels well.
+Its input impedance is lower than that of an active DI, which suits line sources, keyboards and active basses better
+than passive pickups.</li>
+<li><strong>Active DI</strong> uses an amplifier with an input impedance of 1 MΩ or more, powered by phantom power or a battery. It
+suits passive pickups, and its output level is set for a microphone input.</li>
+</ul>
+<p>A ground lift switch separates the shield of the output from that of the input. It interrupts a ground loop between
+the stage equipment and the console, which chapter 17 discusses. A pad of 20 to 40 dB is needed for line-level and
+loudspeaker-level sources, and some DI boxes take the loudspeaker output of an instrument amplifier directly.</p>
+<h3 id="stereo-and-playback">Stereo and playback</h3>
+<p>Laptops, playback devices and keyboards usually feed a stereo DI with two channels. The ground loop between a laptop
+on mains power and the console is the most common source of hum on a stage today, and a transformer DI or a ground
+lift removes it.</p>
+<h3 id="preamplifiers-in-the-console">Preamplifiers in the console</h3>
+<p>The microphone preamplifier in the console or stagebox raises signals from around −60 dBu to line level or to the
+converter's working level, which can need up to about 70 dB of gain. Chapter 4 covers gain structure and chapter 11
+the console.</p>
+<h2 id="electronic-instruments">Electronic instruments</h2>
+<p>Drum machines, grooveboxes, synthesizers and samplers produce their signal electronically, so they need no
+microphone. Their outputs are line outputs, but they differ from the balanced +4 dBu outputs of professional
+equipment in several ways that decide how they are connected.</p>
+<ul>
+<li><strong>Unbalanced jacks.</strong> Most outputs are unbalanced 6.35 mm TS jacks, some are TRS jacks that are balanced or
+impedance-balanced. An unbalanced output picks up hum on a long cable and forms a ground loop with the console,
+so it runs a few metres at most to a line input or into a DI box next to the instrument.</li>
+<li><strong>Level.</strong> The nominal level lies anywhere between the consumer −10 dBV and the professional +4 dBu, and few
+manuals state the clip point. The level is checked at the console, as chapter 3 describes for consumer and DJ
+equipment.</li>
+<li><strong>Volume control.</strong> The master volume of the instrument sits in front of its output. It is set high and left
+there, so that the output stage works well above its noise, and the gain is set at the console. A volume that is
+turned up and down during a set moves the whole gain structure with it.</li>
+<li><strong>Main and individual outputs.</strong> Many drum machines and grooveboxes have a stereo main output and some individual
+outputs, which take single parts such as the kick drum out of the main mix. Separate channels for the kick and the
+bass let the console treat them on their own, at the cost of more inputs and more cables to check.</li>
+<li><strong>Headphone output.</strong> The headphone output is a power output for a low-impedance load, with its own volume and
+often its own noise. It is not used as a feed, except as an emergency when the main output has failed.</li>
+<li><strong>Mono and stereo.</strong> Some synthesizers have a single output, which goes to a mono channel or to both sides of a
+stereo channel. A stereo instrument feeds a stereo channel pair. The subwoofers usually receive a mono sum, and
+stereo effects that put the bass out of phase between the two sides cancel in that sum. A check with the channel
+pair switched to mono shows it before the event.</li>
+</ul>
+<p>Several instruments of one live act are often combined on a small mixer at the performer, which then sends one stereo
+mix to the console. That gives the performer control over the balance but adds a gain stage and a ground point, and
+<a href="11-mixing-consoles.html#sub-mixers-feeds-and-cascades">chapter 11</a> covers sub-mixers. Tempo sync between the
+instruments runs over MIDI clock or a sync signal and is covered in <a href="19-control-and-sync.html">chapter 19</a>.</p>
+<h2 id="turntables-and-phono">Turntables and phono</h2>
+<p>A turntable with a moving-magnet cartridge delivers a few millivolts, and the record is cut with the RIAA
+equalization, which reduces the bass and raises the treble. The phono stage amplifies the signal and applies the
+inverse curve. Relative to 1 kHz it raises 20 Hz by 19.3 dB and lowers 20 kHz by 19.6 dB.</p>
+<table>
+<thead>
+<tr>
+<th>Frequency</th>
+<th>20 Hz</th>
+<th>50 Hz</th>
+<th>100 Hz</th>
+<th>1 kHz</th>
+<th>10 kHz</th>
+<th>20 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RIAA playback curve</td>
+<td>+19.3 dB</td>
+<td>+16.9 dB</td>
+<td>+13.1 dB</td>
+<td>0 dB</td>
+<td>−13.7 dB</td>
+<td>−19.6 dB</td>
+</tr>
+</tbody>
+</table>
+<p>At 5 mV, which is −43.8 dBu, the phono stage needs about 36 dB of gain at 1 kHz to reach −10 dBV and about
+48 dB to reach +4 dBu. DJ mixers have phono stages built in, and a turntable is never connected to a line input,
+where it would sound thin and far too quiet.</p>
+<ul>
+<li><strong>Ground wire.</strong> The turntable's ground wire connects the tonearm and chassis to the ground terminal of the DJ
+mixer. Without it, a hum appears that the console cannot remove.</li>
+<li><strong>Acoustic feedback.</strong> The stylus picks up the vibration of the table it stands on. Low frequencies from the
+subwoofers reach the platter and the tonearm through the floor and the air, are amplified and played back, and
+build up into a low-frequency howl. The turntables stand on a heavy, stable surface that is decoupled from a stage
+floor, as far from the subwoofers as the layout allows, and a cardioid subwoofer arrangement
+(<a href="14-loudspeakers.html#cardioid-arrays">chapter 14</a>) reduces the level behind it. A high-pass filter in the phono
+channel removes rumble below the music.</li>
+<li><strong>Line-level players.</strong> CD players, media players and digital vinyl systems have line outputs and need no phono
+stage. A digital vinyl system reads a timecode record through the phono stage of its interface.</li>
+</ul>
+<h2 id="dj-mixers-and-controllers">DJ mixers and controllers</h2>
+<p>A DJ mixer is a sub-mixer with phono stages, and it reaches the system through its outputs.</p>
+<ul>
+<li><strong>Master output.</strong> The balanced XLR master output feeds the console or the system processor. The unbalanced RCA
+master output is used only on short cables. The master level is set so that the DJ mixer's meter stays below its
+red range, and the system's gain follows from that. A limiter on the master output, where the mixer has one,
+protects the system from a DJ who turns everything up, but the system's own limiters remain the protection
+(chapter 13).</li>
+<li><strong>Booth output.</strong> The booth output feeds the DJ's monitor with its own level control, independent of the master.
+<a href="18-stage-monitoring.html">Chapter 18</a> covers monitors.</li>
+<li><strong>Record output.</strong> A separate record or session output takes a recording or stream feed without touching the
+master.</li>
+</ul>
+<p>A DJ controller combines the control surface with an audio interface and works with software on a laptop. Its
+outputs are often unbalanced RCA or TRS, and its power often comes over USB from the laptop. The ground loop through
+the laptop's charger then reaches the controller's outputs as well, which the next section explains.</p>
+<h2 id="laptops-and-usb-audio">Laptops and USB audio</h2>
+<p>A laptop plays back through an audio interface, which may be built into a DJ controller or be a separate box. The
+laptop's own headphone socket is noisy, unbalanced and shares its ground with the charger, so it is avoided.</p>
+<ul>
+<li>
+<p><strong>Buffer and latency.</strong> The software hands audio to the interface in blocks. Each block adds its length in time,
+and a larger buffer is safer against dropouts but adds latency.</p>
+<table>
+<thead>
+<tr>
+<th>Buffer</th>
+<th>64 samples</th>
+<th>128 samples</th>
+<th>256 samples</th>
+<th>512 samples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At 48 kHz</td>
+<td>1.33 ms</td>
+<td>2.67 ms</td>
+<td>5.33 ms</td>
+<td>10.67 ms</td>
+</tr>
+<tr>
+<td>At 44.1 kHz</td>
+<td>1.45 ms</td>
+<td>2.90 ms</td>
+<td>5.80 ms</td>
+<td>11.61 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Pure playback tolerates a large buffer. A performer who plays instruments through the laptop needs a small one,
+and the round trip from key to sound is at least twice the buffer plus the converters.</p>
+</li>
+<li>
+<p><strong>Sample rate.</strong> The software, the interface and any digital connection to the console run at the same sample
+rate, or the computer resamples and some combinations drop out.</p>
+</li>
+<li>
+<p><strong>Settings.</strong> Power saving, sleep, notifications, automatic updates, Wi-Fi and Bluetooth are switched off for the
+show, and the laptop runs on its charger.</p>
+</li>
+<li>
+<p><strong>Hum.</strong> The charger connects the laptop to the mains, and its ground meets the console's ground through the
+audio cable. The hum that results is the most common hum on a stage today. A DI box with a transformer or a ground
+lift, or a USB isolator, breaks the loop. The protective earth of the charger or the console is never disconnected
+(<a href="17-power-grounding-safety.html">chapter 17</a>).</p>
+</li>
+</ul>
+<h2 id="gain-into-the-mixer">Gain into the mixer</h2>
+<p>Every source ends at a channel whose gain is set as <a href="04-dynamic-range-gain-structure.html">chapter 4</a> describes. The
+connection decides how much gain that channel needs.</p>
+<table>
+<thead>
+<tr>
+<th>Source and connection</th>
+<th>Level at the channel input</th>
+<th>Gain to the nominal +4 dBu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Professional line output, balanced</td>
+<td>+4 dBu</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td>Consumer line output, −10 dBV, short cable to a line input</td>
+<td>−7.8 dBu</td>
+<td>11.8 dB</td>
+</tr>
+<tr>
+<td>Consumer line output through a passive DI with 20 dB loss</td>
+<td>−27.8 dBu</td>
+<td>31.8 dB</td>
+</tr>
+<tr>
+<td>Turntable without phono stage, 5 mV</td>
+<td>−43.8 dBu</td>
+<td>not usable, the RIAA curve is missing</td>
+</tr>
+</tbody>
+</table>
+<p>A line source through a DI box arrives at the microphone preamplifier with a gain need similar to a loud
+microphone, which suits it well. A hot line output that clips the preamplifier even at its lowest gain needs the pad
+of the DI box or of the channel. The input list of an event names each source with its connection, so that the
+channels can be prepared before the performers arrive.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The coefficients of the supercardioid (0.37) and hypercardioid (0.25) and their null angles; check textbook
+definitions (Eargle, <em>The Microphone Book</em>).</li>
+<li>The proximity effect model <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>1</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>j</mi><mi>k</mi><mi>r</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|1 + 1/(2jkr)|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mord">∣</span></span></span></span></eq> for an ideal cardioid, and typical real values.</li>
+<li>Typical self-noise categories (below 15 dB(A) quiet, above 25 dB(A) audible).</li>
+<li>IEC 61938 phantom power values, tolerances and maximum currents for P48, P24 and P12.</li>
+<li>AES42 powering (10 V) and features.</li>
+<li>Typical turns ratios and input impedances of passive DI boxes.</li>
+<li>The 1 MΩ load for passive pickups.</li>
+<li>The maximum preamplifier gain of about 70 dB in current stageboxes.</li>
+<li>Output levels of moving-magnet cartridges, including DJ cartridges, and the usual phono input load of 47 kΩ.</li>
+<li>The RIAA time constants (3180 µs, 318 µs, 75 µs) and the optional IEC amendment below 20 Hz.</li>
+<li>Typical nominal and maximum output levels of drum machines, grooveboxes and DJ mixer master outputs.</li>
+<li>Interface round-trip latency figures beyond the buffer, for common USB audio interfaces.</li>
+<li>The miking positions in the table <em>Per instrument</em>, which are common rules of thumb, against the literature.</li>
+<li>The 3:1 rule and its usual statement, and the ORTF (17 cm, 110°) and XY angles.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Eargle, J.: <em>The Microphone Book</em>, Focal Press.</li>
+<li>Bartlett, B.: <em>Stereo Microphone Techniques</em>, Focal Press.</li>
+<li>IEC 61938, guidance on interconnections and matching values, including phantom power.</li>
+<li>AES42, digital interface for microphones.</li>
+<li>IEC 60098, analogue audio disk records and reproducing equipment (RIAA curve).</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §10.1 to §10.4
+(pp. 113–131) and §11.2 (pp. 152–154).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="08-specifications.html" rel="prev">← 8. Specifications</a>
+<a href="10-wireless.html" rel="next">10. Wireless microphones, in-ear monitors and intercom →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/09-sources.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

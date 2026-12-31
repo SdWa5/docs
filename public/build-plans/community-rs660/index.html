@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community RS660: 3D model of the three-way top – SdWa5</title>
+<meta name="description" content="Blender and GLB model of the Community RS660 from 1995, a three-way trapezoid top, drawn from its data sheet.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/community-rs660/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Community RS660: 3D model of the three-way top">
+<meta property="og:description" content="Blender and GLB model of the Community RS660 from 1995, a three-way trapezoid top, drawn from its data sheet.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/community-rs660/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/community-rs660/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../enclosure-types/">Speaker enclosure types</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="./" aria-current="page">Community RS660</a>
+<ul>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#inside">Inside</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../more-plans/">Speaker plans by others</a></li>
+<li><a href="../measuring-sound/">Measuring the sound of a cabinet</a></li>
+<li><a href="../measuring/">Measuring the size and weight of a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="community-rs660">Community RS660</h1>
+<div class="slides" role="radiogroup" aria-label="Pictures">
+<label><input type="radio" name="picture" autocomplete="off" checked><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The RS660" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The RS660" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The RS660" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The RS660" loading="lazy"><figcaption aria-hidden="true">The RS660</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-rear.webp" alt="The RS660 from behind" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-rear-light.webp" alt="The RS660 from behind" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-rear.webp" alt="The RS660 from behind" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-rear-light.webp" alt="The RS660 from behind" loading="lazy"><figcaption aria-hidden="true">The RS660 from behind</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The RS660 with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The RS660 with a banana for scale" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The RS660 with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The RS660 with a banana for scale" loading="lazy"><figcaption aria-hidden="true">The RS660 with a banana for scale</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="640" height="480" class="dark-only" src="section.svg" alt="The RS660 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The RS660 cut open, seen from the side" loading="lazy"></label><figure><img width="640" height="480" class="dark-only" src="section.svg" alt="The RS660 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The RS660 cut open, seen from the side" loading="lazy"><figcaption aria-hidden="true">The RS660 cut open, seen from the side</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The RS660 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The RS660 cut open in 3D" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The RS660 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The RS660 cut open in 3D" loading="lazy"><figcaption aria-hidden="true">The RS660 cut open in 3D</figcaption></figure>
+</div>
+<p>A three-way trapezoid <a href="../enclosure-types/#horn-hybrid">horn top</a> from 1995, 514 × 857 × 514 mm, modelled
+by hand from its data sheet.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td>None. The model follows the data sheet</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td><a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/standalone/community-rs660/community-rs660.glb">Turn it in the browser</a> · <a href="community-rs660.glb" download="">GLB</a> · <a href="community-rs660.blend" download="">Blender</a></td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Design by Community Professional Loudspeakers, whose <a href="https://downloads.biamp.com/assets/docs/default-source/discontinued/biamp_data_sheets_community_rs660_jun21.pdf">data sheet</a> is of 1995, model by SdWa5</td>
+</tr>
+</tbody>
+</table>
+<p>The outside is the data sheet's: 514 × 857 × 514 mm, a 310 mm back, four steel edges and four handles. The faceplate
+openings, ports, straps, screws, handles and bolts are scaled off its front and side drawings. Estimated is everything
+behind the faceplate, which the data sheet does not show: the horn depths, the port depth, the drivers, 18 mm walls,
+the 3 mm steel and a shelf between the mid and the LF section that the faceplate's strip implies.</p>
+<p>The build prints the modelled LF chamber against the 98 L the data sheet states. It comes to about 87.5 L, so the
+shelf position or the depths behind the faceplate are somewhat off. The outside is not affected.</p>
+<h2 id="drivers">Drivers</h2>
+<p>The <a href="https://downloads.biamp.com/assets/docs/default-source/discontinued/biamp_data_sheets_community_rs660_jun21.pdf">Community data sheet</a>
+rates the complete system. Both sensitivity values refer to 1 W at 1 m. The bandwidth explains the difference.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Rated power</th>
+<th>Frequency range</th>
+<th>Impedance</th>
+<th>Sensitivity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete RS660</td>
+<td>300 W RMS</td>
+<td>75–18,000 Hz</td>
+<td>8 Ω</td>
+<td>103 dB across that range, 108.4 dB from 400 to 4000 Hz</td>
+</tr>
+<tr>
+<td>LF, two 10″ woofers</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MF, M200</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HF, VHF100</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>A dash means the system sheet gives no separate rating for that driver. The crossover frequencies are
+650 Hz and 3 kHz.</p>
+<h2 id="inside">Inside</h2>
+<p><img width="640" height="480" class="dark-only" src="section.svg" alt="The RS660 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The RS660 cut open, seen from the side" loading="lazy">
+<img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The RS660 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The RS660 cut open in 3D" loading="lazy"></p>
+<p>The dashed lines show the ways of the sound. The horns are blue, the port is green and the chamber behind the cones is
+orange. The port stands behind the cut. Each woofer seats behind a round plate with a 142 mm opening into the horn.
+The space in front of the cone lets it move. The frame closes that space off from the rear chamber.
+The drawing follows the model. The 142 mm throat comes from the lower opening in the front drawing.
+The model uses it for both woofers. The flare depth, plate thickness and cone profiles are estimates.
+The cuts simplify the hardware that supports the coaxial horn.</p>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="community-rs660.blend" download=""><code>community-rs660.blend</code></a> is the model for Blender. Its text block <code>README</code> lists every
+dimension and whether it comes from the data sheet, is scaled off its drawings or is estimated.</li>
+<li><a href="community-rs660.glb" download=""><code>community-rs660.glb</code></a> is the same model for every other program.</li>
+</ul>
+<h2 id="measurements">Measurements</h2>
+<p>SdWa5 has not measured this cabinet yet.</p>
+<h2 id="licence">Licence</h2>
+<p>The design is Community Professional Loudspeakers'. The modelling is SdWa5's own, published under CC BY-SA 4.0.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../tha-fighter-horn-15/" rel="prev">← THA 15″ Fighter horn</a>
+<a href="../more-plans/" rel="next">Speaker plans by others →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/standalone/community-rs660/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

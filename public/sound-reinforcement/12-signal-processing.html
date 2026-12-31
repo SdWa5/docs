@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Signal processing – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers what the processors between the console and the amplifiers do, and what they cannot do. It covers equalizers, delay, reverb, dynamics…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/12-signal-processing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12. Signal processing">
+<meta property="og:description" content="This chapter answers what the processors between the console and the amplifiers do, and what they cannot do. It covers equalizers, delay, reverb, dynamics…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/12-signal-processing.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html" aria-current="page">12. Signal processing</a>
+<ul>
+<li><a href="#equalizers">Equalizers</a></li>
+<li><a href="#delay">Delay</a></li>
+<li><a href="#reverb">Reverb</a></li>
+<li><a href="#dynamics-processors">Dynamics processors</a></li>
+<li><a href="#loudspeaker-management">Loudspeaker management</a></li>
+<li><a href="#feedback-suppression-and-automatic-mixing">Feedback suppression and automatic mixing</a></li>
+<li><a href="#effects">Effects</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="12-signal-processing">12. Signal processing</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers what the processors between the console and the amplifiers do, and what they cannot do. It
+covers equalizers, delay, reverb, dynamics processors, loudspeaker management, feedback suppression, automatic mixing
+and the modulation effects. Filters, slopes and phase are explained in
+<a href="02-frequency-phase-time.html">chapter 2</a>, compression as range management in
+<a href="04-dynamic-range-gain-structure.html#compression-and-limiting-as-range-management">chapter 4</a>, and the measurement
+that guides equalization in chapter 16.</p>
+<p>Each of these functions used to be a separate box in a rack. Today
+almost all of them run inside the digital console or a loudspeaker processor, often several times per channel.
+What they do has changed less than where they sit.</p>
+<h2 id="equalizers">Equalizers</h2>
+<h3 id="kinds-of-filter">Kinds of filter</h3>
+<ul>
+<li><strong>Shelving filters</strong> raise or lower everything above or below a corner frequency by a set amount, like the bass and
+treble controls of a hi-fi amplifier. They suit broad tonal changes.</li>
+<li><strong>Parametric filters</strong> raise or lower a band around a centre frequency, with three controls for frequency, gain and
+bandwidth. The bandwidth is given as Q or in octaves, and a Q of 1.41 is one octave and 4.32 one third of an octave,
+as chapter 2 explains. Four to eight parametric bands per channel are standard on digital consoles.</li>
+<li><strong>High-pass and low-pass filters</strong> remove everything beyond a corner frequency, with a slope of 6 dB per octave per
+order. They are covered in chapter 2.</li>
+<li><strong>Graphic equalizers</strong> have a fixed set of bands, each with a slider, so the positions of the sliders draw a rough
+picture of the correction. A third-octave graphic has 31 bands on the ISO 266 centre frequencies from 20 Hz to
+20 kHz.</li>
+</ul>
+<p>Older designs include sweep equalizers, which have an adjustable frequency but a fixed bandwidth, and the
+so-called paragraphic, which is a set of parametric bands. Both are forms of the parametric filter today.</p>
+<h3 id="graphic-equalizers-in-detail">Graphic equalizers in detail</h3>
+<p>The bands of a graphic overlap. Two behaviours are common.</p>
+<ul>
+<li><strong>Constant Q.</strong> Each band keeps its bandwidth whatever its gain, so a small boost is as narrow as a large one.
+Neighbouring bands then combine with ripple between their centres.</li>
+<li><strong>Proportional Q.</strong> The bandwidth narrows as the gain rises, so a small boost is broad and gentle and a large cut is
+narrow. Neighbouring bands combine more smoothly at small settings.</li>
+</ul>
+<p>Neither shape matches the slider picture exactly. When two adjacent sliders are both raised by 6 dB, the response
+between them rises by more or less than 6 dB depending on the design, and a single slider at full cut narrows or
+widens differently from its neighbours. The graphic shows the intent, while the response curve on a digital console
+shows the result, which is the one to trust.</p>
+<h3 id="what-equalization-can-and-cannot-fix">What equalization can and cannot fix</h3>
+<p>An equalizer changes the level of a band for everybody who hears the system. It fixes problems that are the same at
+every seat, such as the tonal balance of a loudspeaker, the build-up of low frequencies from several boxes and the
+air absorption at a distance. It cannot fix a problem that differs from seat to seat.</p>
+<ul>
+<li><strong>Comb filters</strong> from two sources or a reflection put notches at frequencies that change with the position, as
+chapter 2 shows. A boost at a notch at one seat fills nothing there, because the notch is a cancellation, and adds
+a peak at the next seat.</li>
+<li><strong>Room modes</strong> below the Schroeder frequency differ by position too, as chapter 7 shows.</li>
+<li><strong>Gaps between the ways of a loudspeaker</strong> at the crossover come from the alignment of the drivers. An equalizer can
+lift the band, but the cancellation stays, and it moves with the listening angle.</li>
+<li><strong>Reverberation</strong> is energy that the room returns late. An equalizer that lowers a band lowers the direct sound in
+that band too.</li>
+</ul>
+<p>Why tuning with an analyser that shows only level misleads is covered in chapter 5. Modern
+transfer-function measurement averages several positions and shows the phase and the coherence. Corrections where
+the coherence is low address reflections and are mostly wasted. Chapter 20 describes system tuning.</p>
+<h3 id="linear-phase-and-dynamic-equalizers">Linear phase and dynamic equalizers</h3>
+<p>A conventional equalizer filter is minimum phase, so it changes the phase together with the level, which chapter 2
+explains. An FIR filter can be linear phase, changing the level without the phase, at the cost of latency. In
+loudspeaker processors, FIR filters are used to correct the phase response of a loudspeaker and to build crossovers
+without phase shift.</p>
+<p>A dynamic equalizer applies a band's boost or cut only when the level in that band exceeds a threshold. It suits
+problems that come and go, such as a harsh resonance on loud notes of a singer, a boomy note on a bass guitar or
+sibilance.</p>
+<h2 id="delay">Delay</h2>
+<p>A delay holds the signal back for a set time. Its uses in sound reinforcement are alignment and effect.</p>
+<h3 id="alignment">Alignment</h3>
+<p>Sound in air travels 0.343 m per millisecond. A delay that matches a distance brings two sources into time.</p>
+<table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>Delay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 m</td>
+<td>2.92 ms</td>
+</tr>
+<tr>
+<td>3 m</td>
+<td>8.75 ms</td>
+</tr>
+<tr>
+<td>10 m</td>
+<td>29.15 ms</td>
+</tr>
+<tr>
+<td>20 m</td>
+<td>58.31 ms</td>
+</tr>
+<tr>
+<td>40 m</td>
+<td>116.62 ms</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Delay loudspeakers.</strong> A loudspeaker 40 m from the main system receives a delay of about 117 ms so that its sound
+arrives with the main system's. A further few milliseconds, often 5 to 15 ms, make the main system arrive first,
+so that the precedence effect keeps the image on the stage, as chapter 5 explains. Chapter 20 sets the times by
+measurement.</li>
+<li><strong>Front fills and subwoofers.</strong> The front fills along the stage edge and a subwoofer array on the ground are aligned
+to the main system at the seats where they overlap.</li>
+<li><strong>Microphones on one source.</strong> A microphone close to a guitar cabinet and another further away are aligned in the
+console to avoid a comb filter in the mix.</li>
+</ul>
+<h3 id="history">History</h3>
+<p>Tape echo and analog bucket-brigade delays have given way to digital ones. All delay is
+digital today, with any length, no loss of quality and a resolution of one sample, which is 21 µs at 48 kHz.</p>
+<h2 id="reverb">Reverb</h2>
+<p>Reverb adds the decay of a room to a dry signal. In a live system it gives close-miked vocals and instruments the
+sense of space that they lose by being picked up from a few centimetres away.</p>
+<p>Reverb was once made physically, in rooms, ducts, springs and steel plates. Two digital methods are in use today.</p>
+<ul>
+<li><strong>Algorithmic reverb</strong> builds the decay from networks of delays and filters. It offers parameters such as the decay
+time, the pre-delay before the reverb starts, the size, the damping of high frequencies and the density of the early
+reflections. Simulations of plates and springs are among its presets.</li>
+<li><strong>Convolution reverb</strong> applies a measured impulse response of a real room or device. It sounds like that room, but it
+offers fewer controls and needs more processing.</li>
+</ul>
+<p>In a live room, the reverb of the system adds to the room's own reverberation. A reverberant hall needs less of it,
+and a reverb with a long tail on a vocal in a hall with 2 s of reverberation mostly reduces intelligibility. A
+pre-delay of 20 to 60 ms keeps the start of each word dry, and a high-pass filter on the reverb return keeps it out of
+the low frequencies that the room already has plenty of.</p>
+<h2 id="dynamics-processors">Dynamics processors</h2>
+<h3 id="compressor-and-limiter">Compressor and limiter</h3>
+<p>A compressor reduces the level of the signal above a threshold by a ratio. With a threshold of −20 dB and a ratio of
+4 to 1, a signal 12 dB over the threshold comes out 3 dB over it.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Gain reduction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−30 dB</td>
+<td>−30 dB</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td>−20 dB</td>
+<td>−20 dB</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td>−12 dB</td>
+<td>−18 dB</td>
+<td>6 dB</td>
+</tr>
+<tr>
+<td>−8 dB</td>
+<td>−17 dB</td>
+<td>9 dB</td>
+</tr>
+<tr>
+<td>0 dB</td>
+<td>−15 dB</td>
+<td>15 dB</td>
+</tr>
+</tbody>
+</table>
+<p>The controls are the same on every compressor.</p>
+<ul>
+<li><strong>Threshold and ratio</strong> set where and how strongly it acts. A ratio of 10 to 1 or more acts as a limiter.</li>
+<li><strong>Attack</strong> sets how quickly the gain falls when the signal rises above the threshold, typically from under a
+millisecond to about 100 ms. A slower attack lets the start of a note through, which keeps punch.</li>
+<li><strong>Release</strong> sets how quickly the gain returns, typically from 50 ms to over a second. A short release pumps audibly,
+a long one holds the level down after a loud passage.</li>
+<li><strong>Knee</strong> sets whether the ratio applies suddenly at the threshold (hard knee) or gradually around it (soft knee).</li>
+<li><strong>Make-up gain</strong> restores the level lost to compression.</li>
+</ul>
+<h3 id="newer-forms">Newer forms</h3>
+<ul>
+<li><strong>Look-ahead limiter.</strong> The processor delays the signal by a few milliseconds and reacts to what is coming, so it
+can catch a peak completely. It is standard in loudspeaker processors, where a missed peak can damage a driver.</li>
+<li><strong>True-peak limiter.</strong> It limits the level between the samples, which matters before a converter or a lossy codec.</li>
+<li><strong>Multiband compressor.</strong> Splits the signal into bands and compresses each separately, so a loud bass note does not
+pull down the voice.</li>
+<li><strong>De-esser.</strong> Compresses only the sibilant band, typically between 4 and 10 kHz, when it exceeds a threshold.</li>
+<li><strong>Sidechain.</strong> The detector listens to a filtered or a different signal from the one it controls, which is how a
+de-esser and a ducker work.</li>
+</ul>
+<h3 id="gate-expander-and-ducker">Gate, expander and ducker</h3>
+<p>A gate mutes a signal below a threshold, and an expander lowers it by a ratio. On a drum kit, a gate on each tom
+removes the bleed from the rest of the kit, and on a noisy instrument it removes the hum between notes. A gate needs a
+range, so that it lowers rather than mutes when that sounds more natural, and a hold time and hysteresis, so that it
+does not chatter at the threshold. A gate can also be keyed from another source, such as a kick drum
+gating a bass tone, on any console with sidechain inputs.</p>
+<p>A ducker lowers one signal when another is present, such as the background music when a presenter speaks.</p>
+<h2 id="loudspeaker-management">Loudspeaker management</h2>
+<p>A loudspeaker management processor sits between the console and the amplifiers and turns a mix into what each
+amplifier channel needs. It combines several functions that were once separate boxes.</p>
+<ul>
+<li><strong>Crossover.</strong> Splits the signal into the bands for subwoofers, low, mid and high drivers, with chosen filter types
+and slopes, as chapter 2 explains.</li>
+<li><strong>Delay.</strong> Aligns the drivers within a box and the boxes within a system.</li>
+<li><strong>Equalization.</strong> Corrects the loudspeaker's response and the system's response in the room.</li>
+<li><strong>Limiters.</strong> Protect each driver and amplifier, with thresholds set from the amplifier's gain and the driver's power
+rating, as chapter 4 shows. A peak limiter protects against clipping and excursion, and an RMS limiter against
+heat over time.</li>
+<li><strong>Polarity and gain</strong> for each output.</li>
+</ul>
+<p>Many amplifiers now contain this processing, and loudspeaker manufacturers supply presets that set it for their boxes.
+A preset from the manufacturer is usually the better start than one built by ear.</p>
+<h2 id="feedback-suppression-and-automatic-mixing">Feedback suppression and automatic mixing</h2>
+<h3 id="feedback-suppressors">Feedback suppressors</h3>
+<p>A feedback suppressor detects a frequency that rings, by its steady and growing sine-like character, and places a
+narrow notch on it. Fixed notches are set during the ring-out before the show, and dynamic ones follow new feedback
+during it and are released when it stops. A good suppressor gains a few decibels of gain before feedback with little
+audible change. A suppressor that is allowed too many notches cuts into the programme and can mistake a sustained
+note for feedback. Chapter 7 describes the manual ring-out.</p>
+<h3 id="automatic-mixers">Automatic mixers</h3>
+<p>An automatic mixer opens the microphone of whoever is talking and lowers the others. The most common method, gain
+sharing, distributes a constant total gain among the microphones in proportion to their levels. A single talker gets
+full gain, and two talkers at equal level each get −3 dB, so the system behaves as if one microphone were open. The
+gain before feedback that chapter 6 loses with the number of open microphones, 3 dB per doubling, is gained back.
+Automatic mixers are standard for panel discussions, conferences and council meetings, and many digital consoles have
+one built in.</p>
+<h2 id="effects">Effects</h2>
+<p>Flangers, phasers and exciters remain in use as effects rather than corrections.</p>
+<ul>
+<li><strong>Flanger and chorus.</strong> Mix the signal with a copy that is delayed by a few milliseconds, with the delay slowly
+varied. A delay of 1 ms places the first notch of the resulting comb filter at 500 Hz and one of 5 ms at 100 Hz.</li>
+<li><strong>Phaser.</strong> Mixes the signal with a copy passed through all-pass filters, which shift the phase and produce fewer,
+irregularly spaced notches.</li>
+<li><strong>Exciter.</strong> Adds generated harmonics to the high frequencies to make a signal brighter and more present. Used
+sparingly on dull sources, it can help a voice through a dense mix.</li>
+<li><strong>Pitch correction and harmonisers</strong> process vocals in real time and are common in some styles of music.</li>
+</ul>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p>The rig's DSP 8x8 was measured on the bench after the MARK Salzburg event, and three findings illustrate this chapter.
+Its limiters act on the peak, and their threshold holds a 100 Hz signal about 2.2 dB higher than a 1 kHz one. Its
+compressors produce an image of the signal mirrored around 24 kHz while they reduce gain, so a bus compressor that
+works all the time colours the top end, while a limiter that catches the odd peak costs nothing. The automatic
+equalization of one Tecnare top left a hollow of 8.5 dB at 2.5 kHz between its two ways, which the crossover rather
+than the equalizer has to close.</p>
+<p>The findings and their consequences for the rig are in
+<a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#on-the-bench-2026-09-29">On the bench, 2026-09-29</a>. The raw measurements are in
+<a href="../dsp/measurements.html#b3-limiter-and-threshold">B3, limiter and threshold</a> and
+<a href="../dsp/measurements.html#auto-eq-and-gain-rider-on-the-device">Auto EQ and gain rider on the device</a>,
+and the tools that took them in <a href="../software/dsp-editor/auto-eq/">Gain rider, compressor, auto EQ and measurements</a>.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The behaviour of constant-Q and proportional-Q graphic equalizers when adjacent bands are combined; check
+Rane and other manufacturer notes.</li>
+<li>The typical ranges of attack (under 1 ms to 100 ms) and release (50 ms to over 1 s).</li>
+<li>The precedence offset of 5 to 15 ms for delay loudspeakers.</li>
+<li>The de-esser band of 4 to 10 kHz.</li>
+<li>Gain-sharing automatic mixing (Dugan) and its constant total gain.</li>
+<li>The detection methods of feedback suppressors.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>ISO 266, preferred frequencies.</li>
+<li>Dugan, D.: Automatic microphone mixing, <em>JAES</em> 23, 1975.</li>
+<li>SdWa5: <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">Signal chain</a>, section <em>On the bench, 2026-09-29</em>;
+<a href="../dsp/measurements.html">Measurements</a>; <a href="../software/dsp-editor/auto-eq/">Automation</a>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §14 (pp. 244–280).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="11-mixing-consoles.html" rel="prev">← 11. Mixing consoles</a>
+<a href="13-power-amplifiers.html" rel="next">13. Power amplifiers →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/12-signal-processing.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

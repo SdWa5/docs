@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achenbach 18 inch subwoofer: FreeCAD model and 3D view – SdWa5</title>
+<meta name="description" content="FreeCAD drawing, STL and 3D model of the Achenbach 18 inch subwoofer, 600 × 600 × 700 mm, with driver cut-out and corner braces.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/achenbach-18/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Achenbach 18 inch subwoofer: FreeCAD model and 3D view">
+<meta property="og:description" content="FreeCAD drawing, STL and 3D model of the Achenbach 18 inch subwoofer, 600 × 600 × 700 mm, with driver cut-out and corner braces.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/achenbach-18/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/achenbach-18/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../enclosure-types/">Speaker enclosure types</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="./" aria-current="page">Achenbach 18″ subwoofer</a>
+<ul>
+<li><a href="#inside">Inside</a></li>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#cad">CAD</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../more-plans/">Speaker plans by others</a></li>
+<li><a href="../measuring-sound/">Measuring the sound of a cabinet</a></li>
+<li><a href="../measuring/">Measuring the size and weight of a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="achenbach-18-subwoofer">Achenbach 18″ subwoofer</h1>
+<div class="slides" role="radiogroup" aria-label="Pictures">
+<label><input type="radio" name="picture" autocomplete="off" checked><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The Achenbach 18" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The Achenbach 18" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The Achenbach 18" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The Achenbach 18" loading="lazy"><figcaption aria-hidden="true">The Achenbach 18</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-grille.webp" alt="The Achenbach 18 with its grille" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-grille-light.webp" alt="The Achenbach 18 with its grille" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-grille.webp" alt="The Achenbach 18 with its grille" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-grille-light.webp" alt="The Achenbach 18 with its grille" loading="lazy"><figcaption aria-hidden="true">The Achenbach 18 with its grille</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The Achenbach 18 with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The Achenbach 18 with a banana for scale" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The Achenbach 18 with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The Achenbach 18 with a banana for scale" loading="lazy"><figcaption aria-hidden="true">The Achenbach 18 with a banana for scale</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="640" height="480" class="dark-only" src="section.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy"></label><figure><img width="640" height="480" class="dark-only" src="section.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy"><figcaption aria-hidden="true">The Achenbach 18 cut open, seen from the side</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"><figcaption aria-hidden="true">The Achenbach 18 cut open in 3D</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/achenbach-18-level.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/achenbach-18-level-light.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/achenbach-18-level.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/achenbach-18-level-light.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"><figcaption aria-hidden="true">Level of the Achenbach 18, the SKRAM and the Flexy at 1 m</figcaption></figure>
+</div>
+<p>An 18″ <a href="../enclosure-types/#bass-reflex">bass reflex</a> subwoofer of the Achenbach design, 600 × 600 × 700 mm. SdWa5
+drew the FreeCAD model, whose panel geometry matches the panel sizes Achenbach publishes.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td><a href="https://lsv-achenbach.de/images/lautsprecher/plaene/pdf/18-195l.pdf">Achenbach's plan</a> with a parts list, in German</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td><a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/published/achenbach-18/achenbach-18.glb">Turn it in the browser</a> · <a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/published/achenbach-18/achenbach-18-grille.glb">with its grille</a> · <a href="achenbach-18.glb" download="">GLB</a> · <a href="achenbach-18-grille.glb" download="">GLB with its grille</a> · <a href="#cad">CAD</a></td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Design by <a href="https://lsv-achenbach.de/">Achenbach</a>, CAD by SdWa5</td>
+</tr>
+<tr>
+<td>At SdWa5</td>
+<td><a href="https://sdwa5.org/Hardware/">Number and power</a> · <a href="#drivers">Drivers</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="inside">Inside</h2>
+<p><img width="640" height="480" class="dark-only" src="section.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Achenbach 18 cut open, seen from the side" loading="lazy">
+<img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Achenbach 18 cut open in 3D" loading="lazy"></p>
+<p>The dashed lines show the ways of the sound. The ports are green and the chamber behind the cone is orange. The ports
+stand in the corners, behind the cut.</p>
+<h2 id="drivers">Drivers</h2>
+<p>Ours carry the B&amp;C 18TBW100 (<a href="https://www.bcspeakers.com/en/products/lf-driver/18-0/8/18tbw100">data sheet</a>).</p>
+<h3 id="driver-sensitivity">Driver sensitivity</h3>
+<p>Each row describes one driver. Power is the maker's nominal or AES rating. The frequency range describes
+the driver's response, not the recommended crossover. Sensitivity is the maker's rating at 2.83 V and 1 m.
+Loudspeaker Database lists 1 W at 1 m in an infinite baffle. Different test conditions can give different numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Rated power</th>
+<th>Frequency range</th>
+<th>Impedance</th>
+<th>Sensitivity</th>
+<th>Other source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18TBW100</td>
+<td>1500 W nominal</td>
+<td>35–1000 Hz</td>
+<td>8 Ω</td>
+<td>96 dB</td>
+<td><a href="https://loudspeakerdatabase.com/BC/18TBW100_8%CE%A9">94 dB, Loudspeaker Database</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="achenbach-18.glb" download=""><code>achenbach-18.glb</code></a> is the SdWa5 build of the cabinet. It stands open, so the driver is in view.</li>
+<li><a href="achenbach-18-grille.glb" download=""><code>achenbach-18-grille.glb</code></a> is the same cabinet with a grille across the whole front.</li>
+</ul>
+<h2 id="cad">CAD</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="achenbach-18.FCStd" download=""><code>achenbach-18.FCStd</code></a></td>
+<td>The FreeCAD model, 600 × 700 × 600 mm with the driver cut-out and corner braces</td>
+<td>SdWa5</td>
+</tr>
+<tr>
+<td><a href="achenbach-18.stl" download=""><code>achenbach-18.stl</code></a></td>
+<td>Its solids meshed with <code>ddev mesh-convert</code>, in millimetres. The spec's <code>mesh_override</code></td>
+<td>SdWa5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measurements">Measurements</h2>
+<p>One cabinet, measured indoors on 2026-09-29 with the mic about 1 m in front of it and played full range, stays within
+about 4 dB of flat from 40 to 125 Hz and is 10 dB down at 31.5 Hz. One mic position in a room can move a band below
+300 Hz by several dB.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/achenbach-18-level.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/achenbach-18-level-light.svg" alt="Level of the Achenbach 18, the SKRAM and the Flexy at 1 m" loading="lazy"></p>
+<p>0 dB is each curve's own mean from 40 to 125 Hz. The measurements page lists
+<a href="../../dsp/measurements.html#s2-subs">the numbers</a>.</p>
+<h2 id="licence">Licence</h2>
+<p>The design is Achenbach's. The FreeCAD model and the mesh derived from it are SdWa5's own drawings, published under
+CC BY-SA 4.0.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../skram/" rel="prev">← SKRAM</a>
+<a href="../eighteensound-2way-15/" rel="next">Eighteen Sound 15″ 2-way top →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/published/achenbach-18/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

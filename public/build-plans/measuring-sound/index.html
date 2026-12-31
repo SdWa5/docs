@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure the frequency response of a speaker – SdWa5</title>
+<meta name="description" content="Step by step to the frequency response of a speaker cabinet, with a microphone, an audio interface and the free Open Sound Meter.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/measuring-sound/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to measure the frequency response of a speaker">
+<meta property="og:description" content="Step by step to the frequency response of a speaker cabinet, with a microphone, an audio interface and the free Open Sound Meter.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/measuring-sound/">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../enclosure-types/">Speaker enclosure types</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../more-plans/">Speaker plans by others</a></li>
+<li><a href="./" aria-current="page">Measuring the sound of a cabinet</a>
+<ul>
+<li><a href="#what-it-takes">What it takes</a></li>
+<li><a href="#set-up">Set-up</a></li>
+<li><a href="#measurement">Measurement</a></li>
+<li><a href="#reading-the-curve">Reading the curve</a></li>
+<li><a href="#how-our-graphs-were-made">How our graphs were made</a></li>
+<li><a href="#more">More</a></li>
+</ul>
+</li>
+<li><a href="../measuring/">Measuring the size and weight of a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="measuring-the-sound-of-a-cabinet">Measuring the sound of a cabinet</h1>
+<p>A microphone, an audio interface and a free program show how loud a cabinet plays at each frequency. The program compares
+the test signal with what the microphone hears. Size and weight have <a href="../measuring/">a page of their own</a>.</p>
+<h2 id="what-it-takes">What it takes</h2>
+<ul>
+<li><strong>Measurement microphone</strong> with a stand and its calibration file</li>
+<li><strong>Audio interface</strong> with two inputs, two outputs and 48 V for the microphone</li>
+<li><strong>Cable from output 2 to input 2</strong>, which tells the program what was played</li>
+<li><strong><a href="https://opensoundmeter.com/">Open Sound Meter</a></strong>, free software for Windows, macOS and Linux</li>
+</ul>
+<h2 id="set-up">Set-up</h2>
+<p><img width="640" height="430" class="dark-only" src="setup.svg" alt="Cables of a measurement. Output 1 feeds the amplifier and the cabinet, output 2 leads straight back to input 2, and the microphone feeds input 1" loading="lazy"><img width="640" height="430" class="light-only" src="setup-light.svg" alt="Cables of a measurement. Output 1 feeds the amplifier and the cabinet, output 2 leads straight back to input 2, and the microphone feeds input 1" loading="lazy"></p>
+<ol>
+<li>Place the cabinet outdoors and away from walls if you can, because a room adds peaks and dips of its own to the bass.</li>
+<li>Put the microphone on the axis of the cabinet, 1 m in front of it.</li>
+<li>Connect output 1 to the amplifier, output 2 to input 2 and the microphone to input 1.</li>
+<li>Turn the amplifier down before you switch it on.</li>
+</ol>
+<h2 id="measurement">Measurement</h2>
+<ol>
+<li>In the generator, choose the signal &quot;Pink&quot; and send it to outputs 1 and 2.</li>
+<li>In the measurement, choose input 1 as &quot;M&quot; and input 2 as &quot;R&quot;, and open the calibration file of the microphone.</li>
+<li>Start the generator and turn the amplifier up until the microphone is well above the noise of the place. Stay at a
+moderate level, because the noise also holds notes below the tuning of the cabinet, where
+<a href="../../sound-reinforcement/14-loudspeakers.html#how-loudspeakers-fail">its cone moves freely</a>.</li>
+<li>Click the estimated delay to apply it. It covers the way of the sound to the microphone, 2.9 ms for 1 m, and the
+delay of the devices.</li>
+<li>Switch the averaging on, wait until the curve stands still, and store it.</li>
+</ol>
+<h2 id="reading-the-curve">Reading the curve</h2>
+<ul>
+<li><strong>Magnitude</strong> is the level at each frequency.</li>
+<li><strong>Coherence</strong> tells how much of what the microphone hears comes from the test signal. Where it is low, the curve does
+not count.</li>
+<li><strong>One place in a room</strong> can move the bass below 300 Hz by several dB. Cabinets compare well only on the same spot.</li>
+</ul>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-level.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-level-light.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"></p>
+<p>These are three of our subwoofers. 0 dB is each curve's own mean from 40 to 125 Hz.</p>
+<h2 id="how-our-graphs-were-made">How our graphs were made</h2>
+<p>SdWa5 measures with its own command, <a href="../../software/dsp-editor/auto-eq/#measurements-sdwa5-dspmeasure"><code>sdwa5-dsp:measure</code></a>,
+which plays the test noise of our DSP. The steps above follow the documentation of Open Sound Meter, and nobody at SdWa5 has
+run them with that program yet.</p>
+<p>For the graph above, one cabinet of each type played pink noise for 10 s indoors on 2026-09-29, with the microphone about
+1 m in front of it. The curves are the levels at the microphone in third octaves. The measurements page has
+<a href="../../dsp/measurements.html#setup-of-the-speaker-test">the set-up</a> and
+<a href="../../dsp/measurements.html#s2-subs">the numbers</a>.</p>
+<h2 id="more">More</h2>
+<ul>
+<li><a href="../../sound-reinforcement/16-measurement.html">Chapter 16</a> of the handbook explains the analyzers and where a microphone
+stands. It also shows what <a href="../../sound-reinforcement/16-measurement.html#the-impedance-curve">the impedance curve</a> says about
+a box.</li>
+<li><a href="../../sound-reinforcement/20-system-design-and-tuning.html">Chapter 20</a> tunes a whole system with these measurements.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../more-plans/" rel="prev">← Speaker plans by others</a>
+<a href="../measuring/" rel="next">Measuring the size and weight of a cabinet →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/measuring-sound.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

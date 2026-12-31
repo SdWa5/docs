@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Dynamic range, headroom and gain structure – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers how loud and how quiet a system can be at the same time, where its limits sit, and how to set the gain of every stage so the programme…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/04-dynamic-range-gain-structure.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4. Dynamic range, headroom and gain structure">
+<meta property="og:description" content="This chapter answers how loud and how quiet a system can be at the same time, where its limits sit, and how to set the gain of every stage so the programme…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/04-dynamic-range-gain-structure.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html" aria-current="page">4. Dynamic range, headroom and gain structure</a>
+<ul>
+<li><a href="#three-ranges">Three ranges</a></li>
+<li><a href="#the-programme-and-the-system">The programme and the system</a></li>
+<li><a href="#how-much-headroom">How much headroom</a></li>
+<li><a href="#gain-structure-in-a-digital-chain">Gain structure in a digital chain</a></li>
+<li><a href="#matching-the-stages-after-the-console">Matching the stages after the console</a></li>
+<li><a href="#compression-and-limiting-as-range-management">Compression and limiting as range management</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="4-dynamic-range-headroom-and-gain-structure">4. Dynamic range, headroom and gain structure</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers how loud and how quiet a system can be at the same time, where its limits sit, and how to set
+the gain of every stage so the programme stays between the noise floor and the clip point. It defines dynamic range,
+headroom and signal-to-noise ratio, works through a gain chain from microphone to converter, shows how the outputs of
+a console, a processor and an amplifier are matched, and explains how compression fits a wide programme into a
+narrower system.</p>
+<h2 id="three-ranges">Three ranges</h2>
+<p><strong>Dynamic range</strong> is the distance in decibels between the loudest and the quietest part of something. For a
+programme it is the distance from its highest peak to its quietest passage, or to the noise around it if that noise
+masks the quietest passage. For a system it is the distance from its maximum output, where it clips, to its noise
+floor.</p>
+<p><strong>Headroom</strong> is the distance from the nominal level, where the programme sits most of the time, to the clip point.
+It is the reserve for peaks.</p>
+<p><strong>Signal-to-noise ratio</strong> (S/N) is the distance from the nominal level down to the noise floor.</p>
+<figure class="diagram"><svg id="diagram-4" width="168" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="482" viewBox="4 4 168 482" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-4{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-4 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-4 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-4 .error-icon{fill:#552222;}#diagram-4 .error-text{fill:#552222;stroke:#552222;}#diagram-4 .edge-thickness-normal{stroke-width:1px;}#diagram-4 .edge-thickness-thick{stroke-width:3.5px;}#diagram-4 .edge-pattern-solid{stroke-dasharray:0;}#diagram-4 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-4 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-4 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-4 .marker{fill:#666;stroke:#666;}#diagram-4 .marker.cross{stroke:#666;}#diagram-4 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-4 p{margin:0;}#diagram-4 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-4 .cluster-label text{fill:#333;}#diagram-4 .cluster-label span{color:#333;}#diagram-4 .cluster-label span p{background-color:transparent;}#diagram-4 .label text,#diagram-4 span{fill:#000000;color:#000000;}#diagram-4 .node rect,#diagram-4 .node circle,#diagram-4 .node ellipse,#diagram-4 .node polygon,#diagram-4 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-4 .rough-node .label text,#diagram-4 .node .label text,#diagram-4 .image-shape .label,#diagram-4 .icon-shape .label{text-anchor:middle;}#diagram-4 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-4 .rough-node .label,#diagram-4 .node .label,#diagram-4 .image-shape .label,#diagram-4 .icon-shape .label{text-align:center;}#diagram-4 .node.clickable{cursor:pointer;}#diagram-4 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-4 .arrowheadPath{fill:#333333;}#diagram-4 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-4 .flowchart-link{stroke:#666;fill:none;}#diagram-4 .edgeLabel{background-color:white;text-align:center;}#diagram-4 .edgeLabel p{background-color:white;}#diagram-4 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-4 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-4 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-4 .cluster text{fill:#333;}#diagram-4 .cluster span{color:#333;}#diagram-4 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-4 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-4 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-4 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-4 rect.text{fill:none;stroke-width:0;}#diagram-4 .icon-shape,#diagram-4 .image-shape{background-color:white;text-align:center;}#diagram-4 .icon-shape p,#diagram-4 .image-shape p{background-color:white;padding:2px;}#diagram-4 .icon-shape .label rect,#diagram-4 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-4 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-4 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-4 .node .neo-node{stroke:#999;}#diagram-4 [data-look="neo"].node rect,#diagram-4 [data-look="neo"].cluster rect,#diagram-4 [data-look="neo"].node polygon{stroke:url(#diagram-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-4 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-4 [data-look="neo"].node path{stroke:url(#diagram-4-gradient);stroke-width:1px;}#diagram-4 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-4 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-4 [data-look="neo"].node circle{stroke:url(#diagram-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-4 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-4 [data-look="neo"].icon-shape .icon{fill:url(#diagram-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-4 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-4 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-4_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-4_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-4_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-4_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-4_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-4_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-4_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-4_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-4_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-4_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-4_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-4_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M88,108L88,209" id="diagram-4-L_clip_nom_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 101 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_clip_nom_0" data-points="W3sieCI6ODgsInkiOjEwOH0seyJ4Ijo4OCwieSI6MjA5fV0=" data-look="neo"></path><path d="M88,305L88,406" id="diagram-4-L_nom_floor_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 101 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_nom_floor_0" data-points="W3sieCI6ODgsInkiOjMwNX0seyJ4Ijo4OCwieSI6NDA2fV0=" data-look="neo"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(87.5234375, 158.5)"><g class="label" data-id="L_clip_nom_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-38.0234375" y="0" width="76.046875" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">headroom</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(87.8671875, 355.5)"><g class="label" data-id="L_nom_floor_0" transform="translate(-0.046875, -10.5)"><g><rect class="background" style="" x="-71.8203125" y="0" width="143.734375" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">signal-to-noise</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ratio</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="diagram-4-flowchart-clip-0" data-look="neo" transform="translate(88, 60)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Clip point<br>e.g. +24 dBu or 0 dBFS</p></span></div></foreignObject></g></g><g class="node default" id="diagram-4-flowchart-nom-1" data-look="neo" transform="translate(88, 257)"><rect class="basic label-container" style="" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Nominal level<br>e.g. +4 dBu or −20 dBFS</p></span></div></foreignObject></g></g><g class="node default" id="diagram-4-flowchart-floor-3" data-look="neo" transform="translate(88, 442)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Noise floor<br>e.g. −90 dBu</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-4-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-4-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-4-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<p>All three are differences, so they are given in plain dB, never in dBu or dB SPL. A system with a nominal level of
++4 dBu, a clip point of +24 dBu and a noise floor of −90 dBu has 20 dB of headroom, 94 dB of S/N and a dynamic range
+of 114 dB.</p>
+<p>Headroom plus S/N equals the dynamic range as defined here. One subtlety remains.
+A listener can follow structured programme such as a voice or a tone several decibels below broadband noise, so the
+usable range of a system is slightly larger than its measured one. Measuring from the noise floor is the safer and
+repeatable convention.</p>
+<h2 id="the-programme-and-the-system">The programme and the system</h2>
+<p>A loud concert can span 85 dB at the microphone, from 40 dB SPL during a pause to 125 dB SPL on a shouted peak. In a
+linear chain, with no compression or limiting, every stage reproduces those 85 dB. The console output swings 85 dB
+in voltage, the amplifier 85 dB in power, and the loudspeakers 85 dB in sound pressure. A decibel of change at the
+microphone is a decibel of change everywhere, whether the stage is described in volts, watts or pascals.</p>
+<p>A chain is only as wide as its narrowest stage. If one stage offers 74 dB between its noise and its clip point, an
+85 dB programme loses 11 dB somewhere. The loss shows up as clipped peaks, as quiet passages buried in hiss, or as
+both. Since the 1980s the narrow stages have moved. Analog consoles, tape and the summing amplifiers that limited the
+systems of that time have given way to converters with well over 100 dB of range and floating-point mixing that does
+not clip internally. In a modern rig the narrowest stages are usually</p>
+<ul>
+<li>the <strong>room</strong>, where the audience noise sets a floor of 60 to 80 dB(A) at a busy event,</li>
+<li>the <strong>loudspeakers and amplifiers</strong>, whose maximum output sets the ceiling, and</li>
+<li>the <strong>limits</strong> for audience exposure and for neighbours (chapters 5 and 6), which set a ceiling below the
+equipment's own.</li>
+</ul>
+<p>Every extra 3 dB of maximum level costs twice the amplifiers and loudspeakers, and that is the main reason to manage
+the programme's range rather than build a system wide enough for everything.</p>
+<h2 id="how-much-headroom">How much headroom</h2>
+<p>The headroom a system needs is set by the crest factor of its programme, the distance from its average to its peaks
+(chapter 3).</p>
+<table>
+<thead>
+<tr>
+<th>Programme</th>
+<th style="text-align:right">Typical crest factor</th>
+<th style="text-align:right">Headroom to plan for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paging, announcements, compressed speech</td>
+<td style="text-align:right">6–10 dB</td>
+<td style="text-align:right">about 10 dB</td>
+</tr>
+<tr>
+<td>Modern mastered pop and electronic music</td>
+<td style="text-align:right">6–10 dB</td>
+<td style="text-align:right">about 10–12 dB</td>
+</tr>
+<tr>
+<td>Live band, mixed with moderate compression</td>
+<td style="text-align:right">12–15 dB</td>
+<td style="text-align:right">about 15 dB</td>
+</tr>
+<tr>
+<td>Acoustic ensembles, orchestra, theatre</td>
+<td style="text-align:right">15–20 dB and more</td>
+<td style="text-align:right">about 20 dB</td>
+</tr>
+</tbody>
+</table>
+<p>These are planning figures, not limits. A system that plays electronic music at a nominal 100 dB(A) needs peak
+capability around 110 to 112 dB at the same position, while a chamber orchestra at a nominal 85 dB(A) needs peaks of
+105 dB. The same equipment can serve both, because the orchestra needs a lower average. More headroom does not always
+mean more amplifiers.</p>
+<p>The headroom is usually the first thing given away when a system is too small. Running out of headroom does not
+announce itself on an average-reading meter. It shows as limiters working continuously, as a compressed and
+fatiguing sound, and on the amplifier as clip indicators flashing on every kick drum.</p>
+<h2 id="gain-structure-in-a-digital-chain">Gain structure in a digital chain</h2>
+<p>Gain structure means setting each stage so the programme uses its range well, far enough above the noise and far
+enough below the clip point. The classic rule is to take as much gain as possible at the first stage and to
+avoid making up level later. In a digital system the rule becomes more precise. <strong>The preamp gain is the one decision
+that sets both the noise floor and the headroom of a channel.</strong> Everything after the converter is computed with so
+much range that it neither adds noise nor clips inside the mixing engine, until the signal is converted back or
+leaves on a fixed-point output.</p>
+<h3 id="a-worked-example">A worked example</h3>
+<p>A vocalist sings into a dynamic microphone with a sensitivity of 2 mV/Pa. The loudest peaks reach 125 dB SPL at the
+capsule, and the quietest phrase is 45 dB SPL. The stagebox has a preamp with an equivalent input noise of −127 dBu
+and a converter with a noise floor of −112 dBFS, aligned so that 0 dBFS equals +18 dBu.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microphone output on peaks (125 dB SPL)</td>
+<td style="text-align:right">−20.8 dBu</td>
+</tr>
+<tr>
+<td>Microphone output on the quiet phrase (45 dB SPL)</td>
+<td style="text-align:right">−100.8 dBu</td>
+</tr>
+<tr>
+<td>Target for peaks at the converter</td>
+<td style="text-align:right">−12 dBFS, which is +6 dBu</td>
+</tr>
+<tr>
+<td>Preamp gain needed</td>
+<td style="text-align:right">26.8 dB</td>
+</tr>
+<tr>
+<td>Preamp noise after gain</td>
+<td style="text-align:right">−100.2 dBu, which is −118.2 dBFS</td>
+</tr>
+<tr>
+<td>Total noise with the converter's −112 dBFS</td>
+<td style="text-align:right">−111.1 dBFS</td>
+</tr>
+<tr>
+<td>Quiet phrase at the converter</td>
+<td style="text-align:right">−92.0 dBFS, 19 dB above the noise</td>
+</tr>
+</tbody>
+</table>
+<p>With the gain set 15 dB lower, &quot;to be safe&quot;, the peaks reach only −27 dBFS. The preamp's noise falls to −133 dBFS,
+but the converter's −112 dBFS stays where it is, so the total noise barely moves. The quiet phrase arrives at
+−107 dBFS, now only 5 dB above the noise. The 15 dB of gain that was given away at the preamp cannot be recovered
+later, because every fader and every make-up gain afterwards raises noise and signal together.</p>
+<p>With the gain set 15 dB higher, the peaks hit +3 dBFS and clip at the converter. No fader afterwards removes that
+distortion.</p>
+<p>The example shows the shape of the decision. Up to the point where the preamp's own noise dominates, more gain is
+always better. Beyond the point where peaks approach full scale, more gain is destructive. Between the two there is a
+window of 15 to 20 dB, and the target of peaks around −12 to −18 dBFS keeps a source in it while leaving room for a
+singer who gets louder in the final chorus.</p>
+<h3 id="setting-the-gain-in-practice">Setting the gain in practice</h3>
+<ol>
+<li>Put the channel fader and the master at their nominal position, 0 dB on a digital console.</li>
+<li>Ask for the loudest realistic performance, not a polite soundcheck level. Drummers and singers play louder in the
+show than in the check.</li>
+<li>Raise the preamp gain until the channel meter peaks around −12 to −18 dBFS, depending on how predictable the source
+is.</li>
+<li>Engage a pad only if the gain at its minimum still lets the source clip. A pad is an attenuator before the preamp,
+so it reduces signal and preamp noise alike, but the converter noise then sits closer to the signal. With
+condenser microphones in kick drums or guitar cabinets a pad is often necessary (chapter 3).</li>
+<li>Mix with the faders. If a channel fader ends up far below 0 dB for the whole show, the gain is set too high, and
+if it is at the top, the gain is too low.</li>
+</ol>
+<h3 id="split-systems-and-gain-sharing">Split systems and gain sharing</h3>
+<p>When the front-of-house and monitor consoles share one stagebox, one preamp gain serves both. Whoever changes it
+changes the other console's level too. Digital systems solve this with <strong>gain compensation</strong> or gain sharing. One
+console owns the analog gain, and the other receives the signal with a digital trim that automatically offsets every
+change of the analog gain, so its level stays constant. The same principle applies to a broadcast or recording split
+taken from the same preamps. Chapter 11 covers splits in detail.</p>
+<h3 id="floating-point-inside-fixed-point-at-the-edges">Floating point inside, fixed point at the edges</h3>
+<p>Consoles and processors compute internally in 32-bit or 64-bit floating point, which has a range of more than 1500
+dB. A bus that is driven 20 dB over 0 dBFS inside the engine does not clip, as long as the level is brought down
+before it leaves. Analog summing amplifiers clipped when too many channels were pushed together, and much of the
+older gain-structure advice addressed that. In a digital console the risk has moved to the outputs. A DAC, an AES
+output, a network output and the input of the next device are fixed-point and clip at their full scale.</p>
+<p>Recorders that write 32-bit floating-point files have the same property for recording. A take that goes over full
+scale can be turned down afterwards without distortion, provided the converters themselves did not clip. Some
+recorders use two converters at different gains for this purpose. This makes recording safer, but it does not change
+the gain structure of the live chain, where a fixed-point output still clips.</p>
+<h2 id="matching-the-stages-after-the-console">Matching the stages after the console</h2>
+<p>After the console the chain is console output, loudspeaker processor, power amplifier and loudspeaker. Each stage
+has a maximum level, and the goal is that each one reaches its maximum at about the same time, so no stage clips
+early and none wastes range.</p>
+<ul>
+<li>The <strong>console output</strong> has a maximum analog level, such as +18 or +24 dBu.</li>
+<li>The <strong>processor input</strong> has a maximum level that should be at least as high as the console's output.</li>
+<li>The <strong>processor output</strong> has a maximum level and, in every serious system, a limiter per band.</li>
+<li>The <strong>amplifier</strong> has a voltage gain or an input sensitivity, the input level that drives it to full output.</li>
+<li>The <strong>loudspeaker</strong> has a maximum voltage it survives, derived from its power rating and impedance.</li>
+</ul>
+<p>A typical mismatch looks like this. A processor that delivers +18 dBu (6.15 V) feeds an amplifier with 32 dB of gain.
+At full processor output the amplifier would try to produce 245 V. The amplifier can only deliver 89 V into 4 Ω,
+its 2000 W rating. It reaches full output with a processor level of +9.2 dBu, so the top 8.8 dB of the processor's
+range drive the amplifier into clipping. The limiter in the processor must therefore act at or below +9.2 dBu, and
+lower still if the loudspeaker cannot take the amplifier's full output.</p>
+<p>The arithmetic that turns a loudspeaker's rating, an amplifier's gain and a processor's ceiling into a limiter
+threshold is four lines long. It is written out, with the reasons for its two common mistakes, in the SdWa5 rig
+documentation under <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#why-32-db-and-26-db">Why 32 dB and 26 dB</a>. Two of its
+conclusions apply to any rig.</p>
+<ul>
+<li><strong>The lowest amplifier gain that leaves a safe margin is the right one.</strong> A higher gain moves the limiter threshold
+down one for one and wastes the processor's range near its noise floor. The amplifier is not louder for it.</li>
+<li><strong>Paralleling loudspeakers on one amplifier channel does not change the threshold</strong>, because each box still sees
+the same voltage. The impedance and power in the calculation are always those of one box.</li>
+</ul>
+<p>When an amplifier has no input attenuator, the level reduction belongs in the processor's output gain or the
+amplifier's gain switch, never in a console master pulled far down. A master fader at −30 dB throws away 30 dB of the
+console output's range and brings its noise closer.</p>
+<h2 id="compression-and-limiting-as-range-management">Compression and limiting as range management</h2>
+<p>When the programme is wider than the system, or wider than the room and the limits allow, some of its range must be
+removed deliberately. A <strong>compressor</strong> above its threshold changes the output by less than the input. At a ratio of
+2:1, every 2 dB of input above the threshold become 1 dB of output. A <strong>limiter</strong> is a compressor with a high ratio,
+10:1 to ∞:1, that holds peaks at or near the threshold.</p>
+<p>One way is to compress a whole programme. Fitting 90 dB into 74 dB needs a ratio of about 1.22:1 across
+the full range, a gentle setting that keeps most of the music's movement. A more common approach is to leave
+everything below a threshold untouched and compress only above it. A limiter with a threshold of +15 dBu and a ratio
+of 10:1 lets an input of +25 dBu out at +16 dBu.</p>
+<p>In live sound three layers of dynamics control are usual.</p>
+<ol>
+<li><strong>Channel compressors</strong> on voices and some instruments keep each source in its window.</li>
+<li><strong>Bus or master compression</strong> keeps the mix consistent and controls the crest factor the system has to carry.</li>
+<li><strong>Loudspeaker limiters</strong> in the processor or the amplifier protect the drivers and the amplifiers. They should
+almost never act audibly. When they work continuously, the system is too small for the level asked of it.</li>
+</ol>
+<p>Chapter 12 covers the processors and their settings. Tape noise reduction worked the same way. It
+compressed the signal before the tape and expanded it after. Tape has left the live chain. Compander circuits
+survive in analog wireless systems (chapter 10).</p>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p>The rig's limiter table, the choice of 32 dB on the MM14K amplifiers and 26 dB on the TIP10000q, and the bench
+measurement that showed the DSP 8x8 clipping at about +12.5 rather than its documented 18 are in
+<a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#why-32-db-and-26-db">Signal chain</a>. That section is the worked example for the
+matching rules above, measured on real equipment.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The equivalent input noise of −127 dBu and the converter noise floor of −112 dBFS used in the worked example; check
+against current stagebox data sheets.</li>
+<li>The gain target of peaks between −12 and −18 dBFS; check against console manufacturers' guidance and AES or EBU
+recommendations.</li>
+<li>The crest factors and headroom figures in the programme table; check against AES2-2012, IEC 60268-1 programme
+simulation noise and published loudness analyses.</li>
+<li>The internal floating-point formats of current consoles and processors (32-bit or 64-bit).</li>
+<li>The behaviour of 32-bit floating-point recorders with dual converters; check manufacturer documentation.</li>
+<li>Typical audience noise of 60 to 80 dB(A) at busy events; check against measurement literature.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>AES17, measurement of digital audio equipment.</li>
+<li>AES2-2012, specification of loudspeaker components used in professional audio and sound reinforcement.</li>
+<li>SdWa5: <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">Signal chain</a>, sections <em>The table is generated, not copied</em> and
+<em>Why 32 dB and 26 dB</em>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §4 (pp. 33–42) and
+§11.7 (pp. 172–175).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="03-decibels-levels-loudness.html" rel="prev">← 3. Decibels, levels and loudness</a>
+<a href="05-hearing.html" rel="next">5. Hearing →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/04-dynamic-range-gain-structure.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

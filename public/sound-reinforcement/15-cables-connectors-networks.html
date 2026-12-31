@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Cables, connectors and networks – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers which cables and connectors carry analog signals, loudspeaker power and mains power on a sound system, how thick a loudspeaker cable must…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/15-cables-connectors-networks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="15. Cables, connectors and networks">
+<meta property="og:description" content="This chapter answers which cables and connectors carry analog signals, loudspeaker power and mains power on a sound system, how thick a loudspeaker cable must…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/15-cables-connectors-networks.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html" aria-current="page">15. Cables, connectors and networks</a>
+<ul>
+<li><a href="#analog-signal-cables">Analog signal cables</a></li>
+<li><a href="#connectors">Connectors</a></li>
+<li><a href="#loudspeaker-cables">Loudspeaker cables</a></li>
+<li><a href="#digital-audio-links">Digital audio links</a></li>
+<li><a href="#networks-in-practice">Networks in practice</a></li>
+<li><a href="#usb-bluetooth-and-computers">USB, Bluetooth and computers</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="15-cables-connectors-and-networks">15. Cables, connectors and networks</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers which cables and connectors carry analog signals, loudspeaker power and mains power on a sound
+system, how thick a loudspeaker cable must be, and how digital audio travels over dedicated links and over networks.
+Grounding and hum are in
+chapter 17, and the levels the cables carry in <a href="03-decibels-levels-loudness.html">chapter 3</a>.</p>
+<p>Most failures of a sound system are failures of a cable or a connector, and the cheapest reliability measure on a
+stage is still a spare for every cable type and a cable tester.</p>
+<h2 id="analog-signal-cables">Analog signal cables</h2>
+<h3 id="shielding">Shielding</h3>
+<p>Microphone and line signals are small and will be amplified, so any interference that enters the cable is amplified
+with them. A shield around the conductors intercepts electric fields and drains them to ground. Three kinds are
+common.</p>
+<ul>
+<li><strong>Braided shields</strong> cover 85 % to 95 % of the conductors, are robust and are the usual choice for cables that are
+plugged and coiled every day.</li>
+<li><strong>Spiral (served) shields</strong> are more flexible, but the spiral opens when the cable is bent, which lowers the coverage
+and can make the cable microphonic, so that handling it produces noise.</li>
+<li><strong>Foil shields</strong> cover fully and are thin, but they break under repeated flexing, and they suit fixed installation.</li>
+</ul>
+<p>A shield does little against magnetic fields from transformers, dimmers and mains cables. The defence against those
+is a twisted pair, because the field induces opposite voltages in successive twists, and a star-quad cable, with two
+pairs twisted together and the opposite conductors connected, rejects magnetic hum further. Keeping signal cables
+away from mains and dimmer cables, and crossing them at a right angle where they must meet, still helps.</p>
+<h3 id="capacitance">Capacitance</h3>
+<p>Every cable has capacitance between its conductors and the shield, typically around 100 pF per metre for
+microphone cable. Together with the output impedance of the source it forms a low-pass filter.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Cable</th>
+<th>Upper limit (−3 dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line output, 100 Ω</td>
+<td>100 m at 100 pF/m</td>
+<td>159 kHz</td>
+</tr>
+<tr>
+<td>Old transformer output, 600 Ω</td>
+<td>100 m at 100 pF/m</td>
+<td>27 kHz</td>
+</tr>
+<tr>
+<td>Source of 10 kΩ</td>
+<td>100 m at 100 pF/m</td>
+<td>1.6 kHz</td>
+</tr>
+<tr>
+<td>Passive pickup, about 47 kΩ</td>
+<td>5 m at 100 pF/m</td>
+<td>6.8 kHz</td>
+</tr>
+</tbody>
+</table>
+<p>A modern low-impedance output drives a long cable without loss. A high-impedance source, such as a passive guitar
+pickup, loses treble already on a few metres, which is why such instruments go into a DI box close to the source, as
+chapter 9 explains. The pickup's own inductance makes the real behaviour a resonance rather than a plain roll-off,
+but the conclusion is the same.</p>
+<h3 id="balanced-and-unbalanced">Balanced and unbalanced</h3>
+<p>An <strong>unbalanced</strong> connection carries the signal on one conductor and returns it through the shield. Any voltage
+between the grounds of the two devices, and any interference on the shield, adds to the signal. Unbalanced
+connections suit short runs between devices on the same power outlet, which is the domain of consumer equipment at
+−10 dBV.</p>
+<p>A <strong>balanced</strong> connection carries the signal on a twisted pair, with the shield separate. The receiving input amplifies
+only the difference between the two conductors, so interference that reaches both equally cancels. What matters is
+that both conductors have the same impedance to ground at the source and at the input, not that both carry a mirror
+image of the signal. An output that drives only one conductor and holds the other at ground through the same
+impedance is balanced in this sense. Professional line and microphone connections are balanced, and they work over
+hundreds of metres.</p>
+<p>Modern equipment uses voltage bridging, with an output impedance of 50 Ω to 200 Ω and an input impedance of
+10 kΩ or more. The 600 Ω matching of the telephone era is needed only for
+old transformer equipment and long telephone lines. Connecting a +4 dBu output to a −10 dBV input, or the reverse,
+gives an 11.8 dB level mismatch, as chapter 3 computes. Interface boxes, or the trim of the receiving input, correct
+it, and an unbalanced output into a balanced input needs the cold conductor tied to ground at the source end.</p>
+<h3 id="multicores-and-stage-boxes">Multicores and stage boxes</h3>
+<p>A multicore (snake) carries many balanced pairs from the stage to the console, each pair individually shielded, and
+ends in a stage box with XLR connectors. On most systems today the stage box is digital, with the microphone
+preamplifiers on the stage and a single network or fibre cable to the console, as chapter 11 describes. Analog
+multicores remain in use on small systems and as a backup.</p>
+<h3 id="strain-relief-and-care">Strain relief and care</h3>
+<p>The cable clamp of the connector must hold the jacket, so that a
+pull never reaches the solder joints. Cables are coiled over-under so that they lie flat and do not twist, and a cable
+that crackles when it is moved is replaced rather than repaired on the night.</p>
+<h2 id="connectors">Connectors</h2>
+<table>
+<thead>
+<tr>
+<th>Connector</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XLR-3</td>
+<td>Microphone, line, AES3</td>
+<td>Locks; pin 1 shield, pin 2 hot, pin 3 cold</td>
+</tr>
+<tr>
+<td>XLR-5</td>
+<td>DMX512 lighting control, stereo intercom</td>
+<td>Not for audio between unknown devices</td>
+</tr>
+<tr>
+<td>6.35 mm TRS (jack)</td>
+<td>Balanced line, insert points, headphones</td>
+<td>Tip hot, ring cold, sleeve shield</td>
+</tr>
+<tr>
+<td>6.35 mm TS</td>
+<td>Unbalanced instrument and line</td>
+<td>Shorts briefly when plugged</td>
+</tr>
+<tr>
+<td>3.5 mm TRS</td>
+<td>Consumer stereo, laptops, phones</td>
+<td>Unbalanced stereo</td>
+</tr>
+<tr>
+<td>RCA (phono)</td>
+<td>Consumer line, S/PDIF</td>
+<td>Unbalanced, no lock</td>
+</tr>
+<tr>
+<td>speakON NL2, NL4, NL8</td>
+<td>Loudspeaker power</td>
+<td>Locks; 2, 4 or 8 poles for one to four ways</td>
+</tr>
+<tr>
+<td>powerCON, powerCON TRUE1</td>
+<td>Mains to devices</td>
+<td>Locks; TRUE1 may be plugged under load</td>
+</tr>
+<tr>
+<td>etherCON</td>
+<td>Ethernet in rugged housing</td>
+<td>Locks over a standard RJ45 plug</td>
+</tr>
+<tr>
+<td>CEE (IEC 60309)</td>
+<td>Mains distribution</td>
+<td>Blue 230 V, red 400 V three-phase; 16 A, 32 A, 63 A</td>
+</tr>
+<tr>
+<td>Optical (opticalCON, LC, ST)</td>
+<td>Fibre links</td>
+<td>Clean caps on every unused end</td>
+</tr>
+</tbody>
+</table>
+<p>The XLR connector has been the standard for professional audio for decades. It locks, and pin 1 makes contact
+first, so the grounds connect before the signal does. The polarity of pin 2 and pin 3 was not uniform in the 1980s, and
+some American equipment used pin 3 as hot. Pin 2 hot has since been standardized internationally, and equipment
+built to the older convention is now rare, but a polarity tester (chapter 16) settles any doubt.</p>
+<p>The jack plug lacks a lock, and its tip and ring touch the sleeve contact while it is inserted, which can cause loud
+bangs and short an amplifier output. Jack plugs on loudspeaker cables are therefore
+avoided, and speakON has replaced them. A speakON NL4 cable carries pins 1+ and 1− for a single box, and pins 2+ and 2−
+for the second way of a biamped box or for a second box. The convention for which pins carry which way varies
+between manufacturers, so the pinout of an NL4 or NL8 cable is checked against the box before use.</p>
+<h3 id="the-pin-1-problem">The pin-1 problem</h3>
+<p>A device that connects the cable shield (pin 1) to its internal signal ground, rather than directly to the chassis
+where the cable enters, lets current on the shield flow through its signal circuits. This produces hum and buzz that
+no balanced input can reject, because it is created inside the device. The effect was described in 1995 and is the
+subject of AES48, which requires the shield to be bonded to the chassis at the connector. Chapter 17 explains how to
+find it.</p>
+<h2 id="loudspeaker-cables">Loudspeaker cables</h2>
+<p>Loudspeaker cables carry large currents into low impedances, so their resistance matters and their shielding does
+not. Both conductors count, so the resistance of a cable of length <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></eq> and cross-section <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq> is
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mi>ρ</mi><mi>L</mi><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">R = 2 \rho L / A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal">ρ</span><span class="mord mathnormal">L</span><span class="mord">/</span><span class="mord mathnormal">A</span></span></span></span></eq>, with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0175</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mtext> </mtext><msup><mtext>mm</mtext><mn>2</mn></msup><mi mathvariant="normal">/</mi><mtext>m</mtext></mrow><annotation encoding="application/x-tex">\rho = 0.0175\ \Omega\,\text{mm}^2/\text{m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">0.0175</span><span class="mspace"> </span><span class="mord">Ω</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">mm</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord text"><span class="mord">m</span></span></span></span></span></eq> for copper. The loss in level is
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>lg</mi><mo>⁡</mo><mfrac><mi>Z</mi><mrow><mi>Z</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">20 \lg \frac{Z}{Z+R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2757em;vertical-align:-0.4033em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></eq> for a load impedance <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></eq>.</p>
+<table>
+<thead>
+<tr>
+<th>Cross-section</th>
+<th>Length</th>
+<th>Resistance</th>
+<th>Loss into 8 Ω</th>
+<th>Loss into 4 Ω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 mm²</td>
+<td>20 m</td>
+<td>0.47 Ω</td>
+<td>0.5 dB</td>
+<td>1.0 dB</td>
+</tr>
+<tr>
+<td>2.5 mm²</td>
+<td>20 m</td>
+<td>0.28 Ω</td>
+<td>0.3 dB</td>
+<td>0.6 dB</td>
+</tr>
+<tr>
+<td>2.5 mm²</td>
+<td>50 m</td>
+<td>0.70 Ω</td>
+<td>0.7 dB</td>
+<td>1.4 dB</td>
+</tr>
+<tr>
+<td>4 mm²</td>
+<td>20 m</td>
+<td>0.18 Ω</td>
+<td>0.2 dB</td>
+<td>0.4 dB</td>
+</tr>
+<tr>
+<td>4 mm²</td>
+<td>50 m</td>
+<td>0.44 Ω</td>
+<td>0.5 dB</td>
+<td>0.9 dB</td>
+</tr>
+<tr>
+<td>6 mm²</td>
+<td>50 m</td>
+<td>0.29 Ω</td>
+<td>0.3 dB</td>
+<td>0.6 dB</td>
+</tr>
+</tbody>
+</table>
+<p>A loss of less than 0.5 dB is a fair practical limit. With 2.5 mm², it
+allows about 34 m into 8 Ω and 17 m into 4 Ω, and with 4 mm² about 54 m and 27 m. A subwoofer at 2 Ω, or two boxes
+in parallel on one cable, halves these lengths again. The cable resistance also lowers the damping that the amplifier
+exerts on the bass driver, as <a href="13-power-amplifiers.html#the-cable-and-the-damping-factor">chapter 13</a> shows, which is a
+second reason for the thicker cable on long subwoofer runs, or for placing the amplifiers next to the boxes.</p>
+<p>The capacitance and inductance of unsuitable cable, such as coaxial or thin multicore
+cable, can roll off the response. Proper loudspeaker cable with two heavy conductors avoids this.</p>
+<p>Loudspeaker polarity is kept by convention, with pin 1+ to the positive terminal of the amplifier, and every cable is
+checked once with a polarity tester or by measurement before it goes into stock.</p>
+<h2 id="digital-audio-links">Digital audio links</h2>
+<p>Digital audio removes the noise and loss of long analog runs and carries many channels on one cable.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Medium</th>
+<th>Channels at 48 kHz</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AES3 (AES/EBU)</td>
+<td>110 Ω twisted pair, XLR</td>
+<td>2</td>
+<td>Self-clocking; 75 Ω coaxial variant AES-3id</td>
+</tr>
+<tr>
+<td>S/PDIF</td>
+<td>Coaxial RCA or optical</td>
+<td>2</td>
+<td>Consumer variant of AES3</td>
+</tr>
+<tr>
+<td>ADAT</td>
+<td>Optical</td>
+<td>8</td>
+<td>Common on interfaces; 4 channels at 96 kHz</td>
+</tr>
+<tr>
+<td>MADI (AES10)</td>
+<td>Coaxial or fibre</td>
+<td>64</td>
+<td>Point to point, also 56-channel mode</td>
+</tr>
+<tr>
+<td>AES50</td>
+<td>Ethernet cable, point to point</td>
+<td>48</td>
+<td>Not a network; carries its own clock</td>
+</tr>
+<tr>
+<td>Dante</td>
+<td>Ethernet network</td>
+<td>Up to hundreds</td>
+<td>Proprietary, most widely used; AES67 mode</td>
+</tr>
+<tr>
+<td>AES67</td>
+<td>Ethernet network</td>
+<td>Depends on network</td>
+<td>Interoperability standard between networks</td>
+</tr>
+<tr>
+<td>AVB / Milan</td>
+<td>Ethernet network, AVB switches</td>
+<td>Depends on network</td>
+<td>IEEE 802.1 standards; Milan profile for audio</td>
+</tr>
+<tr>
+<td>SMPTE ST 2110-30</td>
+<td>Ethernet network</td>
+<td>Depends on network</td>
+<td>Broadcast, based on AES67</td>
+</tr>
+</tbody>
+</table>
+<p>A MADI link with 64 channels of 24 bits at 48 kHz carries about 74 Mbit/s of audio. A gigabit network carries
+hundreds of such channels, which is why one network cable now replaces a multicore.</p>
+<h3 id="clocking">Clocking</h3>
+<p>Every digital device samples at a rate set by a clock, and two devices that exchange audio must share that clock, or
+samples are lost or repeated at regular intervals, heard as clicks. Point-to-point links such as AES3 and MADI carry
+the clock in the signal or alongside it on a word clock cable, and one device is the master. Networks distribute the
+clock with the Precision Time Protocol (PTP, IEEE 1588), which elects one device as the leader and synchronises all
+others to it. Dante uses PTP version 1, and AES67 and Milan use version 2, which matters when they are combined.</p>
+<h3 id="latency">Latency</h3>
+<p>Each link and each conversion adds latency. A network such as Dante adds a set latency per receiver, chosen between
+about 0.25 ms and a few milliseconds depending on the number of switches in the path. One millisecond is 48 samples at
+48 kHz and equals 0.34 m of sound travel, so a few milliseconds in the signal chain are small next to the distances
+in a venue, but they add up across a console, a processor and the network, and they matter for in-ear monitoring,
+as chapter 18 explains.</p>
+<h2 id="networks-in-practice">Networks in practice</h2>
+<p>Audio networks use standard Ethernet equipment, but they need more care than an office network.</p>
+<ul>
+<li><strong>Dedicated switch or VLAN.</strong> Audio runs on its own switches, or on a separate VLAN, so that other traffic cannot
+delay it. Lighting and video may share a switch through VLANs, not as a flat network.</li>
+<li><strong>Quality of service.</strong> The switch prioritises the clock (PTP) and audio packets over other traffic, with the DSCP
+values the protocol documents.</li>
+<li><strong>Energy-efficient Ethernet off.</strong> EEE (IEEE 802.3az) lets ports sleep and disturbs the clock, and it is disabled on
+every switch port that carries audio.</li>
+<li><strong>Multicast.</strong> Flows to several receivers are sent as multicast, and IGMP snooping keeps them from flooding every
+port.</li>
+<li><strong>Redundancy.</strong> Dante and similar protocols can run a primary and a secondary network in parallel, on separate
+switches and cables, so that a failed cable does not interrupt the audio.</li>
+<li><strong>Length.</strong> Copper Ethernet runs up to 100 m per segment. Longer runs, and runs that need electrical isolation, use
+fibre, with multimode fibre for some hundreds of metres and single-mode fibre for kilometres.</li>
+<li><strong>Documentation.</strong> A diagram of the network with IP addresses, switch ports and device names, kept with the
+system, saves an hour on every fault.</li>
+</ul>
+<h2 id="usb-bluetooth-and-computers">USB, Bluetooth and computers</h2>
+<p>Computers join the system through USB audio interfaces, through the console's own USB or network card, or through a
+software implementation of the network protocol. Class-compliant USB audio needs no driver on most operating systems.</p>
+<p>Bluetooth audio adds a latency of roughly 100 ms to 300 ms, which corresponds to 34 m to 100 m of sound travel. It is
+acceptable for background music from a phone, but not for any signal that must be in time with live sound or a
+screen. Its codecs reduce the data, and its range and reliability on a crowded stage are poor, so a cable or a
+dedicated wireless system is preferred wherever it matters.</p>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p><a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#the-connections">The connections</a> of one event, MARK Salzburg, list every
+device and cable of the rig. Which output socket of an amplifier feeds which way of a two-way box over a single
+speakON cable was found on the bench by measurement, as
+<a href="../dsp/measurements.html#s3-pinout-and-high-pass-check">S3, pinout and high-pass check</a> records, which
+is the pin-convention problem of the connector section in practice.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>Typical capacitance of microphone cable (about 100 pF per metre) and of star-quad cable.</li>
+<li>Pin 2 hot in IEC 60268-12 and AES14, and when the American convention changed.</li>
+<li>AES48 and the 1995 description of the pin-1 problem (Muncy, <em>JAES</em> 43).</li>
+<li>powerCON TRUE1 rated for connection under load; CEE colours and ratings per IEC 60309.</li>
+<li>Channel counts of ADAT, MADI (56 and 64), AES50 at 48 kHz.</li>
+<li>Dante latency settings, its PTP version, and the AES67 and Milan PTP versions.</li>
+<li>The EEE effect on PTP and the switch recommendations of Dante and Milan.</li>
+<li>Multimode and single-mode fibre ranges for the common transceivers.</li>
+<li>Bluetooth latency of current codecs, including LE Audio.</li>
+<li>The speakON NL4 pin convention for two-way boxes across manufacturers.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>AES3, AES10 (MADI), AES14, AES48, AES50, AES67; IEC 60268-12; IEC 60309; IEEE 1588; IEEE 802.1 (AVB);
+SMPTE ST 2110-30.</li>
+<li>Muncy, N.: Noise susceptibility in analog and digital signal processing systems, <em>JAES</em> 43, 1995.</li>
+<li>SdWa5: <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">signal chain</a>, <a href="../dsp/measurements.html">measurements</a>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §15 (pp. 281–302),
+§17.3 (pp. 325–327), §18.4 (pp. 355–358).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="14-loudspeakers.html" rel="prev">← 14. Loudspeakers</a>
+<a href="16-measurement.html" rel="next">16. Measurement →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/15-cables-connectors-networks.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

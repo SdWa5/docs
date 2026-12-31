@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKRAM 21 inch folded horn subwoofer: plans and measurements – SdWa5</title>
+<meta name="description" content="Josh Ricci's SKRAM folded horn subwoofer for one 21 inch driver, with the link to his plans, its tuning by open vents, measurements and our filters.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/skram/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SKRAM 21 inch folded horn subwoofer: plans and measurements">
+<meta property="og:description" content="Josh Ricci's SKRAM folded horn subwoofer for one 21 inch driver, with the link to his plans, its tuning by open vents, measurements and our filters.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/skram/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/skram/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../enclosure-types/">Speaker enclosure types</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="./" aria-current="page">SKRAM</a>
+<ul>
+<li><a href="#inside">Inside</a></li>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#tuning">Tuning</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#filters">Filters</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="../eighteensound-2way-15/">Eighteen Sound 15″ 2-way top</a></li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../more-plans/">Speaker plans by others</a></li>
+<li><a href="../measuring-sound/">Measuring the sound of a cabinet</a></li>
+<li><a href="../measuring/">Measuring the size and weight of a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="skram">SKRAM</h1>
+<div class="slides" role="radiogroup" aria-label="Pictures">
+<label><input type="radio" name="picture" autocomplete="off" checked><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The SKRAM" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The SKRAM" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The SKRAM" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The SKRAM" loading="lazy"><figcaption aria-hidden="true">The SKRAM</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The SKRAM with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The SKRAM with a banana for scale" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The SKRAM with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The SKRAM with a banana for scale" loading="lazy"><figcaption aria-hidden="true">The SKRAM with a banana for scale</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1280" height="960" class="dark-only" src="section.webp" alt="The SKRAM cut open, seen from the side" loading="lazy"><img width="1280" height="960" class="light-only" src="section-light.webp" alt="The SKRAM cut open, seen from the side" loading="lazy"></label><figure><img width="1280" height="960" class="dark-only" src="section.webp" alt="The SKRAM cut open, seen from the side" loading="lazy"><img width="1280" height="960" class="light-only" src="section-light.webp" alt="The SKRAM cut open, seen from the side" loading="lazy"><figcaption aria-hidden="true">The SKRAM cut open, seen from the side</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The SKRAM cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The SKRAM cut open in 3D" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The SKRAM cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The SKRAM cut open in 3D" loading="lazy"><figcaption aria-hidden="true">The SKRAM cut open in 3D</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="320" class="dark-only" src="../../dsp/speakers/skram-vents.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"><img width="520" height="320" class="light-only" src="../../dsp/speakers/skram-vents-light.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"></label><figure><img width="520" height="320" class="dark-only" src="../../dsp/speakers/skram-vents.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"><img width="520" height="320" class="light-only" src="../../dsp/speakers/skram-vents-light.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"><figcaption aria-hidden="true">Level of two SKRAM in a hall with four open vents and with two of them closed</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-level.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-level-light.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-level.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-level-light.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"><figcaption aria-hidden="true">Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-hall.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-hall-light.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-hall.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-hall-light.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"><figcaption aria-hidden="true">Level of a SKRAM and a Flexy on the same spot in a hall</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-stack.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-stack-light.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-stack.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-stack-light.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"><figcaption aria-hidden="true">Level of two SKRAM, two Flexy and two tops of our stack in a hall</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-krampustek.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-krampustek-light.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-krampustek.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-krampustek-light.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"><figcaption aria-hidden="true">Level of two SKRAM, twelve Flexy and two tops at Krampustek</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-filters.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-filters-light.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"></label><figure><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-filters.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-filters-light.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"><figcaption aria-hidden="true">Filters of the SKRAM, the Flexy and the tops</figcaption></figure>
+</div>
+<p>A <a href="../enclosure-types/#folded-horn-hybrid">folded horn hybrid</a> for one 21″ driver, 610 × 914 × 813 mm, with four
+vents that set its tuning.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td><a href="https://www.jwsound.live/designs/riccis-skram-subwoofer">Josh Ricci's plans</a> at JW Sound, with cut sheet and CAD</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td>In the same package, because the CAD is Josh Ricci's</td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Design by <a href="https://www.jwsound.live/designs/riccis-skram-subwoofer">Josh Ricci</a></td>
+</tr>
+<tr>
+<td>At SdWa5</td>
+<td><a href="https://sdwa5.org/Hardware/">Number and power</a> · <a href="#drivers">Drivers</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="inside">Inside</h2>
+<p><img width="1280" height="960" class="dark-only" src="section.webp" alt="The SKRAM cut open, seen from the side" loading="lazy"><img width="1280" height="960" class="light-only" src="section-light.webp" alt="The SKRAM cut open, seen from the side" loading="lazy">
+<img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The SKRAM cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The SKRAM cut open in 3D" loading="lazy"></p>
+<p>The dashed lines show the ways of the sound. The horn is blue, the vents are green and the chamber behind the cone is
+orange.</p>
+<h2 id="drivers">Drivers</h2>
+<p>Ours carry the Eighteen Sound 21NLW9601 (<a href="https://www.eighteensound.it/en/products/lf-driver/21-0/8/21NLW9601.pdf">data sheet</a>).</p>
+<h3 id="driver-sensitivity">Driver sensitivity</h3>
+<p>Each row describes one driver. Power is the maker's nominal or AES rating. The frequency range describes
+the driver's response, not the recommended crossover. Sensitivity is the maker's rating at 2.83 V and 1 m.
+Loudspeaker Database lists 1 W at 1 m in an infinite baffle. Different test conditions can give different numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Rated power</th>
+<th>Frequency range</th>
+<th>Impedance</th>
+<th>Sensitivity</th>
+<th>Other source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21NLW9601</td>
+<td>1800 W nominal</td>
+<td>25–2000 Hz</td>
+<td>8 Ω</td>
+<td>98 dB</td>
+<td><a href="https://loudspeakerdatabase.com/18Sound/21NLW9601_8%CE%A9">95.9 dB, Loudspeaker Database</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tuning">Tuning</h2>
+<table>
+<thead>
+<tr>
+<th>Open vents</th>
+<th>Tuned to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>29.5 Hz</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25.5 Hz</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20.5 Hz</td>
+</tr>
+<tr>
+<td>1</td>
+<td>14.5 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>These are the numbers of the plans. On 2026-12-18 both of ours played in a hall, first with all four vents open and then
+with two of them closed on each. With two closed they were 7 to 8 dB louder at 20 Hz, 4 to 7 dB quieter at 25 and
+31.5 Hz, and the dip at 160 Hz was about 4 dB shallower. Ours play with all four open.</p>
+<p><img width="520" height="320" class="dark-only" src="../../dsp/speakers/skram-vents.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"><img width="520" height="320" class="light-only" src="../../dsp/speakers/skram-vents-light.svg" alt="Level of two SKRAM in a hall with four open vents and with two of them closed" loading="lazy"></p>
+<p>0 dB is the mean from 40 to 125 Hz with all four open. Each curve is the mean of three mics, 5 and 10 m away, smoothed
+over a third of an octave, and includes the filters of our system. The hall sessions show
+<a href="../../dsp/hall-sessions.html#param-skram-tuning">each mic alone</a>.</p>
+<h2 id="measurements">Measurements</h2>
+<p>One cabinet, measured indoors on 2026-09-29 with the mic about 1 m in front of it and played full range, stays within
+about 2 dB of flat from 40 to 125 Hz and is 3 dB down at 31.5 Hz. One mic position in a room can move a band below
+300 Hz by several dB.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-level.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-level-light.svg" alt="Level of the SKRAM, the Achenbach 18 and the Flexy at 1 m" loading="lazy"></p>
+<p>0 dB is each curve's own mean from 40 to 125 Hz. The measurements page lists
+<a href="../../dsp/measurements.html#s2-subs">the numbers</a>.</p>
+<p>On 2026-12-17 a SKRAM and a Flexy played one after the other on the same spot in a hall, with the same signal and
+without a low-pass. On average the SKRAM was about 4 dB quieter from 40 to 125 Hz, and it was 8 dB louder at 31.5 Hz.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-hall.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-hall-light.svg" alt="Level of a SKRAM and a Flexy on the same spot in a hall" loading="lazy"></p>
+<p>0 dB is the Flexy's mean from 40 to 125 Hz. Each curve is the mean of three mics on the floor, 2 and 4 m away. The
+hall sessions show <a href="../../dsp/hall-sessions.html#skram">each mic alone</a>.</p>
+<p>On 2026-12-18 both of ours played in our stack in the same hall, with two Flexy and two tops. Each pair played alone,
+through <a href="#filters">its filters</a> and at the level it has in our system. From 40 to 125 Hz both pairs of subs were about
+equally loud on average, and at 31.5 Hz the SKRAM were about 20 dB louder.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-stack.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-stack-light.svg" alt="Level of two SKRAM, two Flexy and two tops of our stack in a hall" loading="lazy"></p>
+<p>0 dB is the mean of the tops from 1 to 4 kHz at each mic. Each curve is the mean of three mics on stands, 5 and 10 m
+away, smoothed over a third of an octave. The hall sessions show
+<a href="../../dsp/hall-sessions.html#set-skram-both-wiz">each mic alone</a>.</p>
+<p>On 2026-12-19 both played at the event Krampustek, with twelve Flexy, two tops and the same filters. Up to 35 Hz the two
+SKRAM were louder than the twelve Flexy, and from 40 to 125 Hz about 10 dB quieter.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-krampustek.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-krampustek-light.svg" alt="Level of two SKRAM, twelve Flexy and two tops at Krampustek" loading="lazy"></p>
+<p>This graph is made like the one above, with the mics 5 and 9 m away. The tops stood side by side in the hall and about
+3 m apart at Krampustek, which alone lifts both kinds of subs by about 2.5 dB here. The Krampustek sessions show
+<a href="../../dsp/krampustek-sessions.html#sub-groups">each group against the hall</a>.</p>
+<h2 id="filters">Filters</h2>
+<p>The SKRAM gets these filters in our system. The curves show the processing alone, without the cabinet.</p>
+<p><img width="520" height="634" class="dark-only" src="../../dsp/speakers/skram-filters.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"><img width="520" height="634" class="light-only" src="../../dsp/speakers/skram-filters-light.svg" alt="Filters of the SKRAM, the Flexy and the tops" loading="lazy"></p>
+<p><a href="../../dsp/stack.html#stages">Settings</a> lists every value.</p>
+<h2 id="licence">Licence</h2>
+<p>The design, its plans and its CAD are Josh Ricci's, and the pictures are drawn from them. Text and graphs are SdWa5's
+own, published under CC BY-SA 4.0 like the rest of this repository's data.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../flexy-folded-horn-hybrid/" rel="prev">← Flexy folded horn</a>
+<a href="../achenbach-18/" rel="next">Achenbach 18″ subwoofer →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/published/skram/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

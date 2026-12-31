@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Wireless microphones, in-ear monitors and intercom – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers where wireless audio may transmit in Europe and Austria, how analog and digital systems differ, how several systems are made to work side…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/10-wireless.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="10. Wireless microphones, in-ear monitors and intercom">
+<meta property="og:description" content="This chapter answers where wireless audio may transmit in Europe and Austria, how analog and digital systems differ, how several systems are made to work side…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/10-wireless.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html" aria-current="page">10. Wireless microphones, in-ear monitors and intercom</a>
+<ul>
+<li><a href="#where-wireless-audio-may-transmit">Where wireless audio may transmit</a></li>
+<li><a href="#analog-and-digital-systems">Analog and digital systems</a></li>
+<li><a href="#several-systems-side-by-side">Several systems side by side</a></li>
+<li><a href="#range-antennas-and-cables">Range, antennas and cables</a></li>
+<li><a href="#in-ear-monitors">In-ear monitors</a></li>
+<li><a href="#intercom">Intercom</a></li>
+<li><a href="#batteries-and-practice">Batteries and practice</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="10-wireless-microphones-in-ear-monitors-and-intercom">10. Wireless microphones, in-ear monitors and intercom</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers where wireless audio may transmit in Europe and Austria, how analog and digital systems differ,
+how several systems are made to work side by side, how antennas and cables decide the range, and how in-ear monitors
+and crew intercom fit in. The frequency rules have changed more than anything else in this book. Wireless
+microphones once used VHF and free TV channels, while today's European bands are the result of two rounds of
+clearing TV spectrum for mobile networks. All frequency ranges and licensing rules below are marked for
+verification, because they change and differ between countries.</p>
+<h2 id="where-wireless-audio-may-transmit">Where wireless audio may transmit</h2>
+<p>Wireless microphones and in-ear monitors are part of what regulators call programme making and special events
+(PMSE). In most European bands they are secondary users, which means they may use a frequency only where it does not
+interfere with the primary service, and they must accept interference from it.</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Status in the EU</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>470–694 MHz (UHF TV band)</td>
+<td>Secondary use in channels not used by TV in the area, at least until 2030</td>
+<td>The main band for professional microphones and in-ear monitors</td>
+</tr>
+<tr>
+<td>694–790 MHz (700 MHz band)</td>
+<td>Cleared for mobile networks by 2020; a part of its duplex gap open for PMSE in some countries</td>
+<td>Older equipment now unusable outside the gap</td>
+</tr>
+<tr>
+<td>790–862 MHz (800 MHz band)</td>
+<td>Cleared for mobile networks around 2010–2015</td>
+<td>Old equipment unusable, except in the duplex gap</td>
+</tr>
+<tr>
+<td>823–832 MHz (duplex gap of the 800 MHz band)</td>
+<td>Harmonised for PMSE, usually licence-exempt</td>
+<td>A few channels, close to mobile uplink</td>
+</tr>
+<tr>
+<td>863–865 MHz</td>
+<td>Licence-exempt short-range devices</td>
+<td>Consumer and entry-level systems, crowded</td>
+</tr>
+<tr>
+<td>1785–1805 MHz</td>
+<td>Harmonised for PMSE</td>
+<td>Professional systems as an alternative to UHF</td>
+</tr>
+<tr>
+<td>1880–1900 MHz (DECT)</td>
+<td>Licence-exempt</td>
+<td>Intercom, some conference microphones</td>
+</tr>
+<tr>
+<td>2.4 GHz (ISM)</td>
+<td>Licence-exempt, shared with Wi-Fi and Bluetooth</td>
+<td>Digital consumer and some professional systems</td>
+</tr>
+</tbody>
+</table>
+<p>In the UHF TV band, which channels are free depends on the place. A TV transmitter in Salzburg occupies different
+channels than one in Vienna, so a touring system needs a frequency plan for each venue. In Austria, the use of
+wireless microphones in the TV band is coordinated by the telecommunications authorities, and some bands are covered
+by a general authorisation while others need an individual assignment. In Germany, the Federal Network Agency issues
+general authorisations for most PMSE bands, with an individual assignment for larger events.</p>
+<p>Equipment bought before the clearing of the 800 and 700 MHz bands may still be in a rental stock or an association's
+storage. It may no longer be used in the cleared ranges, and using it there interferes with mobile networks and
+can be prosecuted.</p>
+<h2 id="analog-and-digital-systems">Analog and digital systems</h2>
+<h3 id="analog-fm">Analog FM</h3>
+<p>An analog wireless microphone frequency-modulates its carrier with the audio. To gain dynamic range, it compresses the
+audio before transmission, typically at a ratio of 2 to 1, and expands it in the receiver. The compander is
+proprietary, which makes systems of different makes incompatible. A transmitter of one make with a receiver
+of another may work, but it sounds wrong because the compander and the frequency deviation do not match. Analog
+systems have almost no latency and degrade gradually as the signal weakens, with noise and then crackle before a
+dropout.</p>
+<h3 id="digital">Digital</h3>
+<p>A digital system converts the audio, codes it and transmits it as data. It needs no compander, so its sound does not
+change with level, and it is more tolerant of intermodulation, which allows closer spacing of channels. It adds
+latency, typically 2 to 4 ms for professional systems, which matters for in-ear monitors and when a wireless and a
+wired microphone pick up the same source. It also fails abruptly. A digital link stays perfect until it loses too many
+packets and then mutes. Some systems encrypt the audio, which matters for confidential speech at conferences.</p>
+<p>Neither type is compatible between makers, and digital systems are often not compatible between product lines of
+one maker.</p>
+<h2 id="several-systems-side-by-side">Several systems side by side</h2>
+<h3 id="intermodulation">Intermodulation</h3>
+<p>When two or more transmitters are close together, for example on performers who stand next to each other or in a rack
+of in-ear transmitters, their signals mix in the output stages and in the receivers' input stages. The result is new
+signals at frequencies that are combinations of the original ones. The strongest are the third-order products
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">2f_1 - f_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> and <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>f</mi><mn>2</mn></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">2f_2 - f_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> for every pair, and <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo>−</mo><msub><mi>f</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">f_1 + f_2 - f_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> for every triple.</p>
+<p>With carriers at 606.0, 606.4 and 606.8 MHz, equally spaced by 400 kHz, the third-order products fall at 605.2,
+605.6, 606.0, 606.4, 606.8, 607.2 and 607.6 MHz. Each of the three carriers is hit by a product of the other two, so
+equal spacing is the worst plan. Moving the third carrier to 607.2 MHz moves all products off the carriers.</p>
+<p>The number of products grows quickly with the number of systems.</p>
+<table>
+<thead>
+<tr>
+<th>Systems</th>
+<th>Products <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">2f_1 - f_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq></th>
+<th>Products <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo>−</mo><msub><mi>f</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">f_1 + f_2 - f_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>56</td>
+<td>168</td>
+</tr>
+<tr>
+<td>16</td>
+<td>240</td>
+<td>1680</td>
+</tr>
+<tr>
+<td>32</td>
+<td>992</td>
+<td>14 880</td>
+</tr>
+</tbody>
+</table>
+<p>Beyond a handful of systems, a frequency plan has to be calculated, which is what the coordination software of the
+microphone makers and independent tools do. They take the free TV channels, the products up to fifth order, the
+required spacing for each model and the systems already in use, and they produce compatible groups.</p>
+<h3 id="scanning-and-coordination">Scanning and coordination</h3>
+<p>A receiver or a scanner measures the RF spectrum at the venue, and the coordination software places the channels in
+the quiet parts. The scan is repeated on the day of the show with the other wireless users present, because a TV
+transmitter, an OB van or the next stage at a festival changes the picture. At a larger event, one person
+coordinates all wireless users, and every system that arrives is entered into one plan.</p>
+<h2 id="range-antennas-and-cables">Range, antennas and cables</h2>
+<h3 id="what-limits-the-range">What limits the range</h3>
+<p>Radio signals weaken with distance in the same way as sound in a free field, and the free-space path loss in decibels
+for a distance <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></eq> in kilometres and a frequency <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></eq> in megahertz is</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><mi>d</mi><mo>+</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><mi>f</mi><mo>+</mo><mn>32.44</mn></mrow><annotation encoding="application/x-tex">\mathrm{FSPL} = 20\lg d + 20\lg f + 32.44</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">FSPL</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32.44</span></span></span></span></span></eqn></section><table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>600 MHz</th>
+<th>1800 MHz</th>
+<th>2.44 GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 m</td>
+<td>48.0 dB</td>
+<td>57.5 dB</td>
+<td>60.2 dB</td>
+</tr>
+<tr>
+<td>30 m</td>
+<td>57.5 dB</td>
+<td>67.1 dB</td>
+<td>69.7 dB</td>
+</tr>
+<tr>
+<td>50 m</td>
+<td>62.0 dB</td>
+<td>71.5 dB</td>
+<td>74.2 dB</td>
+</tr>
+<tr>
+<td>100 m</td>
+<td>68.0 dB</td>
+<td>77.5 dB</td>
+<td>80.2 dB</td>
+</tr>
+</tbody>
+</table>
+<p>A transmitter of 10 to 50 mW, or 10 to 17 dBm, therefore reaches a stage-sized range comfortably in free space. The
+problems come from the rest. The human body absorbs strongly at these frequencies, so a beltpack on the back of a
+performer who faces away from the antenna can lose 10 to 20 dB. Higher bands lose more to distance and to bodies.</p>
+<p>Multipath causes dropouts. The signal reaches the receiver by several paths, directly and reflected from walls,
+trusses and the floor, and at some positions the paths cancel. The cancellation zones are about half a wavelength
+apart, which is 25 cm at 600 MHz, so a performer who takes a step moves from a dead spot to a good one.</p>
+<h3 id="diversity">Diversity</h3>
+<p>A diversity receiver has two antennas at different positions and uses whichever receives the better signal at each
+moment, or combines both. It is unlikely that both are in a cancellation zone at once. The antennas are placed at least
+a quarter wavelength apart, and in practice one metre or more for wide-area coverage.</p>
+<h3 id="antennas">Antennas</h3>
+<p>Each receiver comes with two small whip antennas. Their length matches a quarter wavelength, about 10.8 cm at 694 MHz
+and 15.9 cm at 470 MHz. For more than a few systems, or when the receivers are not at the stage, an antenna
+distribution system is used. It takes two antennas, amplifies their signals and splits them to all receivers.</p>
+<p>Directional antennas, such as log-periodic paddles and helical antennas, gain several decibels towards the stage and
+reject signals from behind. High-gain beams with a very narrow pattern would need to follow the performer and are
+avoided, but the moderate directivity of a paddle or a helical aimed at the performance area is now standard.
+Helical antennas receive circular polarisation, which suffers less when a transmitter is held at an angle.</p>
+<h3 id="cables">Cables</h3>
+<p>Antenna cable loses signal with length and frequency, and the loss comes before the receiver's input stage, so it
+adds directly to the noise. Placing the receivers near the stage and running the audio over a long line
+instead avoids that loss, and a networked receiver placed at the stage is the modern form of it.</p>
+<table>
+<thead>
+<tr>
+<th>Cable type, loss per 100 m at about 600 MHz</th>
+<th>10 m</th>
+<th>20 m</th>
+<th>30 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RG58, about 35 dB</td>
+<td>3.5 dB</td>
+<td>7.0 dB</td>
+<td>10.5 dB</td>
+</tr>
+<tr>
+<td>RG213, about 14 dB</td>
+<td>1.4 dB</td>
+<td>2.8 dB</td>
+<td>4.2 dB</td>
+</tr>
+<tr>
+<td>Low-loss 10 mm, about 12 dB</td>
+<td>1.2 dB</td>
+<td>2.4 dB</td>
+<td>3.6 dB</td>
+</tr>
+</tbody>
+</table>
+<p>RG58 is acceptable for a few metres only. A booster at the antenna makes up for a long cable but also amplifies
+interference, so it is set to compensate the cable loss and no more. All cables, splitters and antennas are 50 Ω.</p>
+<h2 id="in-ear-monitors">In-ear monitors</h2>
+<p>An in-ear monitor (IEM) system is a wireless link in the other direction, from a transmitter at the monitor position
+to a bodypack receiver worn by the performer. Analog systems use stereo FM with a multiplex signal like FM radio,
+and digital systems are spreading.</p>
+<p>Several IEM transmitters in one rack produce strong intermodulation with each other, because their outputs are close
+together and at full power. An active combiner merges them into one antenna with isolation between the inputs. IEM
+frequencies are placed in the frequency plan together with the microphones, often in a separate part of the band, so
+that the strong IEM carriers do not land products on the weak microphone signals at the receiver.</p>
+<p>The latency of a digital IEM link adds to the latency of the console. A singer hears their own voice through the
+bone of the skull at once and through the in-ear mix with a delay, and more than a few milliseconds of total delay
+can be noticed as a comb filter or a doubling. Chapter 18 covers monitor mixing and in-ear levels, and chapter 5 the
+risk to hearing.</p>
+<h2 id="intercom">Intercom</h2>
+<p>Wireless intercom began as a specialised tool for TV and theatre crews, with belt packs, base stations and the
+distinction between simplex, half duplex and full duplex. Today intercom has become a system in
+its own right at most events beyond the smallest.</p>
+<ul>
+<li><strong>Wired partyline.</strong> A two-wire or four-wire system over microphone cable, with belt packs and speaker stations. All
+stations on a channel hear each other. Robust and simple, still common.</li>
+<li><strong>Wireless.</strong> Belt packs that work full duplex, so that a crew member talks without pressing a button. DECT-based
+systems at 1.9 GHz are licence-exempt in Europe and handle many belt packs, and other systems use 2.4 GHz or
+5 GHz.</li>
+<li><strong>Matrix and IP.</strong> A central matrix routes any station to any other, and IP-based systems carry intercom over the
+same network as the audio, often using AES67 for interoperability with other audio devices. Chapter 15 covers
+networks.</li>
+</ul>
+<p>At an event, a minimum intercom connects the front-of-house position, the monitor position and the stage manager.
+Where a crew depends on it for safety, such as for flown loads or pyrotechnics, a second, independent path is
+planned.</p>
+<h2 id="batteries-and-practice">Batteries and practice</h2>
+<p>Batteries decide more shows than any specification. Alkaline AA cells give the longest runtime per cell in most
+transmitters but are used once. NiMH cells and the makers' lithium packs are rechargeable, and the packs report their
+remaining runtime to the receiver, which shows it at the console. A routine that has served many crews is to start
+every show with fresh or fully charged cells, to note the time of insertion, and to watch the runtime display during
+the show.</p>
+<p>Further practice that keeps wireless reliable:</p>
+<ol>
+<li><strong>Plan before the venue.</strong> Check the free TV channels for the location, plan with coordination software and
+bring spare frequencies.</li>
+<li><strong>Scan on site</strong> with all systems of all users switched on.</li>
+<li><strong>Walk the stage</strong> with a transmitter before the show, listening and watching the receiver's RF meters for
+dropouts.</li>
+<li><strong>Antennas in line of sight</strong> of the performance area, above the heads of the audience, away from metal and LED
+walls, which radiate broadband interference.</li>
+<li><strong>Spares ready.</strong> A spare handheld with fresh batteries, set up and tested, at the side of the stage.</li>
+</ol>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>Every band in the table, its status in the EU and in Austria, and the end date of PMSE use in 470–694 MHz; check
+Decision (EU) 2017/899, ECC Report 204 and ERC Recommendation 70-03 Annex 10, and the Austrian frequency usage
+plan (FNV) and RTR information.</li>
+<li>The licensing rules in Austria (general authorisation or individual assignment by band) and the German BNetzA
+general authorisations.</li>
+<li>The PMSE parts of the 700 MHz duplex gap (around 738–753 MHz) and their availability in Austria.</li>
+<li>The typical latency of digital systems (2 to 4 ms) and of digital IEM systems.</li>
+<li>The 10 to 20 dB loss through a performer's body at UHF.</li>
+<li>The cable loss figures per type at 600 MHz.</li>
+<li>The DECT intercom band and the use of AES67 in IP intercom systems.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Decision (EU) 2017/899 on the use of the 470–790 MHz band in the Union.</li>
+<li>CEPT ECC Report 204 and ERC Recommendation 70-03.</li>
+<li>Austrian Frequenznutzungsverordnung (FNV), RTR.</li>
+<li>AES67, high-performance streaming audio-over-IP interoperability.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §10.5 and §10.6
+(pp. 132–148).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="09-sources.html" rel="prev">← 9. Microphones, instruments and other sources</a>
+<a href="11-mixing-consoles.html" rel="next">11. Mixing consoles →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/10-wireless.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

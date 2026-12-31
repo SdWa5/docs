@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eighteen Sound 15 inch 2-way top: FreeCAD model – SdWa5</title>
+<meta name="description" content="FreeCAD drawing, STL and 3D model of a top built from Eighteen Sound's 15 inch 2-way kit, with horn cut-out, driver hole and ports.">
+<link rel="canonical" href="https://sdwa5.org/docs/build-plans/eighteensound-2way-15/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eighteen Sound 15 inch 2-way top: FreeCAD model">
+<meta property="og:description" content="FreeCAD drawing, STL and 3D model of a top built from Eighteen Sound's 15 inch 2-way kit, with horn cut-out, driver hole and ports.">
+<meta property="og:url" content="https://sdwa5.org/docs/build-plans/eighteensound-2way-15/">
+<meta property="og:image" content="https://sdwa5.org/docs/build-plans/eighteensound-2way-15/preview-closed.webp">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Build plans" data-pagefind-ignore>
+<details>
+<summary>Build plans</summary>
+<ul>
+<li><a href="../">Contents</a></li>
+<li><a href="../enclosure-types/">Speaker enclosure types</a></li>
+<li><a href="../flexy-folded-horn-hybrid/">Flexy folded horn</a></li>
+<li><a href="../skram/">SKRAM</a></li>
+<li><a href="../achenbach-18/">Achenbach 18″ subwoofer</a></li>
+<li><a href="./" aria-current="page">Eighteen Sound 15″ 2-way top</a>
+<ul>
+<li><a href="#inside">Inside</a></li>
+<li><a href="#drivers">Drivers</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#cad">CAD</a></li>
+<li><a href="#measurements">Measurements</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</li>
+<li><a href="../self-built-top-2x12/">SdWa5 2×12″ top</a></li>
+<li><a href="../tha-fighter-horn-15/">THA 15″ Fighter horn</a></li>
+<li><a href="../community-rs660/">Community RS660</a></li>
+<li><a href="../more-plans/">Speaker plans by others</a></li>
+<li><a href="../measuring-sound/">Measuring the sound of a cabinet</a></li>
+<li><a href="../measuring/">Measuring the size and weight of a cabinet</a></li>
+<li><a href="../scale-models/">Scale models</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../../">Docs</a> › <a href="../">Build plans</a></nav>
+<h1 id="eighteen-sound-15-2-way-top">Eighteen Sound 15″ 2-way top</h1>
+<div class="slides" role="radiogroup" aria-label="Pictures">
+<label><input type="radio" name="picture" autocomplete="off" checked><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The Eighteen Sound 2-way" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The Eighteen Sound 2-way" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-closed.webp" alt="The Eighteen Sound 2-way" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-closed-light.webp" alt="The Eighteen Sound 2-way" loading="lazy"><figcaption aria-hidden="true">The Eighteen Sound 2-way</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The Eighteen Sound 2-way with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The Eighteen Sound 2-way with a banana for scale" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="preview-scale.webp" alt="The Eighteen Sound 2-way with a banana for scale" loading="lazy"><img width="1200" height="900" class="light-only" src="preview-scale-light.webp" alt="The Eighteen Sound 2-way with a banana for scale" loading="lazy"><figcaption aria-hidden="true">The Eighteen Sound 2-way with a banana for scale</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="640" height="480" class="dark-only" src="section.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy"></label><figure><img width="640" height="480" class="dark-only" src="section.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy"><figcaption aria-hidden="true">The Eighteen Sound 2-way cut open, seen from the side</figcaption></figure>
+<label><input type="radio" name="picture" autocomplete="off"><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"></label><figure><img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"><figcaption aria-hidden="true">The Eighteen Sound 2-way cut open in 3D</figcaption></figure>
+</div>
+<p>A 15″ two-way <a href="../enclosure-types/#bass-reflex">bass reflex</a> top built from Eighteen Sound's published 15″ 2 Ways
+Kit. SdWa5 drew the FreeCAD model. Its outer box of
+465.6 × 836 × 426.8 mm is the authority for the spec, because the drawings' 420, 800 and 335 mm are measured inside the
+overhanging top and bottom panels.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build plan</td>
+<td><a href="https://eighteensound.it/media/W1siZiIsIjIwMjUvMDEvMDgvMTBfNTdfNTBfNjE2XzE4c291bmRfMTVfMndheXMucGRmIl1d">Eighteen Sound's kit</a>, 18 pages</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td><a href="https://3dviewer.net/#model=https://raw.githubusercontent.com/SdWa5/3d/main/published/eighteensound-2way-15/eighteensound-2way-15.glb">Turn it in the browser</a> · <a href="eighteensound-2way-15.glb" download="">GLB</a> · <a href="#cad">CAD</a></td>
+</tr>
+<tr>
+<td>Credits</td>
+<td>Design by <a href="https://www.eighteensound.it/">Eighteen Sound</a>, CAD by SdWa5</td>
+</tr>
+<tr>
+<td>At SdWa5</td>
+<td><a href="https://sdwa5.org/Hardware/">Number and power</a> · <a href="#drivers">Drivers</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="inside">Inside</h2>
+<p><img width="640" height="480" class="dark-only" src="section.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy"><img width="640" height="480" class="light-only" src="section-light.svg" alt="The Eighteen Sound 2-way cut open, seen from the side" loading="lazy">
+<img width="1200" height="900" class="dark-only" src="cutaway.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"><img width="1200" height="900" class="light-only" src="cutaway-light.webp" alt="The Eighteen Sound 2-way cut open in 3D" loading="lazy"></p>
+<p>The dashed lines show the ways of the sound. The horn is blue, the port green and the chamber behind the cone orange.
+The port stands behind the cut. The front edges of the top and bottom panels are bowed and drawn straight here.</p>
+<h2 id="drivers">Drivers</h2>
+<p>Ours carry the drivers and the horn of the kit.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LF driver, 15″</td>
+<td>Eighteen Sound 15W700 (<a href="https://www.eighteensound.it/en/products/lf-driver/15-0/8/15W700.pdf">data sheet</a>)</td>
+</tr>
+<tr>
+<td>HF driver, 1.4″ exit</td>
+<td>Eighteen Sound ND1460 (<a href="https://www.eighteensound.it/en/products/hf-driver/1-4/8/ND1460.pdf">data sheet</a>)</td>
+</tr>
+<tr>
+<td>Horn, 60° × 50°</td>
+<td>Eighteen Sound XT1464 (<a href="https://www.eighteensound.it/en/products/horn/1-4/0/XT1464.pdf">data sheet</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="driver-sensitivity">Driver sensitivity</h3>
+<p>Each row describes one driver. Power is the maker's nominal or AES rating. The frequency range describes
+the driver's response, not the recommended crossover. Sensitivity is the maker's rating at 2.83 V and 1 m.
+Loudspeaker Database lists 1 W at 1 m in an infinite baffle. Different test conditions can give different numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Rated power</th>
+<th>Frequency range</th>
+<th>Impedance</th>
+<th>Sensitivity</th>
+<th>Other source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15W700</td>
+<td>450 W AES</td>
+<td>38–5000 Hz</td>
+<td>8 Ω</td>
+<td>99 dB</td>
+<td><a href="https://loudspeakerdatabase.com/18Sound/15W700_8%CE%A9">96.5 dB, Loudspeaker Database</a></td>
+</tr>
+<tr>
+<td>ND1460</td>
+<td>100 W nominal</td>
+<td>500–20,000 Hz</td>
+<td>8 Ω</td>
+<td>109 dB on XR1464C</td>
+<td><a href="https://cdn-docs.av-iq.com/dataSheet/ND1460.pdf">109 dB on XT1464, earlier sheet</a></td>
+</tr>
+</tbody>
+</table>
+<p>The kit uses the XT1464. The earlier sheet averages 1 to 4 kHz at 1 W, 1 m from the horn mouth.</p>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="eighteensound-2way-15.glb" download=""><code>eighteensound-2way-15.glb</code></a> is the SdWa5 build of the cabinet, with the XT1464 horn, the
+woofer in its frame and the two bent port tubes.</li>
+</ul>
+<h2 id="cad">CAD</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="eighteensound-2way-15.FCStd" download=""><code>eighteensound-2way-15.FCStd</code></a></td>
+<td>The FreeCAD model with the octagonal horn cut-out, the Ø353 mm driver hole and two Ø100 mm ports</td>
+<td>SdWa5</td>
+</tr>
+<tr>
+<td><a href="eighteensound-2way-15.stl" download=""><code>eighteensound-2way-15.stl</code></a></td>
+<td>Its solids meshed with <code>ddev mesh-convert</code>, in millimetres. The spec's <code>mesh_override</code></td>
+<td>SdWa5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measurements">Measurements</h2>
+<p>SdWa5 has not measured this cabinet yet.</p>
+<h2 id="licence">Licence</h2>
+<p>The design is Eighteen Sound's. The FreeCAD model and the mesh derived from it are SdWa5's own drawings, published under
+CC BY-SA 4.0.</p>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="../achenbach-18/" rel="prev">← Achenbach 18″ subwoofer</a>
+<a href="../self-built-top-2x12/" rel="next">SdWa5 2×12″ top →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/3d/blob/main/published/eighteensound-2way-15/README.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/3d/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

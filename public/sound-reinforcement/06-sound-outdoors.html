@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Sound outdoors – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers how sound behaves when there are no walls, which is the simplest case and the base for every other. It covers the loss with distance from…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/06-sound-outdoors.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="6. Sound outdoors">
+<meta property="og:description" content="This chapter answers how sound behaves when there are no walls, which is the simplest case and the base for every other. It covers the loss with distance from…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/06-sound-outdoors.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html" aria-current="page">6. Sound outdoors</a>
+<ul>
+<li><a href="#loss-with-distance">Loss with distance</a></li>
+<li><a href="#air-wind-and-weather">Air, wind and weather</a></li>
+<li><a href="#barriers-and-neighbours">Barriers and neighbours</a></li>
+<li><a href="#feedback-and-gain-before-feedback">Feedback and gain before feedback</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="6-sound-outdoors">6. Sound outdoors</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers how sound behaves when there are no walls, which is the simplest case and the base for every
+other. It covers the loss with distance from point and line sources, a level budget from the loudspeaker to the last
+row, what air, wind and temperature do over longer distances, how far a festival carries into the neighbourhood, and
+how much gain a microphone can have before the system feeds back. Rooms follow in
+<a href="07-sound-indoors.html">chapter 7</a>.</p>
+<h2 id="loss-with-distance">Loss with distance</h2>
+<p>Outdoors, far from buildings and above a ground that absorbs some sound, a loudspeaker works in what is called a free
+field. Its sound spreads without returning, and the level at a listener depends on the distance alone.</p>
+<h3 id="point-source">Point source</h3>
+<p>A source that is small compared with the distance to the listener radiates as a point. Its power spreads over the
+surface of a sphere, which grows with the square of the radius. The intensity therefore falls with the square of the
+distance, and the sound pressure with the distance itself.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false">(</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><mfrac><mi>r</mi><msub><mi>r</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">L(r) = L(r_0) - 20 \lg \frac{r}{r_0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9436em;vertical-align:-0.836em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p>Every doubling of the distance costs 6.02 dB, which is usually written as 6 dB. Ten times the distance costs 20 dB.
+The source's sound power level does not change with distance, because it describes the whole output, while the
+sound pressure level describes one place in the field. Chapter 3 explains the difference.</p>
+<h3 id="line-source">Line source</h3>
+<p>A source that is long compared with the distance to the listener, such as a tall line array seen from close by,
+radiates a cylinder rather than a sphere. The surface grows with the radius alone, and the level falls by 3 dB per
+doubling of the distance. No real line is infinite, so this holds only in the near field of the array. Beyond a
+transition distance the array behaves like a point source again and loses 6 dB per doubling.</p>
+<p>A common estimate of the transition distance is <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>≈</mo><msup><mi>H</mi><mn>2</mn></msup><mi>f</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_t \approx H^2 f / (2c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6331em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></eq> for an array of height <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></eq> at frequency
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></eq>. It grows with frequency, so an array is a line source for the treble and a point source for the bass at the same
+listener.</p>
+<table>
+<thead>
+<tr>
+<th>Array height</th>
+<th>100 Hz</th>
+<th>1 kHz</th>
+<th>4 kHz</th>
+<th>10 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 m</td>
+<td>0.6 m</td>
+<td>5.8 m</td>
+<td>23 m</td>
+<td>58 m</td>
+</tr>
+<tr>
+<td>4 m</td>
+<td>2.3 m</td>
+<td>23 m</td>
+<td>93 m</td>
+<td>233 m</td>
+</tr>
+<tr>
+<td>8 m</td>
+<td>9.3 m</td>
+<td>93 m</td>
+<td>373 m</td>
+<td>933 m</td>
+</tr>
+</tbody>
+</table>
+<p>The consequence is a tonal balance that shifts with distance, with relatively more treble near a long array than near
+a point source of the same output. A line array is curved and processed so that its far field is shaped as well,
+which chapter 14 covers.</p>
+<table>
+<thead>
+<tr>
+<th>Distance from 1 m</th>
+<th>Point source</th>
+<th>Line source (near field)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 m</td>
+<td>−6.0 dB</td>
+<td>−3.0 dB</td>
+</tr>
+<tr>
+<td>4 m</td>
+<td>−12.0 dB</td>
+<td>−6.0 dB</td>
+</tr>
+<tr>
+<td>10 m</td>
+<td>−20.0 dB</td>
+<td>−10.0 dB</td>
+</tr>
+<tr>
+<td>25 m</td>
+<td>−28.0 dB</td>
+<td>−14.0 dB</td>
+</tr>
+<tr>
+<td>50 m</td>
+<td>−34.0 dB</td>
+<td>−17.0 dB</td>
+</tr>
+<tr>
+<td>100 m</td>
+<td>−40.0 dB</td>
+<td>−20.0 dB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="half-quarter-and-eighth-space">Half, quarter and eighth space</h3>
+<p>A loudspeaker next to a large, hard surface radiates into less than the full sphere. The surface reflects the sound
+that would have gone into it, and it acts like a mirror that places a second source behind the surface. Where the
+distance from the loudspeaker to the surface is small compared with the wavelength, the mirror source is in phase
+with the real one and the two add coherently, which doubles the sound pressure and adds 6 dB. Two surfaces give four
+coherent sources and three surfaces eight.</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Space</th>
+<th>Solid angle</th>
+<th>Gain at low frequencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free in the air</td>
+<td>Full space</td>
+<td>4π</td>
+<td>0 dB</td>
+</tr>
+<tr>
+<td>On the ground or a floor</td>
+<td>Half-space</td>
+<td>2π</td>
+<td>+6 dB</td>
+</tr>
+<tr>
+<td>In the edge of floor and wall</td>
+<td>Quarter space</td>
+<td>π</td>
+<td>+12 dB</td>
+</tr>
+<tr>
+<td>In a corner</td>
+<td>Eighth space</td>
+<td>π/2</td>
+<td>+18 dB</td>
+</tr>
+</tbody>
+</table>
+<p>The gain shifts the level at every distance by the same amount. The wave still spreads as part of a sphere, so the
+level of a point source still falls by 6 dB per doubling of the distance, only from a higher starting point.</p>
+<p>The gain holds only for frequencies whose wavelength is large compared with the distance to the surface. Higher up,
+the reflection arrives late enough to cause a comb filter (chapter 2), with its first cancellation at <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f = c / (4d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">4</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></eq>
+for a source at distance <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></eq> from the surface, which is 172 Hz at 0.5 m and 86 Hz at 1 m. Outdoors the ground is
+always there, so a subwoofer standing on it works in half-space and gains the full 6 dB. A top box on a stand or
+flown is far from the ground in terms of its wavelengths, and its ground reflection is a comb filter at the listener
+rather than a gain, as <a href="#the-ground">The ground</a> describes. Subwoofer data sheets state whether their figures were
+measured in half-space or in full space, and the two differ by 6 dB.</p>
+<h3 id="a-level-budget">A level budget</h3>
+<p>A level budget starts from the level wanted at the last listener and works back to the loudspeaker.</p>
+<p>Say the audience should hear 100 dB(A) averaged over time at 50 m, and the programme has peaks 12 dB above that
+average. A point source then has to produce 134 dB at 1 m for the average and 146 dB at 1 m for the peaks. At 25 m the
+same targets need 128 dB and 140 dB. A single box of the kind used at small events has a maximum level of 125 to
+135 dB at 1 m, so the budget shows at once whether one box per side is enough or whether the system needs more
+boxes, a line array or delay loudspeakers further back.</p>
+<p>Several boxes add up as follows. Boxes that cover the same area and add coherently gain up to 6 dB per doubling of
+their number, while boxes whose sound adds without a fixed phase relation gain 3 dB. Planning with 3 dB per doubling
+and treating any further gain as headroom is a safe start.</p>
+<h3 id="covering-the-audience-evenly">Covering the audience evenly</h3>
+<p>The front rows sit much closer to a loudspeaker than the back rows. A box whose acoustic centre lies 6 m above the
+ears of the audience is 7.8 m from a listener at 5 m and 40.4 m from one at 40 m, a difference of 14.3 dB.</p>
+<table>
+<thead>
+<tr>
+<th>Horizontal distance</th>
+<th>Distance to the box</th>
+<th>Angle below horizontal</th>
+<th>Level relative to the back row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 m</td>
+<td>7.8 m</td>
+<td>50°</td>
+<td>+14.3 dB</td>
+</tr>
+<tr>
+<td>10 m</td>
+<td>11.7 m</td>
+<td>31°</td>
+<td>+10.8 dB</td>
+</tr>
+<tr>
+<td>20 m</td>
+<td>20.9 m</td>
+<td>17°</td>
+<td>+5.7 dB</td>
+</tr>
+<tr>
+<td>30 m</td>
+<td>30.6 m</td>
+<td>11°</td>
+<td>+2.4 dB</td>
+</tr>
+<tr>
+<td>40 m</td>
+<td>40.4 m</td>
+<td>8.5°</td>
+<td>0 dB</td>
+</tr>
+</tbody>
+</table>
+<p>Aiming the axis at the back row places the closer listeners off axis, and the box's vertical pattern then lowers
+their level. In a favourable case, the off-axis loss and the distance gain cancel within ±2 dB. With a
+conventional box of about 40° vertical coverage, this works for the rear two thirds of such an audience but not for
+the front rows, which need front fills or a line array whose curvature spreads the energy by distance. Aiming the axis
+into the middle of the audience makes it worse, because the front then gets both the shorter distance and the axis.
+Two systems at the sides of a stage are each aimed towards the centre of the rear edge of the audience, so that they
+overlap down the middle. Prediction software from the loudspeaker manufacturers makes this calculation for real
+patterns and is covered in chapter 20.</p>
+<h2 id="air-wind-and-weather">Air, wind and weather</h2>
+<p>Over the first tens of metres, distance is all that matters. Further out, the air itself changes the sound.</p>
+<h3 id="air-absorption">Air absorption</h3>
+<p>Air turns sound into heat, and much more so at high frequencies. The cause is a relaxation of oxygen and nitrogen
+molecules, which water vapour shifts in frequency. The humidity effect is sometimes explained by the lower density of
+moist air, but that explanation does not hold. The loss depends on temperature and humidity together, and not
+monotonically, so dry air is not always the worst case. ISO 9613-1 gives the formula. The values below are computed
+from it for standard air pressure.</p>
+<table>
+<thead>
+<tr>
+<th>Air</th>
+<th>125 Hz</th>
+<th>500 Hz</th>
+<th>1 kHz</th>
+<th>2 kHz</th>
+<th>4 kHz</th>
+<th>8 kHz</th>
+<th>16 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 °C, 70 %</td>
+<td>0.3</td>
+<td>2.8</td>
+<td>5.0</td>
+<td>9.0</td>
+<td>23.1</td>
+<td>77.6</td>
+<td>281</td>
+</tr>
+<tr>
+<td>20 °C, 50 %</td>
+<td>0.4</td>
+<td>2.7</td>
+<td>4.7</td>
+<td>9.9</td>
+<td>29.7</td>
+<td>105</td>
+<td>365</td>
+</tr>
+<tr>
+<td>20 °C, 30 %</td>
+<td>0.6</td>
+<td>2.5</td>
+<td>5.0</td>
+<td>14.1</td>
+<td>48.9</td>
+<td>168</td>
+<td>466</td>
+</tr>
+<tr>
+<td>10 °C, 70 %</td>
+<td>0.4</td>
+<td>1.9</td>
+<td>3.7</td>
+<td>9.7</td>
+<td>33.1</td>
+<td>118</td>
+<td>370</td>
+</tr>
+<tr>
+<td>10 °C, 30 %</td>
+<td>0.5</td>
+<td>2.3</td>
+<td>6.8</td>
+<td>23.6</td>
+<td>77.2</td>
+<td>188</td>
+<td>314</td>
+</tr>
+</tbody>
+</table>
+<p>The values are in dB per kilometre. At 20 °C and 50 % humidity the air takes 1.5 dB at 4 kHz and 5.3 dB at 8 kHz over
+50 m, and 10.5 dB at 8 kHz over 100 m. On a dry day the 8 kHz loss over 50 m grows to about 11 dB. The far audience of a
+large event therefore needs high-frequency correction that changes with the weather, and modern line-array systems
+provide an air-absorption filter per box or per zone for this. Thunder heard from far away is a low rumble for the
+same reason.</p>
+<h3 id="wind-and-temperature">Wind and temperature</h3>
+<p>Sound travels with the air it moves in, and it travels faster in warm air. The speed is about 331 m/s at 0 °C,
+343 m/s at 20 °C and 349 m/s at 30 °C.</p>
+<p>A steady wind of 5 m/s changes the speed of sound by only 1.5 %, so a crosswind displaces the sound a little but does
+not blow it away. What does matter is that wind is slower near the ground than above it. Sound that travels against
+the wind is bent upwards, away from the audience, and sound that travels with the wind is bent downwards. Behind the
+stage on a windy day, the PA sounds louder than expected, and the audience in front of it hears it weaker and thinner,
+often with a level that pumps with the gusts. A gusty crosswind also moves the stereo image.</p>
+<p>Temperature layers bend sound in the same way. Sound bends towards the slower, colder air.</p>
+<ul>
+<li><strong>Warm ground, cool air above</strong> is the usual daytime case on a sunny afternoon. Sound bends upwards, and the level
+far away is lower than the distance law predicts.</li>
+<li><strong>Cool ground, warm air above</strong> is an inversion, common after sunset on a clear evening and in valleys. Sound bends
+back down to the ground and can carry far, sometimes several decibels above the free-field prediction at hundreds of
+metres.</li>
+</ul>
+<p>The inversion explains a familiar pattern of complaints. A festival that is inaudible in the village in the afternoon
+can be heard well there at ten at night with the same settings, because the weather has turned the air into a
+duct. The level at the mix position has not changed, only the path.</p>
+<h3 id="the-ground">The ground</h3>
+<p>Above hard ground, such as asphalt or a paved square, the sound reflected from the ground adds to the direct sound and
+causes a comb filter at the listener, which chapter 2 explains. Grass and soft ground absorb part of the reflection,
+and an audience absorbs much more. Raising the loudspeakers above the heads keeps the path to the back rows clear of
+the people in front, who would otherwise absorb and scatter the high frequencies.</p>
+<h2 id="barriers-and-neighbours">Barriers and neighbours</h2>
+<h3 id="barriers">Barriers</h3>
+<p>A wall, a building or a ridge between the stage and a listener shields them as long as it blocks the line of sight.
+Sound bends over the top edge, so the screening depends on how much longer the path over the top is than the direct
+path, measured in wavelengths. A barrier helps at high frequencies and little at low ones. ISO 9613-2 limits the
+screening of a single barrier to 20 dB and of a double edge to 25 dB, and once the barrier's own sound reduction lies
+about 10 dB above that, the sound through it no longer matters. The SdWa5 acoustics page explains this in
+<a href="../acoustics/#what-it-means-for-the-sound-system">What it means for the sound system</a>. Wind and temperature layers
+can bend sound over a barrier, so its effect at a distance is less than the calculation on a still day.</p>
+<h3 id="what-reaches-the-neighbours">What reaches the neighbours</h3>
+<p>A system that produces 100 dB(A) at 30 m still gives about 75.6 dB at 500 m and about 69.5 dB at 1 km by distance
+alone. Air absorption takes the treble away on the way, so the neighbours hear mostly kick drum and bass. A level
+logged in dB(C) or in octave bands describes this better than one in dB(A). Cardioid subwoofer arrays, a stage
+orientation that points the system away from the nearest houses, and a curfew for the loudest part of the programme
+do more for the neighbours than a lower overall level.</p>
+<p>Limits for neighbours are set nationally or regionally and, in Austria and Germany, mostly in the event permit.</p>
+<ul>
+<li><strong>Austria.</strong> The noise from events falls under the event laws and the nuisance rules of the federal states, and the
+authority that issues the permit sets the conditions, often with a time limit in the evening. Assessment usually
+refers to the ÖAL guideline No. 3 for the judgement of noise immissions.</li>
+<li><strong>Germany.</strong> Events are assessed under the leisure noise guideline of the federal states' working group on
+immission control (Freizeitlärm-Richtlinie), which follows the method of TA Lärm. In a general residential area it
+allows 55 dB(A) during the day and 40 dB(A) at night outside the most affected window, and it allows higher values,
+in the order of 70 dB(A) by day and 55 dB(A) at night, on a limited number of rare events per year.</li>
+</ul>
+<p>Both countries treat ten o'clock in the evening as the start of the night period in most rules. A permit that names a
+limit at the nearest house can be met only if that limit is translated into a limit at the mix position during the
+setup, by measuring both at the same time with the system running.</p>
+<h2 id="feedback-and-gain-before-feedback">Feedback and gain before feedback</h2>
+<h3 id="the-loop">The loop</h3>
+<p>A microphone in front of a loudspeaker forms a loop. The loudspeaker's sound reaches the microphone, is amplified and
+comes out of the loudspeaker again. When the loop gain reaches 0 dB at a frequency where the delay around the loop
+brings the sound back in phase, the system rings continuously. Just below that point, the system still rings briefly
+after each sound, and it colours everything that passes through it. A system therefore
+runs at least 6 dB below the onset of feedback.</p>
+<h3 id="potential-acoustic-gain">Potential acoustic gain</h3>
+<p>The potential acoustic gain (PAG) is how much louder the system can make a talker at the listener than the talker
+would be without it, at the point of feedback minus a safety margin. With four distances it follows from the inverse
+square law alone, for an omnidirectional microphone and loudspeaker outdoors.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">G</mi></mrow><mo>=</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><msub><mi>D</mi><mn>0</mn></msub><mo>−</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><msub><mi>D</mi><mi>s</mi></msub><mo>+</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><msub><mi>D</mi><mn>1</mn></msub><mo>−</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><msub><mi>D</mi><mn>2</mn></msub><mo>−</mo><mn>10</mn><mi>lg</mi><mo>⁡</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">M</mi></mrow><mo>−</mo><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{PAG} = 20\lg D_0 - 20\lg D_s + 20\lg D_1 - 20\lg D_2 - 10\lg \mathrm{NOM} - 6\ \mathrm{dB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">PAG</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">NOM</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">6</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">dB</span></span></span></span></span></span></eqn></section><figure class="diagram"><svg id="diagram-5" width="936.671875" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="94" viewBox="4 4 936.671875 94" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-5{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-5 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-5 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-5 .error-icon{fill:#552222;}#diagram-5 .error-text{fill:#552222;stroke:#552222;}#diagram-5 .edge-thickness-normal{stroke-width:1px;}#diagram-5 .edge-thickness-thick{stroke-width:3.5px;}#diagram-5 .edge-pattern-solid{stroke-dasharray:0;}#diagram-5 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-5 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-5 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-5 .marker{fill:#666;stroke:#666;}#diagram-5 .marker.cross{stroke:#666;}#diagram-5 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-5 p{margin:0;}#diagram-5 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-5 .cluster-label text{fill:#333;}#diagram-5 .cluster-label span{color:#333;}#diagram-5 .cluster-label span p{background-color:transparent;}#diagram-5 .label text,#diagram-5 span{fill:#000000;color:#000000;}#diagram-5 .node rect,#diagram-5 .node circle,#diagram-5 .node ellipse,#diagram-5 .node polygon,#diagram-5 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-5 .rough-node .label text,#diagram-5 .node .label text,#diagram-5 .image-shape .label,#diagram-5 .icon-shape .label{text-anchor:middle;}#diagram-5 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-5 .rough-node .label,#diagram-5 .node .label,#diagram-5 .image-shape .label,#diagram-5 .icon-shape .label{text-align:center;}#diagram-5 .node.clickable{cursor:pointer;}#diagram-5 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-5 .arrowheadPath{fill:#333333;}#diagram-5 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-5 .flowchart-link{stroke:#666;fill:none;}#diagram-5 .edgeLabel{background-color:white;text-align:center;}#diagram-5 .edgeLabel p{background-color:white;}#diagram-5 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-5 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-5 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-5 .cluster text{fill:#333;}#diagram-5 .cluster span{color:#333;}#diagram-5 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-5 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-5 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-5 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-5 rect.text{fill:none;stroke-width:0;}#diagram-5 .icon-shape,#diagram-5 .image-shape{background-color:white;text-align:center;}#diagram-5 .icon-shape p,#diagram-5 .image-shape p{background-color:white;padding:2px;}#diagram-5 .icon-shape .label rect,#diagram-5 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-5 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-5 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-5 .node .neo-node{stroke:#999;}#diagram-5 [data-look="neo"].node rect,#diagram-5 [data-look="neo"].cluster rect,#diagram-5 [data-look="neo"].node polygon{stroke:url(#diagram-5-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-5 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-5 [data-look="neo"].node path{stroke:url(#diagram-5-gradient);stroke-width:1px;}#diagram-5 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-5 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-5 [data-look="neo"].node circle{stroke:url(#diagram-5-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-5 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-5 [data-look="neo"].icon-shape .icon{fill:url(#diagram-5-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-5 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-5-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-5 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-5_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-5_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-5_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-5_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-5_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-5_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-5_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-5_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-5_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-5_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-5_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-5_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M164,53.333333333333336L176.92893218813452,53.333333333333336Q184,53.333333333333336 184,46.26226552146786L184,43.071067811865476Q184,36 191.07106781186548,36L267.5625,36" id="diagram-5-L_talker_mic_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 115.56748962402344 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_talker_mic_0" data-points="W3sieCI6MTY0LCJ5Ijo1My4zMzMzMzMzMzMzMzMzMzZ9LHsieCI6MTg0LCJ5Ijo1My4zMzMzMzMzMzMzMzMzMzZ9LHsieCI6MTg0LCJ5IjozNn0seyJ4IjoyNjcuNTYyNSwieSI6MzZ9XQ==" data-look="neo"></path><path d="M419.5625,36L524.1171875,36" id="diagram-5-L_mic_spk_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 104.5546875 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_mic_spk_0" data-points="W3sieCI6NDE5LjU2MjUsInkiOjM2fSx7IngiOjUyNC4xMTcxODc1LCJ5IjozNn1d" data-look="neo"></path><path d="M676.1171875,36L753.6008071881345,36Q760.671875,36 760.671875,43.071067811865476L760.671875,46.26226552146786Q760.671875,53.333333333333336 767.7429428118655,53.333333333333336L780.671875,53.333333333333336" id="diagram-5-L_spk_listener_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 116.55975341796875 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_spk_listener_0" data-points="W3sieCI6Njc2LjExNzE4NzUsInkiOjM2fSx7IngiOjc2MC42NzE4NzUsInkiOjM2fSx7IngiOjc2MC42NzE4NzUsInkiOjUzLjMzMzMzMzMzMzMzMzMzNn0seyJ4Ijo3ODAuNjcxODc1LCJ5Ijo1My4zMzMzMzMzMzMzMzMzMzZ9XQ==" data-look="neo"></path><path d="M164,62.666666666666664L176.92893218813452,62.666666666666664Q184,62.666666666666664 184,69.73773447853213L184,72.92893218813452Q184,80 191.07106781186548,80L215.78125,80L343.5625,80L600.1171875,80L728.39453125,80L753.6008071881345,80Q760.671875,80 760.671875,72.92893218813452L760.671875,69.73773447853213Q760.671875,62.666666666666664 767.7429428118655,62.666666666666664L780.671875,62.666666666666664" id="diagram-5-L_talker_listener_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 640.6819458007812 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_talker_listener_0" data-points="W3sieCI6MTY0LCJ5Ijo2Mi42NjY2NjY2NjY2NjY2NjR9LHsieCI6MTg0LCJ5Ijo2Mi42NjY2NjY2NjY2NjY2NjR9LHsieCI6MTg0LCJ5Ijo4MH0seyJ4IjoyMTUuNzgxMjUsInkiOjgwfSx7IngiOjM0My41NjI1LCJ5Ijo4MH0seyJ4Ijo2MDAuMTE3MTg3NSwieSI6ODB9LHsieCI6NzI4LjM5NDUzMTI1LCJ5Ijo4MH0seyJ4Ijo3NjAuNjcxODc1LCJ5Ijo4MH0seyJ4Ijo3NjAuNjcxODc1LCJ5Ijo2Mi42NjY2NjY2NjY2NjY2NjR9LHsieCI6NzgwLjY3MTg3NSwieSI6NjIuNjY2NjY2NjY2NjY2NjY0fV0=" data-look="neo"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(215.78125, 35.5)"><g class="label" data-id="L_talker_mic_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-11.78125" y="0" width="23.5625" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Ds</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(471.83984375, 35.5)"><g class="label" data-id="L_mic_spk_0" transform="translate(-0.05078125, -10.5)"><g><rect class="background" style="" x="-12.2265625" y="0" width="24.5546875" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">D1</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(728.39453125, 35.5)"><g class="label" data-id="L_spk_listener_0" transform="translate(-0.05078125, -10.5)"><g><rect class="background" style="" x="-12.2265625" y="0" width="24.5546875" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">D2</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(471.83984375, 79.5)"><g class="label" data-id="L_talker_listener_0" transform="translate(-0.05078125, -10.5)"><g><rect class="background" style="" x="-12.2265625" y="0" width="24.5546875" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">D0</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="diagram-5-flowchart-talker-0" data-look="neo" transform="translate(88, 58)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Talker</p></span></div></foreignObject></g></g><g class="node default" id="diagram-5-flowchart-mic-1" data-look="neo" transform="translate(343.5625, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Microphone</p></span></div></foreignObject></g></g><g class="node default" id="diagram-5-flowchart-spk-3" data-look="neo" transform="translate(600.1171875, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Loudspeaker</p></span></div></foreignObject></g></g><g class="node default" id="diagram-5-flowchart-listener-5" data-look="neo" transform="translate(856.671875, 58)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Listener</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-5-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-5-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-5-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">D_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> is the distance from the talker to the microphone, <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> from the talker to the listener, <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> from the
+microphone to the loudspeaker and <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">D_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> from the loudspeaker to the listener. NOM is the number of open microphones,
+and each doubling of it costs 3 dB. The level of the talker cancels out, so a louder voice does not help.</p>
+<p>As an example, a speaker at a lectern talks into a microphone at 0.3 m, the loudspeaker is 5 m from the microphone,
+and the listener sits 15 m from the talker and 14 m from the loudspeaker. The PAG is 25.0 dB at the point of feedback
+and 19.0 dB with the margin. With a second open microphone it drops to 16.0 dB.</p>
+<p>The needed acoustic gain (NAG) is what the listener needs, and it is set by the equivalent acoustic distance (EAD).
+That is the distance at which the listener would understand the talker without a system, typically 1 to 4 m depending
+on the background noise.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">G</mi></mrow><mo>=</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><mfrac><msub><mi>D</mi><mn>0</mn></msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{NAG} = 20 \lg \frac{D_0}{\mathrm{EAD}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">NAG</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">EAD</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></eqn></section><p>For the listener at 15 m and an EAD of 2 m, the NAG is 17.5 dB. The system with one microphone barely makes it, and
+with two open microphones it does not. Moving the microphone closer makes up the difference.</p>
+<table>
+<thead>
+<tr>
+<th>Talker to microphone</th>
+<th>PAG with 6 dB margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3 m (lectern)</td>
+<td>19.0 dB</td>
+</tr>
+<tr>
+<td>0.1 m (handheld)</td>
+<td>28.6 dB</td>
+</tr>
+<tr>
+<td>0.05 m (handheld, close)</td>
+<td>34.6 dB</td>
+</tr>
+<tr>
+<td>0.02 m (headset)</td>
+<td>42.6 dB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-raises-it">What raises it</h3>
+<p>Three classic rules remain the core, and a modern system adds a few tools.</p>
+<ol>
+<li><strong>Microphone close to the source.</strong> Every halving of <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">D_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> gives 6 dB, which is why a headset is the strongest
+single measure for a speaker or a singer who moves.</li>
+<li><strong>Loudspeaker far from the microphone.</strong> Every doubling of <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq> gives 6 dB. A flown system and loudspeakers in
+front of the stage line help, while a loudspeaker behind the microphone is the worst case.</li>
+<li><strong>Directional microphones and loudspeakers, aimed.</strong> A microphone that has the loudspeaker in its rejection zone
+and a loudspeaker that has the microphone off its axis each gain several decibels. About 6 dB together is a realistic
+expectation in practice, because a loudspeaker becomes omnidirectional at low frequencies and a microphone's pattern
+changes with frequency. A microphone with smooth off-axis response gains more than one with a sharper pattern and
+peaks off axis.</li>
+<li><strong>Fewer open microphones.</strong> Each doubling of NOM costs 3 dB. Muting unused channels or an automatic mixer that
+opens only the active microphone, covered in chapter 11, gains this back.</li>
+<li><strong>Smooth response.</strong> A peak in the response of the microphone, the loudspeaker or the room is where feedback
+starts first. A narrow notch at a ringing frequency raises the gain at that frequency, and chapter 12 covers
+automatic feedback suppressors.</li>
+<li><strong>No loudspeaker where it is not needed.</strong> Cardioid subwoofer arrays send less low frequency onto the stage, and
+in-ear monitors remove the wedge as a feedback path entirely.</li>
+</ol>
+<p>A cardioid subwoofer array uses at least two sources, with one delayed and often polarity-inverted so that the two
+cancel behind the array and add in front. For a gradient pair with the sources a quarter wavelength apart at 100 Hz,
+the spacing is 0.86 m and the delay 2.5 ms. Such arrays reach well over 10 dB of rear rejection over the subwoofer
+range, which helps the stage and the neighbours behind it. Chapter 14 covers the variants.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>
+<p>The half-space, quarter-space and eighth-space gains of 6, 12 and 18 dB for a source small compared with the
+wavelength, and how subwoofer data sheets state half-space or full-space conditions.</p>
+</li>
+<li>
+<p>The transition distance formula <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mi>f</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H^2 f / (2c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></eq> and its variants (Fresnel, Heil and Urban); check the line-array
+literature.</p>
+</li>
+<li>
+<p>Typical maximum levels of 125 to 135 dB at 1 m for small-event boxes; check data sheets.</p>
+</li>
+<li>
+<p>The ISO 9613-1 implementation in the scratchpad against the tables of the standard; the 20 °C and 10 °C rows at 70 %
+match ISO 9613-2 Table 2 as remembered.</p>
+</li>
+<li>
+<p>The size of the excess level under inversions at hundreds of metres; check ISO 9613-2 meteorological correction and
+CONCAWE.</p>
+</li>
+<li>
+<p>The barrier limits of 20 and 25 dB in ISO 9613-2.</p>
+</li>
+<li>
+<p>Austrian practice for event noise, including the ÖAL guideline No. 3 and the Salzburg event law.</p>
+</li>
+<li>
+<p>The German Freizeitlärm-Richtlinie values (55/40 dB(A) in general residential areas, rare events about 70/55 dB(A)),
+the number of rare events per year and the measuring point.</p>
+</li>
+<li>
+<p>The start of the night period at 22:00 in Austria and Germany.</p>
+</li>
+<li>
+<p>The rear rejection of cardioid subwoofer arrays (over 10 dB); check manufacturer application notes.</p>
+</li>
+<li>
+<p>The EAD range of 1 to 4 m; check Davis and Davis, <em>Sound System Engineering</em>.</p>
+</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>ISO 9613-1, attenuation of sound during propagation outdoors, calculation of the absorption of sound by the
+atmosphere.</li>
+<li>ISO 9613-2, attenuation of sound during propagation outdoors, general method of calculation.</li>
+<li>ÖAL-Richtlinie Nr. 3, Beurteilung von Schallimmissionen.</li>
+<li>LAI Freizeitlärm-Richtlinie and TA Lärm.</li>
+<li>Davis, D., Davis, C.: <em>Sound System Engineering</em>, Focal Press.</li>
+<li>SdWa5: <a href="../acoustics/">Acoustics</a>, section <em>What it means for the sound system</em>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §5 (pp. 43–52) and
+§18.2.3 to §18.3.3 (pp. 351–353).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="05-hearing.html" rel="prev">← 5. Hearing</a>
+<a href="07-sound-indoors.html" rel="next">7. Sound indoors →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/06-sound-outdoors.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

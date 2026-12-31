@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Power amplifiers – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter answers how much voltage, current and power an amplifier delivers into a loudspeaker, how its ratings are to be read, how amplifiers and…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/13-power-amplifiers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="13. Power amplifiers">
+<meta property="og:description" content="This chapter answers how much voltage, current and power an amplifier delivers into a loudspeaker, how its ratings are to be read, how amplifiers and…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/13-power-amplifiers.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html" aria-current="page">13. Power amplifiers</a>
+<ul>
+<li><a href="#voltage-current-and-power">Voltage, current and power</a></li>
+<li><a href="#how-amplifiers-are-built">How amplifiers are built</a></li>
+<li><a href="#ratings">Ratings</a></li>
+<li><a href="#clipping-and-protection">Clipping and protection</a></li>
+<li><a href="#matching-amplifiers-to-loudspeakers">Matching amplifiers to loudspeakers</a></li>
+<li><a href="#mains-power">Mains power</a></li>
+<li><a href="#constant-voltage-systems">Constant-voltage systems</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html">20. System design and tuning</a></li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="13-power-amplifiers">13. Power amplifiers</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter answers how much voltage, current and power an amplifier delivers into a loudspeaker, how its ratings
+are to be read, how amplifiers and loudspeakers are matched, how much a mains circuit can feed, and how the cable
+between them and the constant-voltage systems of installations fit in.
+Setting the amplifier's gain against the processor's limiters is in
+<a href="04-dynamic-range-gain-structure.html#matching-the-stages-after-the-console">chapter 4</a>, and the loudspeakers
+themselves are in <a href="14-loudspeakers.html">chapter 14</a>.</p>
+<h2 id="voltage-current-and-power">Voltage, current and power</h2>
+<p>An amplifier is a voltage source. It turns a small input voltage into a large output voltage, and the loudspeaker's
+impedance decides how much current flows and therefore how much power is delivered. Ohm's law and the power law tie
+the four quantities together.</p>
+<section><eqn><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi><mo separator="true">,</mo><mspace width="2em"/><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>=</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mi>R</mi></mfrac><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">V = I R, \qquad P = V I = \frac{V^2}{R} = I^2 R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span></eqn></section><p>For a sine wave, the RMS values give the average power. The table gives the voltage and current an amplifier must
+deliver for a given power into three loads.</p>
+<table>
+<thead>
+<tr>
+<th>Power</th>
+<th>8 Ω</th>
+<th>4 Ω</th>
+<th>2 Ω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 W</td>
+<td>28.3 V, 3.5 A</td>
+<td>20.0 V, 5.0 A</td>
+<td>14.1 V, 7.1 A</td>
+</tr>
+<tr>
+<td>250 W</td>
+<td>44.7 V, 5.6 A</td>
+<td>31.6 V, 7.9 A</td>
+<td>22.4 V, 11.2 A</td>
+</tr>
+<tr>
+<td>500 W</td>
+<td>63.2 V, 7.9 A</td>
+<td>44.7 V, 11.2 A</td>
+<td>31.6 V, 15.8 A</td>
+</tr>
+<tr>
+<td>1000 W</td>
+<td>89.4 V, 11.2 A</td>
+<td>63.2 V, 15.8 A</td>
+<td>44.7 V, 22.4 A</td>
+</tr>
+<tr>
+<td>2000 W</td>
+<td>126.5 V, 15.8 A</td>
+<td>89.4 V, 22.4 A</td>
+<td>63.2 V, 31.6 A</td>
+</tr>
+</tbody>
+</table>
+<p>An ideal amplifier with a fixed maximum voltage of 40 V RMS would deliver 200 W into 8 Ω, 400 W into 4 Ω and 800 W
+into 2 Ω. Real amplifiers fall short of the doubling at low impedances, because their power supply and output stage
+limit the current. The ratio between the 8 Ω and 4 Ω ratings shows how stiff an amplifier is.</p>
+<p>A loudspeaker's impedance is not a resistor. It varies with frequency, falling below the nominal value at some
+frequencies and rising far above it at resonance, and it has a reactive part that shifts current and voltage apart in
+phase. An amplifier that drives a nominal 4 Ω load may see 2.5 Ω at one frequency, and the reactive load makes the
+output stage dissipate more than a resistor of the same value would. Chapter 5 explains why static tests on a
+resistor miss this.</p>
+<h2 id="how-amplifiers-are-built">How amplifiers are built</h2>
+<h3 id="output-stages">Output stages</h3>
+<ul>
+<li><strong>Class AB.</strong> The traditional linear output stage. Its efficiency is about 50 to 60 % at full power and much lower at
+the average levels of music, so it turns most of its input into heat.</li>
+<li><strong>Class G and H.</strong> Linear stages with two or more supply voltages, or a supply that tracks the signal, which raise
+the efficiency at average levels. They were the standard for high-power touring amplifiers before class D.</li>
+<li><strong>Class D.</strong> The output transistors switch on and off at several hundred kilohertz, and a filter recovers the audio
+from the pulse width. Efficiency reaches about 80 to 90 % at high power, so a 4-channel amplifier of several
+kilowatts fits into two rack units and weighs a fraction of a linear one. Class D is now the standard for
+professional amplifiers.</li>
+</ul>
+<h3 id="power-supplies">Power supplies</h3>
+<p>A linear supply with a mains transformer is heavy and draws its current in short peaks. A switch-mode supply (SMPS)
+is much lighter. With power factor correction (PFC), it draws a sine-shaped current from the mains, which lets more
+real power through a given breaker and reduces the load on generators. Many amplifiers can also limit their own
+mains current, so that they do not trip a breaker on a loud passage.</p>
+<h3 id="processing-and-networks">Processing and networks</h3>
+<p>Most current touring amplifiers include a loudspeaker processor with crossover, equalization, delay and limiters for
+each output, as chapter 12 describes, and a network connection for audio, control and monitoring. The monitoring
+reports load impedance, temperature, mains voltage and clip and limit events for each channel, which turns the
+amplifier rack into a source of live diagnostics.</p>
+<h2 id="ratings">Ratings</h2>
+<h3 id="what-a-power-rating-means">What a power rating means</h3>
+<p>A power rating is meaningful only with its conditions, as chapter 8 explains. The conditions are the load, the
+frequency range, the distortion at which the power was measured, how many channels were driven at once and for how
+long.</p>
+<ul>
+<li><strong>Continuous power</strong> is what the amplifier delivers with a sine wave, all channels driven, for a stated time.</li>
+<li><strong>Burst or peak power</strong> is what it delivers for a short time, such as with a burst signal of a few milliseconds,
+before the supply sags. It is larger and closer to what music asks for, but it is not comparable between
+manufacturers who use different bursts.</li>
+<li><strong>Power bandwidth</strong> is the frequency range over which the rated power is reached, as chapter 8 explains.</li>
+</ul>
+<p>In the United States, the FTC rule on amplifier power ratings has required a preconditioning period and continuous
+ratings for consumer amplifiers since the 1970s. CTA-2006 is a later test method for car
+audio amplifiers. Professional amplifiers are not covered by either, and their data sheets give whatever the
+manufacturer chooses. A sheet that states the burst signal, the duration, the load and the number of channels driven
+can be compared with another that does the same.</p>
+<h3 id="bridging">Bridging</h3>
+<p>Two channels of an amplifier can drive one loudspeaker in bridge mode. One channel receives the signal inverted, and
+the loudspeaker is connected between the two hot outputs, so it sees twice the voltage. Into the same load, the
+power quadruples in theory. Each channel, however, sees half the load impedance, so a bridged amplifier into 4 Ω loads
+each channel as if it were driving 2 Ω. A bridged amplifier is therefore never connected to a load below its rated
+bridged minimum.</p>
+<h3 id="gain-and-input-sensitivity">Gain and input sensitivity</h3>
+<p>An amplifier is specified either by its voltage gain in decibels or by its input sensitivity, which is the input
+level that drives it to rated power. The two describe the same thing. An amplifier rated 1000 W into 8 Ω delivers
+89.4 V at full power, which needs 2.25 V or +9.2 dBu at its input with 32 dB of gain, and +15.2 dBu with 26 dB. A
+fixed voltage gain across all amplifiers of a system makes the processor's limiter thresholds the same for every
+channel, which chapter 4 uses.</p>
+<h2 id="clipping-and-protection">Clipping and protection</h2>
+<p>When the signal asks for more voltage than the supply provides, the output clips. The peaks are flattened, and the
+signal gains harmonics at high frequencies. Clipping can damage a tweeter even when the
+amplifier is small. The clipped signal sends energy into the high-frequency driver that the programme did not have,
+and a small, heavily clipping amplifier can burn a tweeter that a large amplifier running cleanly would not.</p>
+<p>A limiter before the amplifier, set to the amplifier's clip level and the loudspeaker's limits, prevents both. Most
+amplifiers have a clip limiter of their own, and the processor adds the driver protection, as chapter 4 shows.</p>
+<p>Amplifiers also protect themselves, with current limits, thermal sensors and fans, DC protection that disconnects the
+loudspeaker if a fault puts direct current on the output, and a soft start that limits the inrush current at power-on.</p>
+<h2 id="matching-amplifiers-to-loudspeakers">Matching amplifiers to loudspeakers</h2>
+<h3 id="power">Power</h3>
+<p>A loudspeaker's power rating says how much it survives under a stated test signal, which chapter 14 explains. An
+amplifier is usually chosen with more power than that rating, because a larger amplifier that runs below clipping is
+safer than a smaller one that clips. A common rule is an amplifier rated at about 1.5 to 2 times the loudspeaker's
+continuous rating, with the processor's limiters set to protect the loudspeaker. The manufacturer's recommendation for
+a given box overrides any rule.</p>
+<p>Every 3 dB of level costs twice the power, and every 10 dB ten times. A loudspeaker with a sensitivity of 98 dB at
+1 W and 1 m reaches <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mrow><mn>1</mn><mi>W</mi></mrow></msub><mo>+</mo><mn>10</mn><mi>lg</mi><mo>⁡</mo><mi>P</mi><mo>−</mo><mn>20</mn><mi>lg</mi><mo>⁡</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">L = L_{1W} + 10\lg P - 20\lg d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">l<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span></span></span></span></eq>, so 125 dB at 1 m with 500 W, and 99 dB at 20 m. Doubling the
+amplifier power to 1000 W adds 3 dB. More level beyond that point comes from more boxes or more efficient ones, not from
+more amplifier.</p>
+<h3 id="impedance">Impedance</h3>
+<p>Loudspeakers connected in parallel lower the impedance, and in series they raise it.</p>
+<ul>
+<li>Two 8 Ω boxes in parallel make 4 Ω, four make 2 Ω.</li>
+<li>Two 8 Ω boxes in series make 16 Ω, which is rarely useful because each box's impedance curve then affects the
+other's response.</li>
+</ul>
+<p>Most professional amplifiers are stable down to 2 Ω, but they deliver their best performance at 4 Ω and above, and
+many manufacturers recommend no more than two boxes per channel.</p>
+<h3 id="the-cable-and-the-damping-factor">The cable and the damping factor</h3>
+<p>The damping factor is the ratio of the load impedance to the source impedance the loudspeaker sees. An amplifier's
+output impedance is very small, often a few milliohms, so the cable decides it. The resistance of a copper cable is
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mo>⋅</mo><mn>2</mn><mi>L</mi><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">R = \rho \cdot 2L / A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal">L</span><span class="mord">/</span><span class="mord mathnormal">A</span></span></span></span></eq>, with <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.0175</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\rho = 0.0175\ \Omega\,\mathrm{mm^2/m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">0.0175</span><span class="mspace"> </span><span class="mord">Ω</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">m</span><span class="mord"><span class="mord mathrm">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span></span></span></span></span></span><span class="mord mathrm">/m</span></span></span></span></span></eq>, the length <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></eq> one way and the cross-section
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq>.</p>
+<table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>Length</th>
+<th>Resistance</th>
+<th>Loss into 8 Ω</th>
+<th>Loss into 4 Ω</th>
+<th>Damping factor at 4 Ω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 mm²</td>
+<td>20 m</td>
+<td>0.47 Ω</td>
+<td>−0.49 dB</td>
+<td>−0.96 dB</td>
+<td>8.4</td>
+</tr>
+<tr>
+<td>2.5 mm²</td>
+<td>20 m</td>
+<td>0.28 Ω</td>
+<td>−0.30 dB</td>
+<td>−0.59 dB</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>2.5 mm²</td>
+<td>50 m</td>
+<td>0.70 Ω</td>
+<td>−0.73 dB</td>
+<td>−1.40 dB</td>
+<td>5.6</td>
+</tr>
+<tr>
+<td>4 mm²</td>
+<td>20 m</td>
+<td>0.18 Ω</td>
+<td>−0.19 dB</td>
+<td>−0.37 dB</td>
+<td>21.6</td>
+</tr>
+<tr>
+<td>4 mm²</td>
+<td>50 m</td>
+<td>0.44 Ω</td>
+<td>−0.46 dB</td>
+<td>−0.90 dB</td>
+<td>8.9</td>
+</tr>
+</tbody>
+</table>
+<p>The loss in level is small, but the cable resistance adds to the loudspeaker's own and changes the tuning of a
+subwoofer, which damps its resonance less. Keeping the amplifiers close to the loudspeakers and the cables short and
+thick matters more than an amplifier's damping factor of several hundred. Chapter 15 covers loudspeaker cables.</p>
+<h2 id="mains-power">Mains power</h2>
+<p>A single-phase circuit at 230 V with a 16 A breaker delivers at most 3680 W, and one with 10 A delivers 2300 W. An
+amplifier of 85 % efficiency could turn that into about 3100 W of continuous output, so the mains circuit, not the
+amplifier, is often the limit of a rack.</p>
+<p>Music does not draw continuous power. Its average lies 6 to 12 dB below its peaks, so a channel that reaches its
+rated power on the peaks draws a quarter to a sixteenth of it on average. Manufacturers state the mains current at one
+eighth of rated power as a typical programme figure. Eight channels of 1000 W at one eighth power deliver 1000 W in
+total, and with 80 % efficiency draw about 1250 W, which fits easily on a 16 A circuit. Heavily compressed programme
+and limiters that work all the time raise the average towards a quarter, which halves the margin.</p>
+<p>Large systems therefore spread their amplifiers over the three phases of a CEE supply, and they switch the amplifiers
+on one after another, because their combined inrush current can trip a breaker before any programme plays. Chapter 17
+covers mains distribution and safety.</p>
+<h2 id="constant-voltage-systems">Constant-voltage systems</h2>
+<p>Installations with many loudspeakers far apart, such as public address in a building, background music and voice
+alarm, use a constant-voltage distribution. The amplifier delivers a fixed voltage at full power, 100 V in Europe and
+70.7 V in the United States, and each loudspeaker has a transformer with taps for the power it should draw. A tap of
+<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></eq> watts at 100 V presents <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msup><mn>100</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">Z = 100^2 / P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></eq>, which is 1000 Ω for 10 W and 2000 Ω for 5 W.</p>
+<p>The loudspeakers are connected in parallel, and the sum of their taps must stay below the amplifier's rating. A 500 W
+amplifier at 100 V can drive a total of 500 W of taps, which is a minimum load of 20 Ω. The high voltage and low current
+allow long, thin cables, and the taps make the level of each loudspeaker independent of how many are connected.</p>
+<p>Voice alarm systems for evacuation are constant-voltage systems with requirements of their own, under EN 54 for their
+components and the national installation rules, including monitored lines, battery backup and a minimum
+intelligibility. Their planning and installation are a specialist field outside the scope of an event system.</p>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p>The rig's mains plan, which places four amplifiers and two DSPs on the three phases of a 16 A CEE supply, is in
+<a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#mains">Mains</a>. It shows that the breaker is the tightest limit of the rig, that
+the phases trip at about a third of the limiters' maximum, and that the amplifiers are switched on one at a time. The
+choice of 32 dB of gain on the MM14K amplifiers and 26 dB on the TIP10000q follows from the DSP's ceiling and the
+limiter thresholds, as <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#why-32-db-and-26-db">Why 32 dB and 26 dB</a> explains. The
+mains figures there rest on assumed efficiency and programme fractions, which the rig document names as such.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>The efficiency of class AB (50 to 60 %) and class D (80 to 90 %) amplifiers at rated power.</li>
+<li>The FTC rule (16 CFR Part 432), its preconditioning and its scope; CTA-2006 title and scope.</li>
+<li>The rule of 1.5 to 2 times the loudspeaker's continuous rating; check loudspeaker manufacturers' guidance.</li>
+<li>The one-eighth power convention for mains current in amplifier data sheets (IEC 62368-1 or manufacturer practice).</li>
+<li>The resistivity of copper (0.0175 Ω mm²/m at 20 °C).</li>
+<li>EN 54-16 and EN 54-24 for voice alarm components, and the Austrian TRVB and German DIN VDE 0833-4 for installation.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>16 CFR Part 432, power output claims for amplifiers utilized in home entertainment products.</li>
+<li>CTA-2006, testing and measurement methods for mobile audio amplifiers.</li>
+<li>EN 54, fire detection and fire alarm systems, parts 16 and 24.</li>
+<li>SdWa5: <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">Signal chain</a>, sections <em>Mains</em> and <em>Why 32 dB and 26 dB</em>.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §12 (pp. 193–208).</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="12-signal-processing.html" rel="prev">← 12. Signal processing</a>
+<a href="14-loudspeakers.html" rel="next">14. Loudspeakers →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/13-power-amplifiers.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>

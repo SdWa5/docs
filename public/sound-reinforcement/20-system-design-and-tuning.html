@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. System design and tuning – SdWa5 Sound reinforcement</title>
+<meta name="description" content="This chapter brings the book together. It answers how a sound system is planned from the requirements of an event, how its parts are chosen and documented, how…">
+<link rel="canonical" href="https://sdwa5.org/docs/sound-reinforcement/20-system-design-and-tuning.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="20. System design and tuning">
+<meta property="og:description" content="This chapter brings the book together. It answers how a sound system is planned from the requirements of an event, how its parts are chosen and documented, how…">
+<meta property="og:url" content="https://sdwa5.org/docs/sound-reinforcement/20-system-design-and-tuning.html">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sdwa5-docs" lang="en">
+<nav class="side" aria-label="Sound reinforcement handbook" data-pagefind-ignore>
+<details>
+<summary>Sound reinforcement handbook</summary>
+<ul>
+<li><a href="./">Contents</a></li>
+<li><a href="01-signals-and-systems.html">1. Signals and systems</a></li>
+<li><a href="02-frequency-phase-time.html">2. Frequency, phase and time</a></li>
+<li><a href="03-decibels-levels-loudness.html">3. Decibels, levels and loudness</a></li>
+<li><a href="04-dynamic-range-gain-structure.html">4. Dynamic range, headroom and gain structure</a></li>
+<li><a href="05-hearing.html">5. Hearing</a></li>
+<li><a href="06-sound-outdoors.html">6. Sound outdoors</a></li>
+<li><a href="07-sound-indoors.html">7. Sound indoors</a></li>
+<li><a href="08-specifications.html">8. Specifications</a></li>
+<li><a href="09-sources.html">9. Microphones, instruments and other sources</a></li>
+<li><a href="10-wireless.html">10. Wireless microphones, in-ear monitors and intercom</a></li>
+<li><a href="11-mixing-consoles.html">11. Mixing consoles</a></li>
+<li><a href="12-signal-processing.html">12. Signal processing</a></li>
+<li><a href="13-power-amplifiers.html">13. Power amplifiers</a></li>
+<li><a href="14-loudspeakers.html">14. Loudspeakers</a></li>
+<li><a href="15-cables-connectors-networks.html">15. Cables, connectors and networks</a></li>
+<li><a href="16-measurement.html">16. Measurement</a></li>
+<li><a href="17-power-grounding-safety.html">17. Power, grounding and safety</a></li>
+<li><a href="18-stage-monitoring.html">18. Stage monitoring</a></li>
+<li><a href="19-control-and-sync.html">19. Control and synchronization</a></li>
+<li><a href="20-system-design-and-tuning.html" aria-current="page">20. System design and tuning</a>
+<ul>
+<li><a href="#the-brief">The brief</a></li>
+<li><a href="#architecture-and-documentation">Architecture and documentation</a></li>
+<li><a href="#predicting-coverage-and-level">Predicting coverage and level</a></li>
+<li><a href="#setting-up-the-processing">Setting up the processing</a></li>
+<li><a href="#tuning">Tuning</a></li>
+<li><a href="#in-the-sdwa5-rig">In the SdWa5 rig</a></li>
+<li><a href="#to-verify-in-pass-2">To verify in pass 2</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</li>
+<li><a href="appendix-units-abbreviations-symbols.html">Appendix. Units, abbreviations and symbols</a></li>
+<li><a href="sdwa5-sound-reinforcement.pdf">The book as PDF</a></li>
+</ul>
+</details>
+</nav>
+<div class="text">
+<nav class="trail" aria-label="You are here" lang="en" data-pagefind-ignore><a href="../">Docs</a> › <a href="./">Sound reinforcement handbook</a></nav>
+<h1 id="20-system-design-and-tuning">20. System design and tuning</h1>
+<blockquote>
+<p><strong>Draft, pass 1.</strong> This chapter was written from general knowledge and checked against reference literature for
+coverage. Standards, editions and figures are named but have not yet been verified against their sources. The
+list <em>To verify in pass 2</em> at the end names every claim that still needs one.</p>
+</blockquote>
+<p>This chapter brings the book together. It answers how a sound system is planned from the requirements of an event,
+how its parts are chosen and documented, how its coverage and level are predicted, and how it is tuned on site
+until it does what the plan promised. Every section draws on earlier chapters, and links to them where the detail
+lives.</p>
+<h2 id="the-brief">The brief</h2>
+<p>A system design starts with questions, not with loudspeakers. The answers decide the size, the cost and the
+compromises.</p>
+<ul>
+<li><strong>Programme.</strong> Speech, background music, a band, electronic music or a mix of them. Speech needs intelligibility
+and little bass, and electronic music needs level and deep bass, as chapters 5 and 7 explain.</li>
+<li><strong>Level.</strong> The target level at the mix position, usually as <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> over the show, together with the peak level
+the programme reaches above it.</li>
+<li><strong>Audience area.</strong> Its shape, the distance from the stage to the nearest and to the farthest listener, and
+whether it is seated, standing, indoors or outdoors.</li>
+<li><strong>Limits.</strong> Noise limits at the neighbours, audience exposure limits, the venue's rules, the mains supply, the
+rigging points and their loads, and the time for setup.</li>
+<li><strong>Budget.</strong> Money, crew and transport, which decide how much of the ideal design survives.</li>
+</ul>
+<p>The answers are written down. A brief that exists only in a conversation is remembered differently by everyone on
+the day of the show.</p>
+<h2 id="architecture-and-documentation">Architecture and documentation</h2>
+<p>From the brief follows the architecture of the system, the chain of <a href="01-signals-and-systems.html#the-signal-chain">chapter
+1</a> from the sources to the loudspeakers, with the number of inputs, the
+console and the stage boxes, the processing, the amplifiers, the loudspeaker groups and the monitors.</p>
+<p>Three documents describe a system well enough that someone else can build it.</p>
+<ul>
+<li><strong>A block diagram</strong> that shows the signal flow and the groups, such as left and right tops, subwoofers, front fills
+and delays.</li>
+<li><strong>A patch list</strong> that names every input and output, from each source on the stage to the amplifier channel and
+the box it drives.</li>
+<li><strong>A settings table</strong> for each processor and amplifier, with the crossover, delay, equalization, gain and limiter
+of each output.</li>
+</ul>
+<p>These documents are best generated from one set of master data, such as a list of the boxes, amplifiers and their
+specifications, rather than copied from the last event and edited. Copies drift, and after a few events nobody knows
+which copy describes the system as it was set, which the rig documentation of SdWa5 describes from experience (see
+<em>In the SdWa5 rig</em> below).</p>
+<h2 id="predicting-coverage-and-level">Predicting coverage and level</h2>
+<h3 id="prediction-software">Prediction software</h3>
+<p>Loudspeaker manufacturers supply software that predicts the level and the frequency response of their systems over
+a model of the audience area, such as EASE Focus, d&amp;b ArrayCalc, L-Acoustics Soundvision and Meyer Sound MAPP 3D.
+For line arrays, this software is the only practical way to choose the number of boxes, the angles between them and
+the trim height. For independent comparisons, EASE and similar room acoustics programs model the room as well, using
+the directivity data of <a href="14-loudspeakers.html#reading-a-loudspeaker-data-sheet">chapter 14</a>.</p>
+<p>A prediction is as good as its model. The software treats the audience as a plane and the air as uniform, and it
+knows nothing about the wind, a wrong angle set on site or a box that differs from its data. Its results are checked
+by measurement after the setup.</p>
+<h3 id="coverage">Coverage</h3>
+<p>The level across the audience should vary as little as possible. A common target is a variation of a few decibels
+from the front to the back. A single point source cannot meet it over a deep audience, because it loses 6 dB per
+doubling of distance.</p>
+<table>
+<thead>
+<tr>
+<th>Audience from</th>
+<th>to</th>
+<th>Level spread of a point source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 m</td>
+<td>40 m</td>
+<td>12 dB</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>40 m</td>
+<td>18 dB</td>
+</tr>
+</tbody>
+</table>
+<p>The tools against this are those of <a href="06-sound-outdoors.html#covering-the-audience-evenly">chapter 6</a>, which are a line
+array that is shaped to aim more energy at the back, a higher position of the main system, which equalizes the
+distances, front fills for the first rows that the main system misses, and delay systems for the back.</p>
+<h3 id="level-budget">Level budget</h3>
+<p>The required capability of the system follows from the target level, the crest factor of the programme, the distance
+and a reserve. For a target of 100 dB <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mi>e</mi><mi>q</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{Aeq}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></eq> at the mix position at 30 m, with a programme crest factor of 12 dB
+and a reserve of 6 dB, the system must reach the following.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target level at 30 m</td>
+<td>100 dB</td>
+</tr>
+<tr>
+<td>Peaks of the programme, +12 dB</td>
+<td>112 dB</td>
+</tr>
+<tr>
+<td>Distance loss of a point source from 1 m to 30 m</td>
+<td>29.5 dB</td>
+</tr>
+<tr>
+<td>Reserve against compression and power loss</td>
+<td>6 dB</td>
+</tr>
+<tr>
+<td>Required peak level at 1 m, as a point source</td>
+<td>147.5 dB</td>
+</tr>
+</tbody>
+</table>
+<p>A single box that reaches 135 dB at 1 m falls 12.5 dB short, which at low frequencies corresponds to about four
+coherently coupled boxes, and at high frequencies to a line array whose behaviour the prediction software must
+show. Air absorption at high frequencies and over long distances adds further loss, as chapter 6 shows. The same
+budget is made for the subwoofers, with the programme's bass content, which for electronic music can be 10 dB above
+the rest of the spectrum.</p>
+<h3 id="fills-and-delays">Fills and delays</h3>
+<p>A fill system covers an area that the main system misses, and a delay system extends the main system to distant
+areas. Both are timed so that their sound arrives just after the sound from the main system, so that the audience
+localises the sound at the stage by the precedence effect of <a href="05-hearing.html#localisation-and-the-precedence-effect">chapter
+5</a>.</p>
+<p>The delay is the distance to the main system divided by the speed of sound, plus a small offset of some
+milliseconds. For a delay tower 40 m from the main system the delay is about 117 ms at 20 °C, and with an offset of
+10 ms about 127 ms. The speed of sound changes with temperature, as chapter 6 explains, and the delay with it.</p>
+<table>
+<thead>
+<tr>
+<th>Temperature</th>
+<th>Speed of sound</th>
+<th>Delay for 40 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 °C</td>
+<td>331 m/s</td>
+<td>120.7 ms</td>
+</tr>
+<tr>
+<td>10 °C</td>
+<td>337 m/s</td>
+<td>118.6 ms</td>
+</tr>
+<tr>
+<td>20 °C</td>
+<td>343 m/s</td>
+<td>116.5 ms</td>
+</tr>
+<tr>
+<td>30 °C</td>
+<td>349 m/s</td>
+<td>114.6 ms</td>
+</tr>
+</tbody>
+</table>
+<p>A difference of 6 ms between a cold night and a hot afternoon matters for the alignment at high frequencies, so an
+outdoor delay is checked by measurement when the temperature has changed. The level of a delay system is set so
+that it supports the main system in its area, not so that it dominates it.</p>
+<h3 id="subwoofers">Subwoofers</h3>
+<p>The subwoofer design follows <a href="14-loudspeakers.html#subwoofer-arrays">chapter 14</a>. A central array or a flown array
+gives the most even bass across the audience. Left and right stacks are simpler but produce a power alley and
+seat-to-seat differences. A cardioid arrangement keeps the stage quieter and reduces the bass at the neighbours
+behind the stage.</p>
+<h2 id="setting-up-the-processing">Setting up the processing</h2>
+<p>The processing of <a href="12-signal-processing.html">chapter 12</a> is set up in an order that follows the signal.</p>
+<ol>
+<li><strong>Load the manufacturer's presets</strong> for the boxes, or the measured settings for self-built boxes, with crossover,
+driver alignment, equalization and limiters.</li>
+<li><strong>Set the gain structure</strong> so that the console, the processor and the amplifiers reach their maximum together, as
+<a href="04-dynamic-range-gain-structure.html#matching-the-stages-after-the-console">chapter 4</a> explains.</li>
+<li><strong>Set the limiters</strong> from the power handling of the drivers and the gain of the amplifiers, so that the limiter
+acts before the amplifier clips and before the driver is overloaded, as
+<a href="13-power-amplifiers.html#clipping-and-protection">chapter 13</a> explains.</li>
+<li><strong>Check every output</strong> before the loudspeakers are connected, with a signal that verifies routing and levels.</li>
+</ol>
+<h2 id="tuning">Tuning</h2>
+<p>Tuning turns a system that is set up into one that works in the room. It uses the dual-channel analyzer of
+<a href="16-measurement.html#the-dual-channel-fft-analyzer">chapter 16</a> and the ears, in a fixed order, because each step
+depends on the ones before it.</p>
+<figure class="diagram"><svg id="diagram-8" width="936" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="125" viewBox="4 4 936 125" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram-8{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram-8 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram-8 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram-8 .error-icon{fill:#552222;}#diagram-8 .error-text{fill:#552222;stroke:#552222;}#diagram-8 .edge-thickness-normal{stroke-width:1px;}#diagram-8 .edge-thickness-thick{stroke-width:3.5px;}#diagram-8 .edge-pattern-solid{stroke-dasharray:0;}#diagram-8 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram-8 .edge-pattern-dashed{stroke-dasharray:3;}#diagram-8 .edge-pattern-dotted{stroke-dasharray:2;}#diagram-8 .marker{fill:#666;stroke:#666;}#diagram-8 .marker.cross{stroke:#666;}#diagram-8 svg{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;}#diagram-8 p{margin:0;}#diagram-8 .label{font-family:Arial,"Liberation Sans",sans-serif;color:#000000;}#diagram-8 .cluster-label text{fill:#333;}#diagram-8 .cluster-label span{color:#333;}#diagram-8 .cluster-label span p{background-color:transparent;}#diagram-8 .label text,#diagram-8 span{fill:#000000;color:#000000;}#diagram-8 .node rect,#diagram-8 .node circle,#diagram-8 .node ellipse,#diagram-8 .node polygon,#diagram-8 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#diagram-8 .rough-node .label text,#diagram-8 .node .label text,#diagram-8 .image-shape .label,#diagram-8 .icon-shape .label{text-anchor:middle;}#diagram-8 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram-8 .rough-node .label,#diagram-8 .node .label,#diagram-8 .image-shape .label,#diagram-8 .icon-shape .label{text-align:center;}#diagram-8 .node.clickable{cursor:pointer;}#diagram-8 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#diagram-8 .arrowheadPath{fill:#333333;}#diagram-8 .edgePaths .path{stroke:#666;stroke-width:1px;}#diagram-8 .flowchart-link{stroke:#666;fill:none;}#diagram-8 .edgeLabel{background-color:white;text-align:center;}#diagram-8 .edgeLabel p{background-color:white;}#diagram-8 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#diagram-8 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#diagram-8 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#diagram-8 .cluster text{fill:#333;}#diagram-8 .cluster span{color:#333;}#diagram-8 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#diagram-8 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#diagram-8 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#diagram-8 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#diagram-8 rect.text{fill:none;stroke-width:0;}#diagram-8 .icon-shape,#diagram-8 .image-shape{background-color:white;text-align:center;}#diagram-8 .icon-shape p,#diagram-8 .image-shape p{background-color:white;padding:2px;}#diagram-8 .icon-shape .label rect,#diagram-8 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#diagram-8 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram-8 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram-8 .node .neo-node{stroke:#999;}#diagram-8 [data-look="neo"].node rect,#diagram-8 [data-look="neo"].cluster rect,#diagram-8 [data-look="neo"].node polygon{stroke:url(#diagram-8-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-8 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram-8 [data-look="neo"].node path{stroke:url(#diagram-8-gradient);stroke-width:1px;}#diagram-8 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-8 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#diagram-8 [data-look="neo"].node circle{stroke:url(#diagram-8-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-8 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram-8 [data-look="neo"].icon-shape .icon{fill:url(#diagram-8-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-8 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram-8-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram-8 :root{--mermaid-font-family:Arial,"Liberation Sans",sans-serif;}</style><g><marker id="diagram-8_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-8_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-8_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-8_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="diagram-8_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-8_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-8_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-8_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="diagram-8_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-8_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="diagram-8_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="diagram-8_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M164,73.5L200,73.5" id="diagram-8-L_V_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_V_A_0" data-points="W3sieCI6MTY0LCJ5Ijo3My41fSx7IngiOjIwNCwieSI6NzMuNX1d" data-look="neo" marker-end="url(#diagram-8_flowchart-v2-pointEnd-margin)"></path><path d="M356,73.5L392,73.5" id="diagram-8-L_A_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_A_E_0" data-points="W3sieCI6MzU2LCJ5Ijo3My41fSx7IngiOjM5NiwieSI6NzMuNX1d" data-look="neo" marker-end="url(#diagram-8_flowchart-v2-pointEnd-margin)"></path><path d="M548,68.83333333333333L560.9289321881345,68.83333333333333Q568,68.83333333333333 568,61.76226552146785L568,43.071067811865476Q568,36 575.0710678118655,36L584,36" id="diagram-8-L_E_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 59.505062103271484 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_E_B_0" data-points="W3sieCI6NTQ4LCJ5Ijo2OC44MzMzMzMzMzMzMzMzM30seyJ4Ijo1NjgsInkiOjY4LjgzMzMzMzMzMzMzMzMzfSx7IngiOjU2OCwieSI6MzZ9LHsieCI6NTg4LCJ5IjozNn1d" data-look="neo" marker-end="url(#diagram-8_flowchart-v2-pointEnd-margin)"></path><path d="M740,36L752.9289321881345,36Q760,36 760,43.071067811865476L760,61.76226552146785Q760,68.83333333333333 767.0710678118655,68.83333333333333L776,68.83333333333333" id="diagram-8-L_B_L_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 59.50506591796875 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_B_L_0" data-points="W3sieCI6NzQwLCJ5IjozNn0seyJ4Ijo3NjAsInkiOjM2fSx7IngiOjc2MCwieSI6NjguODMzMzMzMzMzMzMzMzN9LHsieCI6NzgwLCJ5Ijo2OC44MzMzMzMzMzMzMzMzM31d" data-look="neo" marker-end="url(#diagram-8_flowchart-v2-pointEnd-margin)"></path><path d="M780,78.16666666666666L767.0710678118655,78.16666666666666Q760,78.16666666666666 760,85.23773447853213L760,103.92893218813452Q760,111 752.9289321881345,111L575.0710678118655,111Q568,111 568,103.92893218813452L568,85.23773447853213Q568,78.16666666666666 560.9289321881345,78.16666666666666L552,78.16666666666666" id="diagram-8-L_L_E_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_L_E_0" data-points="W3sieCI6NzgwLCJ5Ijo3OC4xNjY2NjY2NjY2NjY2Nn0seyJ4Ijo3NjAsInkiOjc4LjE2NjY2NjY2NjY2NjY2fSx7IngiOjc2MCwieSI6MTExfSx7IngiOjU2OCwieSI6MTExfSx7IngiOjU2OCwieSI6NzguMTY2NjY2NjY2NjY2NjZ9LHsieCI6NTQ4LCJ5Ijo3OC4xNjY2NjY2NjY2NjY2Nn1d" data-look="neo" marker-end="url(#diagram-8_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(664, 110.5)"><g class="label" data-id="L_L_E_0" transform="translate(0, -10.5)"><g><rect class="background" style="" x="-10" y="0" width="20" height="21"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">fix</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default" id="diagram-8-flowchart-V-0" data-look="neo" transform="translate(88, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Verify</p></span></div></foreignObject></g></g><g class="node default" id="diagram-8-flowchart-A-1" data-look="neo" transform="translate(280, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Align</p></span></div></foreignObject></g></g><g class="node default" id="diagram-8-flowchart-E-3" data-look="neo" transform="translate(472, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Equalize</p></span></div></foreignObject></g></g><g class="node default" id="diagram-8-flowchart-B-5" data-look="neo" transform="translate(664, 36)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Balance fills</p></span></div></foreignObject></g></g><g class="node default" id="diagram-8-flowchart-L-7" data-look="neo" transform="translate(856, 73.5)"><rect class="basic label-container" style="" x="-76" y="-24" width="152" height="48"></rect><g class="label" style="" transform="translate(-60, -12)"><rect></rect><foreignObject width="120" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Listen</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram-8-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="diagram-8-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="diagram-8-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></figure>
+<ol>
+<li><strong>Verify.</strong> Each box and each group is played alone, and its polarity, its frequency response and its level are
+compared with its siblings. A box that differs is wired wrongly, damaged or set wrongly, and it is fixed before
+anything else, because the following steps would otherwise correct a fault with equalization.</li>
+<li><strong>Align.</strong> The groups are aligned in time where their sounds overlap. Subwoofers and the main system are aligned
+at their crossover frequency at a representative position, by their phase in the analyzer. At 80 Hz, 1 ms equals
+29° of phase, and a misalignment of 3.1 ms already shifts them by a quarter period, so the alignment is set to a
+fraction of a millisecond. Fills and delays are aligned to the main system in their own areas.</li>
+<li><strong>Equalize.</strong> The equalization of each group is set to the average of several measurement positions in its area,
+not to one position, because the response at a single seat is dominated by its local comb filters and room
+modes. The equalization corrects broad tendencies with a few filters, and it does not try to remove narrow notches,
+which move from seat to seat and cannot be filled with level.</li>
+<li><strong>Balance fills.</strong> Fills and delays are set to support the main system in their areas, with the main system on,
+until the overall response is even but before the fill becomes the dominant source.</li>
+<li><strong>Listen.</strong> Familiar recordings and the engineer's own voice through a microphone at the main positions tell
+whether the measured result sounds right. A system that measures well but sounds wrong has a fault that the
+measurement did not cover, such as distortion, a rattle or an excess of level at the mix position.</li>
+</ol>
+<p>A target curve is a choice, not a law. Most engineers tune a system so that it falls gently from the bass to the
+treble, because a measured flat response in a room sounds bright, and they set the subwoofers to suit the programme.</p>
+<h3 id="during-the-show">During the show</h3>
+<p>Once the audience arrives, the room changes, with more absorption, warmer air and the noise of the audience. A
+measurement microphone at the mix position with the show's signal as the reference shows how the response moves, and
+the engineer corrects the overall equalization and the delays if needed. Noise monitoring against the event's limits,
+as chapter 5 describes, runs at the same time.</p>
+<h2 id="in-the-sdwa5-rig">In the SdWa5 rig</h2>
+<p>The rig's <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">signal chain</a> applies the documentation rule of this chapter.
+<a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#the-table-is-generated-not-copied">The table is generated, not copied</a> explains
+why the settings for an event are generated from master data rather than copied from a template, after the copies on
+the drive had drifted apart.</p>
+<p><a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#mark-salzburg-2026-09-19">MARK Salzburg, 2026-09-19</a> is a worked case of the
+whole chapter. The number of outputs that the video mapping rig needed decided the topology, so that a second
+processor supplied the missing outputs for the tops. The amplifier gains and limiter thresholds follow from the
+gain structure in <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#why-32-db-and-26-db">Why 32 dB and 26 dB</a>, and the mains
+limits from the phase plan in <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#mains">Mains</a>.
+<a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md#open-and-checked-on-site">Open, and checked on site</a> lists what the plan could
+not settle, such as the alignment delay of the tops, which still has to account for the latency of the second
+processor. It shows the verification step of this chapter in practice, as a list of questions that a measurement
+on site answers.</p>
+<h2 id="to-verify-in-pass-2">To verify in pass 2</h2>
+<ul>
+<li>Current names and scope of the prediction programs (EASE Focus 3, ArrayCalc, Soundvision, MAPP 3D).</li>
+<li>Typical targets for the level spread across the audience.</li>
+<li>The precedence offset for delay systems (often quoted as 5 ms to 15 ms) and the level limits for it.</li>
+<li>The bass content of electronic music relative to the rest of the spectrum (here assumed about 10 dB).</li>
+<li>Typical target curves for tuning and their slopes.</li>
+<li>Crest factors of typical programme material (12 dB assumed here).</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>McCarthy, B.: <em>Sound Systems: Design and Optimization</em>, Focal Press, 3rd ed. 2016.</li>
+<li>Ahnert, W., Steffen, F.: <em>Sound Reinforcement Engineering</em>, Spon 1999.</li>
+<li>Davis, G., Jones, R.: <em>The Sound Reinforcement Handbook</em>, 2nd ed., Yamaha / Hal Leonard 1989, §17.1, §17.2
+(pp. 313–324), §18 (pp. 347–370).</li>
+<li>SdWa5: <a href="https://github.com/SdWa5/3d/blob/main/docs/signal-chain.md">signal chain</a>.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page" data-pagefind-ignore>
+<a href="19-control-and-sync.html" rel="prev">← 19. Control and synchronization</a>
+<a href="appendix-units-abbreviations-symbols.html" rel="next">Appendix. Units, abbreviations and symbols →</a>
+</nav>
+<p class="notes" lang="en" data-pagefind-ignore><a href="https://github.com/SdWa5/docs/blob/main/docs/sound-reinforcement/20-system-design-and-tuning.md">Source on GitHub</a> · <a href="https://github.com/SdWa5/docs/blob/main/LICENSE-docs">SdWa5, CC BY-SA 4.0</a></p>
+</div>
+</body>
+</html>
