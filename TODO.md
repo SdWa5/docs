@@ -229,3 +229,14 @@ Items marked `(internal)` are tracked outside this repository.
         - (proposal) A worked example with the drivers of our
           [2×12″ top](https://sdwa5.org/docs/build-plans/self-built-top-2x12/), whose maker calls the program rating RMS,
           and what that means for the choice of an amplifier and its limiter
+    17. Keep the handbook and the other pages up to date in both directions (asked for by the owner, 2026-12-31). Counted that
+        day, the chapters hold 45 links to our other documents, and only four of those documents link back, with 10 links.
+        None of the five pages in `published/` of [SdWa5/3d](https://github.com/SdWa5/3d) does.
+        - (proposal) Every fact has one home, and the other side links it. The handbook explains the theory, such as crest
+          factor or sensitivity, and the pages hold our own figures and what they mean for our system. A text copied to
+          both sides would have to be corrected twice
+        - (proposal) Link the build plans, the [enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) and the
+          measurement pages to the section of the handbook that explains a term, where the term comes up first
+        - (proposal) The build of the site knows every link, so it can write "Used on these pages" at the end of each chapter
+          by itself. A link is then written once and works in both directions
+        - (proposal) A step in CI that names the linked pages of a changed section, as a hint and not as a failure
