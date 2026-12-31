@@ -67,7 +67,7 @@ German text is item 17.15.</p>
   "groups": {
     "Pictures": ["Picture", "Picture with a banana", "Cut in 2D", "Cut in 3D", "Photo of a real one"],
     "Building it": ["Build plan", "Cut list", "CAD file", "3D model to turn", "File for a small 3D print"],
-    "Numbers": ["Outer size", "Weight", "Air in the box", "Tuning", "Drivers with data sheets", "Power and impedance"],
+    "Numbers": ["Outer size", "Weight", "Air in the box", "Tuning", "Drivers with data sheets", "Driver sensitivity", "Power and impedance", "Frequency range"],
     "Sound": ["Calculated level", "Measured at 1 m", "Measured in a hall", "Measured at Krampustek", "Our filters"],
     "Links": ["Its type of box", "Speaker Simulator 5", "German text"]
   },
@@ -82,7 +82,9 @@ German text is item 17.15.</p>
     "Weight": ["no", "not on the page"],
     "Air in the box": ["no", "not on the page"],
     "Tuning": ["no", "not on the page"],
-    "Power and impedance": ["partly", "power on the Hardware page, impedance nowhere"],
+    "Frequency range": ["yes", "per driver with the maker's power rating"],
+    "Driver sensitivity": ["yes", "per driver with rating conditions and comparison sources"],
+    "Power and impedance": ["yes", "power and nominal impedance per driver"],
     "Calculated level": ["no", "only the example of its type has one"],
     "Its type of box": ["yes", "links to Speaker enclosure types"],
     "Speaker Simulator 5": ["no", "only in the menu of the website, not in the text"],
@@ -178,9 +180,9 @@ German text is item 17.15.</p>
         "Weight": ["no", "68 kg is the M2122's"],
         "Tuning": ["-", "has no port"],
         "Drivers with data sheets": ["yes", "12NMB1000, D4400Ti-Nd, D280Ti-B"],
-        "Power and impedance": ["partly", "impedance of mid and high ways only"],
+        "Power and impedance": ["yes", "nominal ratings per driver and design loads per crossover branch"],
         "Measured at 1 m": ["no", "only in halls"],
-        "Measured in a hall": ["yes", "beside two factory tops, with and without horns"],
+        "Measured in a hall": ["yes", "factory comparison without horns, measured horn pair and crossover projections"],
         "Measured at Krampustek": ["partly", "its mid and high ways were silent"],
         "Our filters": ["yes", "curve and link to the settings"]
       }
@@ -195,7 +197,9 @@ German text is item 17.15.</p>
         "CAD file": ["yes", "Blender"],
         "File for a small 3D print": ["no", "not on the page"],
         "Drivers with data sheets": ["no", "a generic 15″ driver, nothing recommended"],
-        "Power and impedance": ["no", "no driver, no numbers"],
+        "Frequency range": ["-", "generic driver"],
+        "Driver sensitivity": ["-", "generic driver"],
+        "Power and impedance": ["-", "depends on the selected driver"],
         "Measured at 1 m": ["-", "we have none"],
         "Measured in a hall": ["-", "we have none"],
         "Measured at Krampustek": ["-", "we have none"],
@@ -215,7 +219,9 @@ German text is item 17.15.</p>
         "File for a small 3D print": ["no", "not on the page"],
         "Air in the box": ["yes", "98 l in the data sheet, 87.5 l in the model"],
         "Drivers with data sheets": ["partly", "data sheet of the whole top"],
-        "Power and impedance": ["no", "linked data sheet: 300 W RMS, 8 Ω, 103 dB at 1 W and 1 m"],
+        "Frequency range": ["partly", "complete cabinet"],
+        "Driver sensitivity": ["-", "system sensitivity for two frequency bands"],
+        "Power and impedance": ["partly", "system rating of 300 W RMS and 8 Ω"],
         "Weight": ["no", "linked data sheet: 55 kg"],
         "Measured at 1 m": ["-", "we have none"],
         "Measured in a hall": ["-", "we have none"],
@@ -289,7 +295,7 @@ German text is item 17.15.</p>
       "missing": "Cuts and graphs per fold, choice of the place, yes of the designers for their cuts"
     },
     {
-      "name": "Tops, point sources, line arrays",
+      "name": "Tops, point sources, line arrays, coaxials, ways and compression drivers",
       "item": "17.6",
       "there": "Chapter 14 explains line arrays and columns in words",
       "missing": "Drawings, cuts, graphs. Section or page of its own"
@@ -303,7 +309,7 @@ German text is item 17.15.</p>
     {
       "name": "Patterns of radiation and pressure",
       "item": "17.4",
-      "there": "Data files of all twelve types",
+      "there": "Data files of all thirteen types",
       "missing": "A simulation and its pictures"
     }
   ]

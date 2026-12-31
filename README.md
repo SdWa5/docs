@@ -25,7 +25,7 @@ See [`docs/`](docs/) for:
 - [Services](docs/services.md) — usage overview of all org services
   (Dolibarr, Vaultwarden, Shopware, social accounts, GitHub, ...)
 - [Speaker pages](docs/speaker-pages.html) — what every page of the build plans on sdwa5.org has and what it lacks,
-  with the planned pages, to be opened in a browser
+  including driver sensitivity references and planned pages, to be opened in a browser
 - [Merch print templates](docs/merch.md) — assembling the screen print film and choosing button cut sizes
 - [Going public](docs/going-public.md) — what publishing these repositories
   would disclose, and the decisions that are still open
