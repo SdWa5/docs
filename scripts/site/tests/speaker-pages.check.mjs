@@ -22,6 +22,7 @@ const signs = {
   'Cut in 3D': /[/"]cutaway\.webp"/,
   '3D model to turn': /3dviewer\.net/,
   'File for a small 3D print': /\.stl"/,
+  'Driver sensitivity': /Driver sensitivity<\/h3>/,
   Weight: /\d kg\b/,
   'Air in the box': /\d L\b/,
   Tuning: /Tuned to/,

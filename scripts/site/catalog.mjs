@@ -31,7 +31,7 @@ export const german = {
   '/acoustics/': 'Die Tabellen zur Akustik zeigen, wie viel Schall Wände, Böden, Vorhänge und offene Fenster schlucken.',
   '/build-plans/': 'Wer eine Bauanleitung sucht, findet hier Baupläne, Zuschnittlisten, CAD-Dateien und 3D-Modelle für '
     + 'Lautsprecher, Boxen und Subwoofer zum Selberbauen.',
-  '/build-plans/enclosure-types/': 'Der Vergleich zeigt zwölf Gehäusetypen für Lautsprecher im Schnitt, darunter '
+  '/build-plans/enclosure-types/': 'Der Vergleich zeigt dreizehn Gehäusetypen für Lautsprecher im Schnitt, darunter '
     + 'Bassreflex, Bandpass, gefaltetes Horn, W-Bin, Scoop, Tapped Horn und Paraflex, jeden mit seinem Frequenzgang.',
   '/build-plans/more-plans/': 'Diese Seiten haben Baupläne für PA-Lautsprecher, Subwoofer, Hörner und Tops.',
   '/build-plans/measuring-sound/': 'So misst man den Frequenzgang eines Lautsprechers mit Mikrofon und freier Software.',

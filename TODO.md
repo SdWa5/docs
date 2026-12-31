@@ -84,6 +84,10 @@ Items marked `(internal)` are tracked outside this repository.
         3. Compare the draft with what the projects know about measuring, and close the gaps in both directions:
            [Measuring the sound of a cabinet](docs/measuring-sound.md), `docs/measurements.md`, `docs/method.md` and
            the logic of `sdwa5-dsp:measure` in `sdwa5-dsp`, and `docs/measuring.md` and the simulations in `sdwa5-3d`.
+        4. **First priority alongside the figures.** Align chapter 16 and the measurement guide with the
+           [professional analyzer baseline](https://github.com/SdWa5/dsp/blob/main/docs/automation.md#professional-baseline).
+           Show a worked example for absolute sensitivity, delay tracking, fractional delay, frequency-dependent
+           windows, impulse and energy-time curves, coherence thresholds and stored trace overlays.
     2. Then read the whole pass-1 draft and note per chapter what is wrong, missing, too long or unclear.
        The steps below start after that, with the notes folded in.
     3. Per chapter, check every item of its *To verify in pass 2* list against the primary source, correct the
@@ -129,10 +133,17 @@ Items marked `(internal)` are tracked outside this repository.
        <https://sdwa5.org/Hardware/> opens the English one from there, too. Not every page has the same address in both
        languages, such as the one on membership, so the shop has to know the pairs (`DocsController` in SdWa5/vps,
        2026-12-26)
-    6. (proposal) Later: show tops and whole systems on
-       [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/), such as point sources, line arrays
-       and columns. The page has bass boxes and one straight horn so far. Chapter 14 explains line arrays and columns in
-       words only (asked for by the owner as a maybe, 2026-12-27)
+    6. **High priority.** Extend [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/)
+       from bass loading to full-range loudspeakers and systems. Keep the existing bass comparisons together.
+       Use separate diagrams and examples for these independent choices.
+       - Compare point sources, columns, line arrays and clusters by coverage, distance and frequency. Link chapter 14.
+       - Show coaxial and spaced drivers, with their acoustic centres and off-axis response through the crossover.
+       - Compare one-way, two-way and three-way designs. Draw the signal paths, passive and active splits, and
+         summed response. Use the Eighteen Sound kit, the self-built top and the RS660 to distinguish driver count
+         from way count.
+       - Cut open a direct radiator and a compression driver. Label the diaphragm, phase plug, throat, horn and
+         waveguide. Connect sensitivity and directivity to the stated test conditions.
+       - Link each diagram to a cabinet page and distinguish measured, calculated and illustrative curves.
     7. (proposal) Add isobaric and cardioid boxes to
        [Speaker enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/). On YouTube the ten most seen
        videos named after each have 0.9 and 0.6 million views (counted on 2026-12-27)
@@ -195,12 +206,37 @@ Items marked `(internal)` are tracked outside this repository.
         Josh Ricci's, like the SKRAM, so one question to him covers them
         ([SPEC-19](https://github.com/SdWa5/3d/blob/main/TODO.md)). (proposal) Until he answers, a page can hold words,
         the type of box and links, and no plan, cut or model
-    14. (proposal) Fill what the pages of the seven speakers lack (looked at on 2026-12-30). None has a photo of a real
-        cabinet, its weight or its power, and no text links [Speaker Simulator 5](https://3d.sdwa5.org/). The pages of
+    14. (proposal) Fill what the pages of the seven speakers lack (looked at on 2026-12-30). Add a photo of each real
+        cabinet, its weight and a link to [Speaker Simulator 5](https://3d.sdwa5.org/). The pages of
         the Achenbach 18 and the Eighteen Sound 2-way lack our filters. The pages of the Fighter horn and the Eighteen
         Sound 2-way lack a cut list, and the one of the Fighter horn names no driver that fits. The data sheet that the
         page of the RS660 links gives its weight, power, impedance and range. A weight goes in with its source, because
         three are only estimated ([SPEC-5](https://github.com/SdWa5/3d/blob/main/TODO.md)). The whole list is
         [`docs/speaker-pages.html`](docs/speaker-pages.html)
-    15. (proposal) Translate the pages of the build plans. Under `/de/` their menu and search are German, and their text
+    15. **High priority.** Translate the pages of the build plans. Under `/de/` their menu and search are German, and their text
         is English (2026-12-30)
+    16. Later: a page about RMS, nominal, program and peak power, how each of them is calculated, with visualizations (asked
+        for by the owner, 2026-12-31). The handbook has the parts in chapters
+        [3](docs/sound-reinforcement/03-decibels-levels-loudness.md#rms-peak-and-crest-factor),
+        [8](docs/sound-reinforcement/08-specifications.md) and
+        [14](docs/sound-reinforcement/14-loudspeakers.md#reading-a-loudspeaker-data-sheet), but nothing explains the four
+        side by side. The driver tables of the [build plans](https://sdwa5.org/docs/build-plans/) can link the page.
+        - (proposal) The way from voltage and impedance to watts, and from the crest factor of the test signal to the peak.
+          Which figure follows from a test and which one is only a multiple of another, such as program power as twice the
+          nominal one, checked against AES2-2012 and IEC 60268-5
+        - (proposal) Figures: a sine, a noise with 6 dB crest factor and music over time with their RMS and peak lines, the
+          power of each over the same time, and the four ratings of one driver on one scale in watts and decibels
+        - (proposal) A worked example with the drivers of our
+          [2×12″ top](https://sdwa5.org/docs/build-plans/self-built-top-2x12/), whose maker calls the program rating RMS,
+          and what that means for the choice of an amplifier and its limiter
+    17. Keep the handbook and the other pages up to date in both directions (asked for by the owner, 2026-12-31). Counted that
+        day, the chapters hold 45 links to our other documents, and only four of those documents link back, with 10 links.
+        None of the five pages in `published/` of [SdWa5/3d](https://github.com/SdWa5/3d) does.
+        - (proposal) Every fact has one home, and the other side links it. The handbook explains the theory, such as crest
+          factor or sensitivity, and the pages hold our own figures and what they mean for our system. A text copied to
+          both sides would have to be corrected twice
+        - (proposal) Link the build plans, the [enclosure types](https://sdwa5.org/docs/build-plans/enclosure-types/) and the
+          measurement pages to the section of the handbook that explains a term, where the term comes up first
+        - (proposal) The build of the site knows every link, so it can write "Used on these pages" at the end of each chapter
+          by itself. A link is then written once and works in both directions
+        - (proposal) A step in CI that names the linked pages of a changed section, as a hint and not as a failure

@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `TODO.md`: item 17.17, the handbook and the other pages kept up to date in both directions
+- `TODO.md`: item 17.16, a page about RMS, nominal, program and peak power with visualizations
+
+## [0.58.2] - 2026-12-31
+
+### Changed
+
+- The speaker page index tracks driver sensitivity and the thirteen enclosure types.
+- The documentation priorities cover loudspeaker systems, German build plans and professional measurement practice.
+- `docs/speaker-plans.md`: Plans systèmes stands in the table and links to its list of plans.
+
 ## [0.58.1] - 2026-12-30
 
 ### Added
